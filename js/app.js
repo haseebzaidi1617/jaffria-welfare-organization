@@ -16,7 +16,8 @@
     calcMembers: 50,
     calcTier: 500,
     principleCat: "twentyFour",
-    allArticlesOpen: true
+    allArticlesOpen: true,
+    remoteCeoGallery: []
   };
 
   // Inline SVG Icons Library (crisp, zero external dependency)
@@ -245,7 +246,7 @@
     document.getElementById("announcementsSubtitle").textContent = t.sections.announcementsSubtitle;
     renderMediaGrid("announcementsGrid", DATA.announcements, "badge");
 
-    // 3. CEO Activities Gallery Grid
+    // 3. CEO Activities Gallery Grid (Shared across all visitors + optional local preview)
     document.getElementById("ceoGalleryTitle").textContent = t.sections.ceoGalleryTitle;
     document.getElementById("ceoGallerySubtitle").textContent = t.sections.ceoGallerySubtitle;
     document.getElementById("ceoAddPhotoBtn").textContent = t.sections.ceoAddPhotoBtn;
@@ -253,7 +254,14 @@
     const clearBtn = document.getElementById("ceoClearPhotosBtn");
     clearBtn.textContent = t.sections.ceoClearPhotosBtn;
     clearBtn.hidden = storedCeo.length === 0;
-    renderMediaGrid("ceoGalleryGrid", [...storedCeo, ...DATA.ceoGallery], "tag");
+    const combinedCeo = [...storedCeo, ...state.remoteCeoGallery, ...DATA.ceoGallery];
+    if (combinedCeo.length === 0) {
+      const ceoGrid = document.getElementById("ceoGalleryGrid");
+      ceoGrid.innerHTML = "";
+      ceoGrid.appendChild(el("div", "gallery-empty-state", t.sections.ceoGalleryEmpty));
+    } else {
+      renderMediaGrid("ceoGalleryGrid", combinedCeo, "tag");
+    }
 
     if (document.getElementById("donateModal").classList.contains("open")) {
       renderDonateModal();
@@ -708,7 +716,7 @@
   }
 
   /* ============================================================
-     CEO Activities Gallery Local Storage Helpers
+     CEO Activities Gallery: Shared Repo Sync + Local Preview
      ============================================================ */
   function getStoredCeoPhotos() {
     try {
@@ -726,6 +734,177 @@
     } catch {
       // Ignore quota exceeded gracefully
     }
+  }
+
+  async function loadSharedCeoGallery() {
+    const repo = DATA.meta.githubRepo;
+    const rawUrl = `https://raw.githubusercontent.com/${repo.owner}/${repo.repo}/${repo.branch}/${repo.galleryJsonPath}?t=${Date.now()}`;
+    const localUrl = `${repo.galleryJsonPath}?t=${Date.now()}`;
+    const candidates = window.location.protocol === "file:" ? [rawUrl] : [localUrl, rawUrl];
+
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const list = await res.json();
+        if (Array.isArray(list)) {
+          state.remoteCeoGallery = list;
+          renderOverview();
+          return;
+        }
+      } catch {
+        // Try next candidate silently
+      }
+    }
+  }
+
+  function openCeoUploadModal() {
+    const modal = document.getElementById("ceoUploadModal");
+    const savedToken = localStorage.getItem("jwo_ceo_gh_token") || "";
+    if (savedToken) {
+      document.getElementById("ceoTokenInput").value = savedToken;
+    }
+    const isUr = state.lang === "ur";
+    document.getElementById("ceoModalTitle").textContent = isUr ? "سرگرمی کی تصویر شائع کریں (CEO)" : "Publish Activity Picture (CEO)";
+    document.getElementById("ceoModalSubtitle").textContent = isUr
+      ? "شائع کی گئی تصاویر براہِ راست ویب سائٹ میں شامل ہو جاتی ہیں تاکہ ہر زائر دیکھ سکے۔"
+      : "Upload welfare activity pictures directly to the website repository so every visitor sees them.";
+    document.getElementById("ceoFileLabel").textContent = isUr ? "تصویر منتخب کریں" : "Select Picture";
+    document.getElementById("ceoTitleLabel").textContent = isUr ? "سرگرمی کا عنوان" : "Activity Title";
+    document.getElementById("ceoTagLabel").textContent = isUr ? "کیٹیگری ٹیگ" : "Category Tag";
+    document.getElementById("ceoDescLabel").textContent = isUr ? "تفصیل (اختیاری)" : "Description (Optional)";
+    document.getElementById("ceoTokenLabel").textContent = isUr
+      ? "گٹ ہب ایکسس ٹوکن (صرف سی ای او کے لیے — تمام زائرین تک اشاعت کے لیے)"
+      : "GitHub Access Token (CEO Only — required to publish for all visitors)";
+    document.getElementById("ceoRememberLabel").textContent = isUr ? "اس براؤزر میں ٹوکن محفوظ رکھیں" : "Remember token on this browser";
+    document.getElementById("ceoPublishBtn").textContent = isUr ? "تمام زائرین کے لیے شائع کریں" : "Publish for All Visitors";
+    document.getElementById("ceoLocalPreviewBtn").textContent = isUr ? "صرف لوکل پریویو" : "Preview Locally Only";
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeCeoUploadModal() {
+    const modal = document.getElementById("ceoUploadModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  function compressImageToJpegDataUrl(file, maxWidth = 1280, quality = 0.84) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Could not read file"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Invalid image"));
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach((b) => {
+      bin += String.fromCharCode(b);
+    });
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\s/g, ""));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function publishCeoPhotoToGitHub({ file, title, tag, desc, token }) {
+    const repo = DATA.meta.githubRepo;
+    const apiBase = `https://api.github.com/repos/${repo.owner}/${repo.repo}/contents`;
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
+    const dataUrl = await compressImageToJpegDataUrl(file);
+    const imgBase64 = dataUrl.split(",")[1];
+    const safeSlug = (title || "activity")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 32) || "activity";
+    const fileName = `${Date.now()}-${safeSlug}.jpg`;
+    const imgPath = `${repo.imagesDir}/${fileName}`;
+
+    // 1. Commit the image file into assets/images/activities/
+    const imgPutRes = await fetch(`${apiBase}/${imgPath}`, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        message: `CEO gallery upload: ${fileName}`,
+        content: imgBase64,
+        branch: repo.branch
+      })
+    });
+    if (!imgPutRes.ok) {
+      const err = await imgPutRes.json().catch(() => ({}));
+      throw new Error(err.message || `GitHub image upload failed (${imgPutRes.status})`);
+    }
+
+    // 2. Fetch existing data/ceo-gallery.json SHA & content
+    let currentList = [];
+    let currentSha = undefined;
+    const jsonGetRes = await fetch(`${apiBase}/${repo.galleryJsonPath}?ref=${repo.branch}`, { headers });
+    if (jsonGetRes.ok) {
+      const jsonMeta = await jsonGetRes.json();
+      currentSha = jsonMeta.sha;
+      try {
+        const parsed = JSON.parse(base64ToUtf8(jsonMeta.content));
+        if (Array.isArray(parsed)) currentList = parsed;
+      } catch {
+        currentList = [];
+      }
+    }
+
+    const newItem = {
+      src: `https://raw.githubusercontent.com/${repo.owner}/${repo.repo}/${repo.branch}/${imgPath}`,
+      tagEn: tag || "CEO Update",
+      tagUr: tag || "سی ای او اپڈیٹ",
+      enTitle: title,
+      urTitle: title,
+      enDesc: desc || "Welfare activity picture published by the CEO of Jaffria Welfare Organization.",
+      urDesc: desc || "جعفریہ ویلفیئر آرگنائزیشن کے سی ای او کی جانب سے شائع کردہ فلاحی سرگرمی کی تصویر۔",
+      publishedAt: new Date().toISOString()
+    };
+
+    const updatedList = [newItem, ...currentList];
+    const jsonPutRes = await fetch(`${apiBase}/${repo.galleryJsonPath}`, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        message: `Publish CEO activity photo: ${title}`,
+        content: utf8ToBase64(JSON.stringify(updatedList, null, 2)),
+        sha: currentSha,
+        branch: repo.branch
+      })
+    });
+
+    if (!jsonPutRes.ok) {
+      const err = await jsonPutRes.json().catch(() => ({}));
+      throw new Error(err.message || `Gallery JSON update failed (${jsonPutRes.status})`);
+    }
+
+    state.remoteCeoGallery = updatedList;
   }
 
   /* ============================================================
@@ -799,42 +978,103 @@
       if (e.target.id === "donateModal") closeDonateModal();
     });
 
-    // CEO Activities Gallery upload
-    const ceoInput = document.getElementById("ceoPhotoInput");
-    document.getElementById("ceoAddPhotoBtn").addEventListener("click", () => ceoInput.click());
-    ceoInput.addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
+    // CEO Activities Gallery Modal & Publish
+    document.getElementById("ceoAddPhotoBtn").addEventListener("click", openCeoUploadModal);
+    document.getElementById("ceoModalClose").addEventListener("click", closeCeoUploadModal);
+    document.getElementById("ceoUploadModal").addEventListener("click", (e) => {
+      if (e.target.id === "ceoUploadModal") closeCeoUploadModal();
+    });
+
+    const ceoFileInput = document.getElementById("ceoFileInput");
+    ceoFileInput.addEventListener("change", () => {
+      const file = ceoFileInput.files && ceoFileInput.files[0];
+      const wrap = document.getElementById("ceoPreviewWrap");
+      if (!file) {
+        wrap.hidden = true;
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("ceoPreviewImg").src = reader.result;
+        wrap.hidden = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("ceoUploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = ceoFileInput.files && ceoFileInput.files[0];
+      const title = document.getElementById("ceoTitleInput").value.trim();
+      const tag = document.getElementById("ceoTagInput").value.trim();
+      const desc = document.getElementById("ceoDescInput").value.trim();
+      const token = document.getElementById("ceoTokenInput").value.trim();
+      const remember = document.getElementById("ceoRememberToken").checked;
+
+      if (!file || !title) {
+        showToast(state.lang === "ur" ? "براہِ کرم تصویر اور عنوان منتخب کریں۔" : "Please select a picture and enter a title.");
+        return;
+      }
+      if (!token) {
+        showToast(state.lang === "ur" ? "تمام زائرین کے لیے شائع کرنے کے لیے گٹ ہب ٹوکن درج کریں۔" : "Please enter the CEO GitHub token to publish for all visitors.");
+        return;
+      }
+
+      if (remember) {
+        localStorage.setItem("jwo_ceo_gh_token", token);
+      } else {
+        localStorage.removeItem("jwo_ceo_gh_token");
+      }
+
+      const publishBtn = document.getElementById("ceoPublishBtn");
+      publishBtn.disabled = true;
+      publishBtn.textContent = state.lang === "ur" ? "شائع ہو رہا ہے..." : "Publishing...";
+      try {
+        await publishCeoPhotoToGitHub({ file, title, tag, desc, token });
+        renderOverview();
+        closeCeoUploadModal();
+        document.getElementById("ceoUploadForm").reset();
+        document.getElementById("ceoPreviewWrap").hidden = true;
+        showToast(state.lang === "ur" ? "تصویر تمام زائرین کے لیے کامیابی سے شائع ہو گئی!" : "Published! All website visitors can now see this picture.");
+      } catch (err) {
+        showToast(err.message || "Publish failed");
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = state.lang === "ur" ? "تمام زائرین کے لیے شائع کریں" : "Publish for All Visitors";
+      }
+    });
+
+    document.getElementById("ceoLocalPreviewBtn").addEventListener("click", async () => {
+      const file = ceoFileInput.files && ceoFileInput.files[0];
+      const title = document.getElementById("ceoTitleInput").value.trim() || "Welfare Activity";
+      const tag = document.getElementById("ceoTagInput").value.trim();
+      const desc = document.getElementById("ceoDescInput").value.trim();
+      if (!file) {
+        showToast(state.lang === "ur" ? "پہلے کوئی تصویر منتخب کریں۔" : "Please select a picture first.");
+        return;
+      }
+      const dataUrl = await compressImageToJpegDataUrl(file);
       const existing = getStoredCeoPhotos();
-      let pending = files.length;
-      files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          existing.unshift({
-            src: reader.result,
-            tagEn: "CEO Added",
-            tagUr: "سی ای او اپلوڈ",
-            enTitle: file.name.replace(/\.[^.]+$/, ""),
-            urTitle: file.name.replace(/\.[^.]+$/, ""),
-            enDesc: "Activity picture added by the CEO of Jaffria Welfare Organization.",
-            urDesc: "جعفریہ ویلفیئر آرگنائزیشن کے سی ای او کی جانب سے شامل کردہ تصویر۔"
-          });
-          pending -= 1;
-          if (pending === 0) {
-            saveStoredCeoPhotos(existing.slice(0, 12));
-            renderOverview();
-            showToast(state.lang === "ur" ? "تصویر گیلری میں شامل کر دی گئی!" : "Activity picture added to CEO Gallery!");
-          }
-        };
-        reader.readAsDataURL(file);
+      existing.unshift({
+        src: dataUrl,
+        tagEn: tag || "Local Preview",
+        tagUr: tag || "لوکل پریویو",
+        enTitle: title,
+        urTitle: title,
+        enDesc: desc || "Local preview added on this device.",
+        urDesc: desc || "اس ڈیوائس پر شامل کردہ لوکل پریویو۔"
       });
-      ceoInput.value = "";
+      saveStoredCeoPhotos(existing.slice(0, 12));
+      renderOverview();
+      closeCeoUploadModal();
+      document.getElementById("ceoUploadForm").reset();
+      document.getElementById("ceoPreviewWrap").hidden = true;
+      showToast(state.lang === "ur" ? "لوکل پریویو شامل ہو گیا!" : "Local preview added on this browser.");
     });
 
     document.getElementById("ceoClearPhotosBtn").addEventListener("click", () => {
       localStorage.removeItem("jwo_ceo_gallery");
       renderOverview();
-      showToast(state.lang === "ur" ? "اضافی تصاویر ہٹا دی گئیں۔" : "Added CEO pictures cleared.");
+      showToast(state.lang === "ur" ? "لوکل پریویو تصاویر ہٹا دی گئیں۔" : "Local preview pictures cleared.");
     });
 
     // Calculator controls
@@ -877,6 +1117,7 @@
       if (e.key === "Escape") {
         closeLightbox();
         closeDonateModal();
+        closeCeoUploadModal();
       }
     });
 
@@ -916,8 +1157,10 @@
     bindEvents();
     applyLanguage(state.lang);
     switchTab(state.activeTab, false);
+    loadSharedCeoGallery();
   }
 
   document.addEventListener("DOMContentLoaded", init);
 })();
+
 

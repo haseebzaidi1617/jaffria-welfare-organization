@@ -173,9 +173,8 @@
             <p id="ceoGallerySubtitle"></p>
           </div>
           <div class="gallery-toolbar">
-            <input type="file" id="ceoPhotoInput" accept="image/*" multiple hidden />
-            <button type="button" class="btn btn-secondary btn-sm" id="ceoAddPhotoBtn">Add Activity Picture (CEO)</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="ceoClearPhotosBtn" hidden>Clear Added</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ceoAddPhotoBtn">Publish Activity Picture (CEO)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ceoClearPhotosBtn" hidden>Clear Local Preview</button>
           </div>
         </div>
         <div class="posters-grid three-col-grid" id="ceoGalleryGrid"></div>
@@ -410,6 +409,55 @@
       </div>
       <div class="bank-cards-list" id="bankCardsList"></div>
       <p class="donate-modal-note" id="donateModalNote"></p>
+    </div>
+  </div>
+
+  <!-- CEO Publish Activity Picture Modal -->
+  <div class="donate-modal" id="ceoUploadModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ceoModalTitle">
+    <div class="donate-modal-card">
+      <div class="donate-modal-header">
+        <div>
+          <h3 id="ceoModalTitle">Publish Activity Picture (CEO)</h3>
+          <p id="ceoModalSubtitle">Upload welfare activity pictures directly to the website repository so every visitor sees them.</p>
+        </div>
+        <button type="button" class="donate-modal-close" id="ceoModalClose" aria-label="Close upload dialog">&times;</button>
+      </div>
+
+      <form id="ceoUploadForm" novalidate>
+        <div class="form-group">
+          <label for="ceoFileInput" id="ceoFileLabel">Select Picture</label>
+          <input type="file" id="ceoFileInput" accept="image/*" required />
+        </div>
+        <div class="ceo-preview-wrap" id="ceoPreviewWrap" hidden>
+          <img id="ceoPreviewImg" src="" alt="Preview" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ceoTitleInput" id="ceoTitleLabel">Activity Title</label>
+            <input type="text" id="ceoTitleInput" placeholder="e.g., Ration Distribution Drive" required />
+          </div>
+          <div class="form-group">
+            <label for="ceoTagInput" id="ceoTagLabel">Category Tag</label>
+            <input type="text" id="ceoTagInput" placeholder="e.g., Field Activity" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ceoDescInput" id="ceoDescLabel">Description (Optional)</label>
+          <textarea id="ceoDescInput" rows="2" placeholder="Brief summary of this activity..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="ceoTokenInput" id="ceoTokenLabel">GitHub Access Token (CEO Only — required to publish for all visitors)</label>
+          <input type="password" id="ceoTokenInput" placeholder="ghp_... or github_pat_..." autocomplete="off" />
+          <label class="checkbox-row" for="ceoRememberToken">
+            <input type="checkbox" id="ceoRememberToken" checked />
+            <span id="ceoRememberLabel">Remember token on this browser</span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="ceoPublishBtn">Publish for All Visitors</button>
+          <button type="button" class="btn btn-secondary" id="ceoLocalPreviewBtn">Preview Locally Only</button>
+        </div>
+      </form>
     </div>
   </div>
 

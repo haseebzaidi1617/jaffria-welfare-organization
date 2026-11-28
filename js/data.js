@@ -36,6 +36,13 @@ window.JWO_DATA = {
       aimsPoster: "assets/images/poster-aims-emerald.jpeg",
       principlesPoster: "assets/images/poster-islamic-principles.jpeg",
       eventBedset: "assets/images/event-bedset-assistance.jpeg"
+    },
+    githubRepo: {
+      owner: "haseebzaidi1617",
+      repo: "jaffria-welfare-organization",
+      branch: "main",
+      galleryJsonPath: "data/ceo-gallery.json",
+      imagesDir: "assets/images/activities"
     }
   },
 
@@ -94,9 +101,10 @@ window.JWO_DATA = {
         announcementsTitle: "Announcements",
         announcementsSubtitle: "Current community appeals, fundraising updates, and milestone announcements.",
         ceoGalleryTitle: "Activities Gallery (Added by CEO)",
-        ceoGallerySubtitle: "Field welfare activities and community moments added by the CEO of the organization.",
-        ceoAddPhotoBtn: "Add Activity Picture (CEO)",
-        ceoClearPhotosBtn: "Clear Added",
+        ceoGallerySubtitle: "Field welfare activities and community moments published by the CEO for all website visitors.",
+        ceoAddPhotoBtn: "Publish Activity Picture (CEO)",
+        ceoClearPhotosBtn: "Clear Local Preview",
+        ceoGalleryEmpty: "No activity pictures added yet. New activity photos published by the CEO will appear here for everyone visiting the website.",
         historyTitle: "History",
         historySubtitle: "Founded on 28 October 2023 in Jamke Chatha to serve humanity, orphans, and underprivileged families.",
         teamTitle: "Organizational Structure & Team",
@@ -214,9 +222,10 @@ window.JWO_DATA = {
         announcementsTitle: "اعلانات",
         announcementsSubtitle: "تازہ ترین فلاحی اپیلیں، مہمات اور اہم اعلانات۔",
         ceoGalleryTitle: "سرگرمیوں کی گیلری (سی ای او کی جانب سے)",
-        ceoGallerySubtitle: "تنظیم کے سی ای او کی جانب سے شامل کردہ فلاحی سرگرمیوں کی تصاویر۔",
-        ceoAddPhotoBtn: "سرگرمی کی تصویر شامل کریں (CEO)",
-        ceoClearPhotosBtn: "اضافی تصاویر ہٹائیں",
+        ceoGallerySubtitle: "تنظیم کے سی ای او کی جانب سے شامل کردہ فلاحی سرگرمیوں کی تصاویر — تمام زائرین کے لیے دستیاب۔",
+        ceoAddPhotoBtn: "تصویر شائع کریں (CEO)",
+        ceoClearPhotosBtn: "لوکل پریویو ہٹائیں",
+        ceoGalleryEmpty: "ابھی تک کوئی سرگرمی کی تصویر شامل نہیں کی گئی۔ سی ای او کی جانب سے شائع کردہ نئی تصاویر تمام زائرین کو یہاں نظر آئیں گی۔",
         historyTitle: "تاریخ",
         historySubtitle: "28 اکتوبر 2023ء کو جامکے چٹھہ میں خدمتِ خلق، یتیم بچوں اور مستحق خاندانوں کی مدد کے لیے بنیاد رکھی گئی۔",
         teamTitle: "تنظیمی ڈھانچہ اور ٹیم",
@@ -862,34 +871,7 @@ window.JWO_DATA = {
     }
   ],
 
-  ceoGallery: [
-    {
-      src: "assets/images/event-bedset-assistance.jpeg",
-      tagEn: "CEO Field Update",
-      tagUr: "سی ای او اپڈیٹ",
-      enTitle: "Orphan Marriage & Household Support Initiative",
-      urTitle: "یتیم بچیوں کی شادی و گھریلو سامان کی فراہمی",
-      enDesc: "Documented welfare assistance drive coordinated with generous donors in Jamke Chatha.",
-      urDesc: "جامکے چٹھہ میں مخیر حضرات کے تعاون سے مستحق خاندان کے لیے بیڈ سیٹ تعاون مہم۔"
-    },
-    {
-      src: "assets/images/banner-crockery-fund.jpeg",
-      tagEn: "Community Asset",
-      tagUr: "مشترکہ اثاثہ",
-      enTitle: "Community Crockery Set Procurement",
-      urTitle: "کمیونٹی کراکری کے سامان کی خریداری",
-      enDesc: "Shared crockery assets procured by the organization for Momineen gatherings and community welfare.",
-      urDesc: "تنظیم کی جانب سے مومنین کی سہولت کے لیے خریدا گیا مشترکہ کراکری کا سامان۔"
-    },
-    {
-      src: "assets/images/poster-aims-emerald.jpeg",
-      tagEn: "Welfare Charter",
-      tagUr: "فلاحی منشور",
-      enTitle: "Community Service & Welfare Roadmap",
-      urTitle: "خدمتِ خلق اور فلاحی منصوبہ بندی",
-      enDesc: "Visualizing our ongoing work across healthcare, education, ration distribution, water plant & Masjid support.",
-      urDesc: "صحت، تعلیم، راشن، واٹر پلانٹ اور مسجد تعاون کے جاری فلاحی منصوبوں کی جھلک۔"
-    }
-  ]
+  ceoGallery: []
 };
+
 
