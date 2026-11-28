@@ -11,9 +11,7 @@
 
   const state = {
     lang: localStorage.getItem("jwo_lang") || "en",
-    theme:
-      localStorage.getItem("jwo_theme") ||
-      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+    theme: localStorage.getItem("jwo_theme") || "light",
     activeTab: "overview",
     calcMembers: 50,
     calcTier: 500,
@@ -73,10 +71,10 @@
     const icon = document.getElementById("themeIcon");
     const label = document.getElementById("themeLabel");
     if (theme === "dark") {
-      icon.innerHTML = ICONS.sun;
+      icon.innerHTML = ICONS.sparkles;
       label.textContent = t.themeLightLabel;
     } else {
-      icon.innerHTML = ICONS.moon;
+      icon.innerHTML = ICONS.droplet;
       label.textContent = t.themeDarkLabel;
     }
   }

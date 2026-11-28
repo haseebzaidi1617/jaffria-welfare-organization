@@ -17,7 +17,8 @@ window.JWO_DATA = {
       logo: "assets/images/logo.jpeg",
       crockeryBanner: "assets/images/banner-crockery-fund.jpeg",
       aimsPoster: "assets/images/poster-aims-emerald.jpeg",
-      principlesPoster: "assets/images/poster-islamic-principles.jpeg"
+      principlesPoster: "assets/images/poster-islamic-principles.jpeg",
+      eventBedset: "assets/images/event-bedset-assistance.jpeg"
     }
   },
 
@@ -31,14 +32,14 @@ window.JWO_DATA = {
       nonPoliticalBadge: "Non-Political • Non-Profit • Community Welfare",
       switchToLang: "اردو",
       switchLangTooltip: "Switch to Urdu (اردو)",
-      themeDarkLabel: "Dark",
-      themeLightLabel: "Light",
+      themeDarkLabel: "Light Blue",
+      themeLightLabel: "Light Green",
       menuLabel: "Menu",
       tabs: [
         { id: "overview", label: "Overview", icon: "home" },
         { id: "history", label: "History", icon: "history" },
         { id: "team", label: "Team", icon: "users" },
-        { id: "current", label: "Current Workings", icon: "activity" },
+        { id: "current", label: "Our Current Projects", icon: "activity" },
         { id: "previous", label: "Previous Activities", icon: "check-circle" },
         { id: "future", label: "Future Missions", icon: "compass" },
         { id: "constitution", label: "Constitution", icon: "book-open" },
@@ -48,7 +49,7 @@ window.JWO_DATA = {
       hero: {
         ctaJoin: "Become a Member (Rs. 500/mo)",
         ctaConstitution: "Read Constitution",
-        ctaCurrent: "See Current Work",
+        ctaCurrent: "See Our Current Projects",
         stats: [
           { value: "Rs. 500", label: "Standard Monthly Fund" },
           { value: "9", label: "Core Welfare Pillars" },
@@ -59,16 +60,16 @@ window.JWO_DATA = {
       sections: {
         aimsTitle: "Aims & Objectives (Aghraz-o-Maqasid)",
         aimsSubtitle: "Nine foundational welfare pillars guiding our service for Momineen and the local community in Jamke Chattha.",
-        postersTitle: "Official Posters & Community Announcements",
-        postersSubtitle: "Click any poster to inspect it in full resolution.",
-        historyTitle: "Our History & Evolution",
-        historySubtitle: "From a grassroots gathering of Momineen in Mohalla Sadaat to an organized, constitutional welfare body.",
+        postersTitle: "Events, Posters & Community Announcements",
+        postersSubtitle: "Click any event picture or poster to inspect it in full resolution.",
+        historyTitle: "History",
+        historySubtitle: "Founded on 28 October 2023 in Jamke Chatha to serve humanity, orphans, and underprivileged families.",
         teamTitle: "Organizational Structure & Team",
         teamSubtitle: "A two-tier governance model ensuring elders' wisdom, majority consensus, and accountable day-to-day execution.",
-        currentTitle: "Current Workings & Ongoing Operations",
-        currentSubtitle: "Active welfare programs, monthly fund mobilization, and transparent community services underway right now.",
-        previousTitle: "Previous Activities & Milestones",
-        previousSubtitle: "Alhamdulillah — concrete steps already accomplished through the unity and generosity of Momineen.",
+        currentTitle: "Current Projects – Jaffria Welfare Organization Jamke Chatha",
+        currentSubtitle: "Active welfare programs supporting orphan families, education, marriage assistance, and medical first aid.",
+        previousTitle: "Previous Activities",
+        previousSubtitle: "Alhamdulillah — completed community welfare initiatives, utility support, and collective marriage donations.",
         futureTitle: "Future Missions & Roadmap",
         futureSubtitle: "Long-term community institutions we are building together — join us with Rs. 300 or Rs. 500 monthly.",
         constitutionTitle: "Constitution (Dastoor)",
@@ -133,14 +134,14 @@ window.JWO_DATA = {
       nonPoliticalBadge: "غیر سیاسی • غیر منافع بخش • فلاحی تنظیم",
       switchToLang: "English",
       switchLangTooltip: "انگریزی زبان منتخب کریں (English)",
-      themeDarkLabel: "تاریک",
-      themeLightLabel: "روشن",
+      themeDarkLabel: "ہلکا نیلا",
+      themeLightLabel: "ہلکا سبز",
       menuLabel: "مینو",
       tabs: [
         { id: "overview", label: "سرورق", icon: "home" },
         { id: "history", label: "تاریخ", icon: "history" },
         { id: "team", label: "تنظیمی ٹیم", icon: "users" },
-        { id: "current", label: "موجودہ کام", icon: "activity" },
+        { id: "current", label: "ہمارے موجودہ منصوبے", icon: "activity" },
         { id: "previous", label: "سابقہ سرگرمیاں", icon: "check-circle" },
         { id: "future", label: "مستقبل کے مشن", icon: "compass" },
         { id: "constitution", label: "دستورِ تنظیم", icon: "book-open" },
@@ -150,7 +151,7 @@ window.JWO_DATA = {
       hero: {
         ctaJoin: "رکن بنیں (ماہانہ 500 روپے)",
         ctaConstitution: "دستور پڑھیں",
-        ctaCurrent: "موجودہ کام دیکھیں",
+        ctaCurrent: "موجودہ منصوبے دیکھیں",
         stats: [
           { value: "500 روپے", label: "ماہانہ بنیادی فنڈ" },
           { value: "9 ستون", label: "اغراض و مقاصد" },
@@ -161,16 +162,16 @@ window.JWO_DATA = {
       sections: {
         aimsTitle: "اغراض و مقاصد",
         aimsSubtitle: "مومنین کی فلاح و بہبود کے لیے جامکے چٹھہ میں قائم پلیٹ فارم کے 9 بنیادی ستون۔",
-        postersTitle: "تنظیمی پوسٹرز اور اعلانات",
-        postersSubtitle: "مکمل تصویر دیکھنے کے لیے کسی بھی پوسٹر پر کلک کریں۔",
-        historyTitle: "تنظیم کی تاریخ اور ارتقاء",
-        historySubtitle: "محلہ سادات جامکے چٹھہ میں مومنین کے باہمی اتحاد سے ایک منظم اور دستوری فلاحی تنظیم تک کا سفر۔",
+        postersTitle: "ایونٹس، پوسٹرز اور اعلانات",
+        postersSubtitle: "مکمل تصویر دیکھنے کے لیے کسی بھی ایونٹ یا پوسٹر پر کلک کریں۔",
+        historyTitle: "تاریخ",
+        historySubtitle: "28 اکتوبر 2023ء کو جامکے چٹھہ میں خدمتِ خلق، یتیم بچوں اور مستحق خاندانوں کی مدد کے لیے بنیاد رکھی گئی۔",
         teamTitle: "تنظیمی ڈھانچہ اور ٹیم",
         teamSubtitle: "بزرگوں کی نظارَت، اکثریتی مشاورت اور ذمہ دار کور کمیٹی پر مشتمل شفاف نظام۔",
-        currentTitle: "موجودہ سرگرمیاں اور جاری کام",
-        currentSubtitle: "اس وقت جاری فلاحی منصوبے، ماہانہ فنڈ مہم اور شفاف کمیونٹی خدمات۔",
-        previousTitle: "سابقہ سرگرمیاں اور سنگِ میل",
-        previousSubtitle: "الحمدللہ مومنین کے تعاون سے مکمل ہونے والے ابتدائی اور اہم فلاحی اقدامات۔",
+        currentTitle: "موجودہ منصوبے — جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ",
+        currentSubtitle: "یتیم خاندانوں، تعلیم، شادی میں معاونت اور فری میڈیکل فرسٹ ایڈ کے جاری فلاحی منصوبے۔",
+        previousTitle: "سابقہ سرگرمیاں",
+        previousSubtitle: "الحمدللہ مسجد و واٹر فلٹریشن پلانٹ کے بل، مرمت اور اجتماعی شادیوں کے لیے مکمل کیے گئے تعاون۔",
         futureTitle: "مستقبل کے منصوبے اور مشن",
         futureSubtitle: "آنے والے بڑے فلاحی ادارے اور پروگرامز — ماہانہ 300 یا 500 روپے سے اپنا حصہ ڈالیں۔",
         constitutionTitle: "دستورِ جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ",
@@ -286,20 +287,20 @@ window.JWO_DATA = {
 
   history: {
     intro: {
-      en: "Jaffria Welfare Organization Jamke Chattha was born in Mohalla Sadaat, Jamke Chattha (District Wazirabad / Gujranwala Region) from a shared conviction among local Momineen: that united, small monthly sacrifices can transform an entire community without relying on politics or personal gain.",
-      ur: "جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ کا آغاز محلہ سادات، جامکے چٹھہ (ضلع وزیرآباد / ریجن گوجرانوالہ) میں مومنین کے اس مشترکہ عزم سے ہوا کہ سیاست اور ذاتی مفاد سے بالاتر ہو کر باہمی اتحاد اور معمولی ماہانہ تعاون سے پورے معاشرے کی فلاح ممکن بنائی جا سکتی ہے۔"
+      en: "Jaffria Welfare Organization Jamke Chatha was founded by Syed Adnan Ali on 28 October 2023, with the support and cooperation of Syed Ahsan Zaidi, Syed Muntazir Mahdi, Syed Samar Zaidi, and Syed Khurram Shahzad. The organization was established with the aim of serving humanity, supporting underprivileged families, helping orphan children, and promoting education, healthcare, and social welfare. Since its establishment, the organization has been working to bring positive changes to the community through various welfare initiatives.",
+      ur: "جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ کی بنیاد سید عدنان علی نے 28 اکتوبر 2023ء کو سید احسن زیدی، سید منتظر مہدی، سید ثمر زیدی اور سید خرم شہزاد کے تعاون اور سرپرستی سے رکھی۔ اس تنظیم کے قیام کا مقصد خدمتِ خلق، مستحق خاندانوں کی مدد، یتیم بچوں کی کفالت و سرپرستی اور تعلیم، صحت اور سماجی فلاح و بہبود کو فروغ دینا ہے۔ اپنے قیام سے لے کر آج تک یہ تنظیم مختلف فلاحی اقدامات کے ذریعے معاشرے میں مثبت تبدیلی لانے کے لیے کوشاں ہے۔"
     },
     highlights: [
       {
-        en: { badge: "Founding Spirit", title: "Rooted in Mohalla Sadaat", text: "Started as a collective platform (known across early posters as Jaffria Welfare Fund & Jaffria Welfare Society) to foster love, coordination, and mutual care among Momineen." },
-        ur: { badge: "بنیادی جذبہ", title: "محلہ سادات سے آغاز", text: "مومنین میں محبت، اتحاد اور باہمی رابطے کے فروغ کے لیے 'جعفریہ ویلفیئر فنڈ' اور 'جعفریہ ویلفیئر سوسائٹی' کے پلیٹ فارم سے اجتماعی خدمت کا آغاز ہوا۔" }
+        en: { badge: "28 October 2023", title: "Foundation by Syed Adnan Ali & Co-Founders", text: "Established in Jamke Chatha by Syed Adnan Ali with the active support and cooperation of Syed Ahsan Zaidi, Syed Muntazir Mahdi, Syed Samar Zaidi, and Syed Khurram Shahzad to serve humanity and support orphan children and deserving families." },
+        ur: { badge: "28 اکتوبر 2023ء", title: "تنظیم کا قیام — سید عدنان علی اور رفقاء", text: "سید عدنان علی نے سید احسن زیدی، سید منتظر مہدی، سید ثمر زیدی اور سید خرم شہزاد کے تعاون سے خدمتِ خلق، یتیم بچوں کی امداد اور تعلیم و صحت کے فروغ کے لیے تنظیم کی بنیاد رکھی۔" }
       },
       {
-        en: { badge: "First Community Asset", title: "Crockery Bank Procurement", text: "With the generous cooperation of Momineen, the organization successfully purchased community crockery items — saving families significant rental expenses during gatherings and Majalis." },
-        ur: { badge: "پہلا مشترکہ اثاثہ", title: "کراکري کے سامان کی خریداری", text: "الحمدللہ مومنین کے تعاون سے تنظیم نے اپنا پہلا بڑا اثاثہ یعنی کراکری کا سامان خریدا تاکہ اجتماعی تقریبات اور مجالس میں سہولت میسر ہو۔" }
+        en: { badge: "Community Assets", title: "Crockery Bank & Essential Facilities", text: "With the generous cooperation of Momineen, the organization procured community crockery items and strengthened local welfare assets for collective gatherings and families in need." },
+        ur: { badge: "مشترکہ اثاثہ جات", title: "کراکري کے سامان کی خریداری", text: "الحمدللہ مومنین کے تعاون سے تنظیم نے کراکری کا مکمل سامان خریدا تاکہ اجتماعی مواقع اور مستحق خاندانوں کو سہولت میسر آ سکے۔" }
       },
       {
-        en: { badge: "Spiritual Foundation", title: "Quran & Ahlulbayt (A.S.) Charter", text: "Published a comprehensive community poster of 24 Guiding Principles, Usul-e-Din, and Furu-e-Din to pair material welfare with moral and spiritual reformation." },
+        en: { badge: "Spiritual Foundation", title: "Quran & Ahlulbayt (A.S.) Guiding Charter", text: "Published a comprehensive community poster of 24 Guiding Principles, Usul-e-Din, and Furu-e-Din to pair material welfare with moral and spiritual reformation." },
         ur: { badge: "روحانی بنیاد", title: "قرآن و اہلبیتؑ کے رہنما اصولوں کی اشاعت", text: "مادی فلاح کے ساتھ ساتھ اخلاقی و دینی تربیت کے لیے 24 رہنما اصولوں، اصولِ دین اور فروعِ دین پر مبنی جامع چارٹر شائع کیا گیا۔" }
       },
       {
@@ -361,59 +362,66 @@ window.JWO_DATA = {
 
   currentWorkings: [
     {
-      statusEn: "Active",
-      statusUr: "جاری ہے",
+      statusEn: "Project 01 • Active",
+      statusUr: "منصوبہ 01 • جاری",
       progress: 85,
-      en: { title: "Monthly Rs. 500 / Rs. 300 Welfare Fund Drive", desc: "Collecting structured monthly contributions from Momineen in Mohalla Sadaat and Jamke Chattha with full receipt-based accounting and monthly reporting." },
-      ur: { title: "ماہانہ 500 / 300 روپے فلاحی فنڈ مہم", desc: "محلہ سادات اور جامکے چٹھہ کے مومنین سے باقاعدہ ماہانہ فنڈ کی وصولی، رسید کا اجرا اور گروپ میں ماہانہ حساب کی اشاعت۔" }
+      en: { title: "1. Free Medical First Aid", desc: "Providing timely free medical first aid, basic medicines, and emergency health support for deserving families and patients in Jamke Chatha." },
+      ur: { title: "1۔ فری میڈیکل فرسٹ ایڈ", desc: "جامکے چٹھہ کے مستحق اور بیمار افراد کو فوری اور مفت طبی امداد (فرسٹ ایڈ) اور بنیادی ادویات کی فراہمی۔" }
     },
     {
-      statusEn: "Operational",
-      statusUr: "فعال اثاثہ",
-      progress: 100,
-      en: { title: "Community Crockery Bank Management", desc: "Operating and safeguarding the purchased community crockery items so Momineen can utilize shared assets cleanly and respectfully." },
-      ur: { title: "کمیونٹی کراکری بینک کی دیکھ بھال", desc: "مومنین کے تعاون سے خریدے گئے کراکری کے سامان کی حفاظت اور اجتماعی مواقع پر اس کا منظم استعمال۔" }
-    },
-    {
-      statusEn: "Ongoing",
-      statusUr: "مسلسل جاری",
-      progress: 75,
-      en: { title: "Deserving Families & Mosque/Imambargah Support", desc: "Assisting verified needy families (Mustahiqeen) and supporting Mosque & Imambargah utility bills alongside water filtration plant upkeep." },
-      ur: { title: "مستحقین کی امداد اور مسجد و امام بارگاہ کے بل", desc: "ضرورت مند خاندانوں کی معاونت، مساجد و امام بارگاہوں کے بلوں کی ادائیگی اور واٹر فلٹریشن پلانٹ کی دیکھ بھال۔" }
-    },
-    {
-      statusEn: "Monthly Cycle",
-      statusUr: "ماہانہ نظام",
+      statusEn: "Project 02 • Active",
+      statusUr: "منصوبہ 02 • جاری",
       progress: 90,
-      en: { title: "Weekly Coordination & Monthly General Meetings", desc: "Core Committee maintains weekly coordination and holds at least one mandatory monthly meeting where every member has full right to voice opinions." },
-      ur: { title: "ہفتہ وار رابطہ اور ماہانہ لازمی میٹنگز", desc: "کور کمیٹی کا ہفتہ وار رابطہ اور ہر ماہ کم از کم ایک لازمی میٹنگ جس میں ہر رکن کو رائے دینے کا پورا حق حاصل ہے۔" }
+      en: { title: "2. Ration Distribution to Orphan Families", desc: "Regular, dignified monthly food ration distribution ensuring orphan households and widows never face hunger." },
+      ur: { title: "2۔ یتیم خاندانوں میں راشن کی تقسیم", desc: "یتیم بچوں والے خاندانوں اور بیواؤں کو باعزت طریقے سے ماہانہ راشن کی باقاعدہ فراہمی۔" }
+    },
+    {
+      statusEn: "Project 03 • In Progress",
+      statusUr: "منصوبہ 03 • جاری",
+      progress: 70,
+      en: { title: "3. School Project", desc: "Developing our community School System initiative (Light of Education) to provide quality schooling and learning opportunities for every child." },
+      ur: { title: "3۔ سکول پروجیکٹ", desc: "تعلیم کی روشنی کے مشن کے تحت معیاری سکول سسٹم کا منصوبہ تاکہ ہر بچہ بہتر تعلیم حاصل کر سکے۔" }
+    },
+    {
+      statusEn: "Project 04 • Active",
+      statusUr: "منصوبہ 04 • جاری",
+      progress: 80,
+      en: { title: "4. Marriage Assistance for Orphan Girls", desc: "Supporting dignified weddings for orphan daughters, including active joint bed-set and household assistance drives (Rs. 80,000 community bed-set campaign)." },
+      ur: { title: "4۔ یتیم بچیوں کی شادی میں معاونت", desc: "یتیم بچیوں کی باعزت رخصتی کے لیے ضروری گھریلو سامان، بیڈ سیٹ تعاون (80,000 روپے کا مشترکہ منصوبہ) اور مالی مدد۔" }
+    },
+    {
+      statusEn: "Project 05 • Active",
+      statusUr: "منصوبہ 05 • جاری",
+      progress: 88,
+      en: { title: "5. Educational Support for Orphan Children", desc: "Covering school fees, books, uniforms, and educational guidance so orphan children continue their studies uninterrupted." },
+      ur: { title: "5۔ یتیم بچوں کی تعلیمی معاونت", desc: "یتیم بچوں کی فیسوں، کتابوں، یونیفارم اور تعلیمی ضروریات کی مستقل کفالت و رہنمائی۔" }
     }
   ],
 
   previousActivities: [
     {
-      dateEn: "Milestone 01",
-      dateUr: "سنگِ میل 01",
-      en: { title: "Purchase of Community Crockery Set", desc: "Alhamdulillah, through united contributions from Momineen, the first major community asset — complete crockery items — was successfully procured." },
-      ur: { title: "کراکري کے سامان کی کامیاب خریداری", desc: "الحمدللہ آپ مومنین کے تعاون سے کراکری کا مکمل سامان خریدا جا چکا ہے جو تنظیم کا پہلا عملی اثاثہ ہے۔" }
+      dateEn: "Activity 01",
+      dateUr: "سرگرمی 01",
+      en: { title: "1. Monthly Utility Bills Support for Masjid and Water Filtration Plant", desc: "Consistently supporting monthly electricity and utility bills for the Masjid and the community water filtration plant so worship and clean water remain uninterrupted." },
+      ur: { title: "1۔ مسجد اور واٹر فلٹریشن پلانٹ کے ماہانہ بلوں کی ادائیگی", desc: "مسجد اور کمیونٹی واٹر فلٹریشن پلانٹ کے ماہانہ بجلی و دیگر بلوں کی بروقت اور مستقل ادائیگی میں تعاون۔" }
     },
     {
-      dateEn: "Milestone 02",
-      dateUr: "سنگِ میل 02",
-      en: { title: "Publication of Quran & Ahlulbayt (A.S.) Guiding Poster", desc: "Designed and distributed the educational poster featuring 24 moral principles, 5 Usul-e-Din, 10 Furu-e-Din, and awareness on major sins across Jamke Chattha." },
-      ur: { title: "قرآن و اہلبیتؑ کے رہنما اصولوں کے پوسٹر کی اشاعت", desc: "جامکے چٹھہ میں 24 اخلاقی اصول، اصولِ دین، فروعِ دین اور گناہِ کبیرہ سے آگاہی پر مبنی پوسٹر شائع کر کے تقسیم کیا گیا۔" }
+      dateEn: "Activity 02",
+      dateUr: "سرگرمی 02",
+      en: { title: "2. Water Filtration Plant Repair and Maintenance", desc: "Carried out repair, servicing, and ongoing maintenance of the community water filtration plant to guarantee safe, clean drinking water for residents." },
+      ur: { title: "2۔ واٹر فلٹریشن پلانٹ کی مرمت و دیکھ بھال", desc: "علاقہ مکینوں کو پینے کے صاف پانی کی فراہمی یقینی بنانے کے لیے واٹر فلٹریشن پلانٹ کی مرمت اور دیکھ بھال۔" }
     },
     {
-      dateEn: "Milestone 03",
-      dateUr: "سنگِ میل 03",
-      en: { title: "9-Pillar Welfare Roadmap & Mohalla Mobilization", desc: "Established our Mohalla Sadaat outreach network with dedicated contact representatives and launched the 9-pillar community charter." },
-      ur: { title: "9 نکاتی فلاحی منشور اور محلہ سادات میں رابطہ مہم", desc: "محلہ سادات جامکے چٹھہ میں رابطہ نمبرز کے ذریعے مومنین کو جوڑنے اور 9 اغراض و مقاصد کو متعارف کرانے کی کامیاب مہم۔" }
+      dateEn: "Activity 03",
+      dateUr: "سرگرمی 03",
+      en: { title: "3. Financial Donations for Collective Marriage Ceremonies (Ijtimai Shadi)", desc: "Provided financial donations and collective support toward Ijtimai Shadi (collective marriage ceremonies) to ease the burden on deserving families." },
+      ur: { title: "3۔ اجتماعی شادی (Ijtimai Shadi) کی تقریبات کے لیے مالی تعاون", desc: "مستحق خاندانوں کی بوجھ میں کمی اور باعزت رخصتی کے لیے اجتماعی شادی کی تقریبات میں مالی عطیات اور تعاون۔" }
     },
     {
       dateEn: "Milestone 04",
       dateUr: "سنگِ میل 04",
-      en: { title: "Drafting & Ratifying the Organization Constitution", desc: "Unified rules for Rs. 500 membership, 2-member recommendation, receipt-mandatory payouts, Nizarat oversight, and non-political discipline." },
-      ur: { title: "تنظیمی دستور کی تشکیل اور منظوری", desc: "ماہانہ 500 روپے فنڈ، 2 اراکین کی سفارش، رسید کی پابندی، نظارَت کی سرپرستی اور غیر سیاسی نظم و ضبط کا دستور نافذ کیا گیا۔" }
+      en: { title: "4. Purchase of Community Crockery Set & Guiding Principles Charter", desc: "Alhamdulillah, procured community crockery assets and published the Quran & Ahlulbayt (A.S.) Guiding Principles poster across Jamke Chatha." },
+      ur: { title: "4۔ کراکری کے سامان کی خریداری اور رہنما اصولوں کی اشاعت", desc: "الحمدللہ مومنین کے تعاون سے کراکری کا سامان خریدا گیا اور قرآن و اہلبیتؑ کے رہنما اصولوں کا پوسٹر شائع کیا گیا۔" }
     }
   ],
 
@@ -713,6 +721,13 @@ window.JWO_DATA = {
   },
 
   posters: [
+    {
+      src: "assets/images/event-bedset-assistance.jpeg",
+      enTitle: "Event: Bed Set Assistance Appeal",
+      urTitle: "ایونٹ: اہم اطلاع بیڈ سیٹ تعاون",
+      enDesc: "Joint community welfare event: Rs. 80,000 bed set drive (Rs. 45,000 donor pledge, Rs. 25,000 approved by Jaffria Welfare, Rs. 10,000 appeal).",
+      urDesc: "مشترکہ فلاحی تعاون: 80,000 روپے بیڈ سیٹ مہم (45,000 مخیر حضرات، 25,000 جعفریہ ویلفیئر کی منظور شدہ امداد، 10,000 کمی)۔"
+    },
     {
       src: "assets/images/logo.jpeg",
       enTitle: "Official Organization Emblem",
