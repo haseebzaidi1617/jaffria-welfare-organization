@@ -8,7 +8,7 @@
 window.JWO_DATA = {
   meta: {
     phoneNumbers: [
-      { display: "0307-5439360", raw: "923075439360", tel: "+923075439360", primary: true },
+      { display: "03192626926", raw: "923192626926", tel: "+923192626926", primary: true },
       { display: "0309-3334446", raw: "923093334446", tel: "+923093334446", primary: true },
       { display: "0313-5074949", raw: "923135074949", tel: "+923135074949", primary: false },
       { display: "0300-1561464", raw: "923001561464", tel: "+923001561464", primary: false }
@@ -102,8 +102,7 @@ window.JWO_DATA = {
         announcementsSubtitle: "Current community appeals, fundraising updates, and milestone announcements.",
         ceoGalleryTitle: "Activities Gallery (Added by CEO)",
         ceoGallerySubtitle: "Field welfare activities and community moments published by the CEO for all website visitors.",
-        ceoAddPhotoBtn: "Publish Activity Picture (CEO)",
-        ceoClearPhotosBtn: "Clear Local Preview",
+        ceoAddPhotoBtn: "Publish Activity Pictures (CEO)",
         ceoGalleryEmpty: "No activity pictures added yet. New activity photos published by the CEO will appear here for everyone visiting the website.",
         historyTitle: "History",
         historySubtitle: "Founded on 28 October 2023 in Jamke Chatha to serve humanity, orphans, and underprivileged families.",
@@ -223,8 +222,7 @@ window.JWO_DATA = {
         announcementsSubtitle: "تازہ ترین فلاحی اپیلیں، مہمات اور اہم اعلانات۔",
         ceoGalleryTitle: "سرگرمیوں کی گیلری (سی ای او کی جانب سے)",
         ceoGallerySubtitle: "تنظیم کے سی ای او کی جانب سے شامل کردہ فلاحی سرگرمیوں کی تصاویر — تمام زائرین کے لیے دستیاب۔",
-        ceoAddPhotoBtn: "تصویر شائع کریں (CEO)",
-        ceoClearPhotosBtn: "لوکل پریویو ہٹائیں",
+        ceoAddPhotoBtn: "سرگرمی کی تصاویر شائع کریں (CEO)",
         ceoGalleryEmpty: "ابھی تک کوئی سرگرمی کی تصویر شامل نہیں کی گئی۔ سی ای او کی جانب سے شائع کردہ نئی تصاویر تمام زائرین کو یہاں نظر آئیں گی۔",
         historyTitle: "تاریخ",
         historySubtitle: "28 اکتوبر 2023ء کو جامکے چٹھہ میں خدمتِ خلق، یتیم بچوں اور مستحق خاندانوں کی مدد کے لیے بنیاد رکھی گئی۔",

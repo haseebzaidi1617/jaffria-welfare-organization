@@ -151,7 +151,7 @@
     });
   }
 
-  function renderMediaGrid(gridId, items, badgeFieldPrefix) {
+  function renderMediaGrid(gridId, items, badgeFieldPrefix, allowDelete = false) {
     const lang = state.lang;
     const grid = document.getElementById(gridId);
     if (!grid) return;
@@ -172,6 +172,18 @@
       }
       body.appendChild(el("h3", "", lang === "ur" ? p.urTitle : p.enTitle));
       body.appendChild(el("p", "", lang === "ur" ? p.urDesc : p.enDesc));
+
+      if (allowDelete) {
+        const actions = el("div", "poster-actions-row");
+        const delBtn = el("button", "btn btn-danger btn-sm", lang === "ur" ? "حذف کریں" : "Delete");
+        delBtn.type = "button";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openDeleteConfirmModal(p);
+        });
+        actions.appendChild(delBtn);
+        body.appendChild(actions);
+      }
 
       card.appendChild(img);
       card.appendChild(body);
@@ -239,28 +251,24 @@
     // 1. Events Posters Grid
     document.getElementById("eventsPostersTitle").textContent = t.sections.eventsPostersTitle;
     document.getElementById("eventsPostersSubtitle").textContent = t.sections.eventsPostersSubtitle;
-    renderMediaGrid("eventsPostersGrid", DATA.eventsPosters, null);
+    renderMediaGrid("eventsPostersGrid", DATA.eventsPosters, null, false);
 
     // 2. Announcements Grid
     document.getElementById("announcementsTitle").textContent = t.sections.announcementsTitle;
     document.getElementById("announcementsSubtitle").textContent = t.sections.announcementsSubtitle;
-    renderMediaGrid("announcementsGrid", DATA.announcements, "badge");
+    renderMediaGrid("announcementsGrid", DATA.announcements, "badge", false);
 
-    // 3. CEO Activities Gallery Grid (Shared across all visitors + optional local preview)
+    // 3. CEO Activities Gallery Grid (Shared across all visitors)
     document.getElementById("ceoGalleryTitle").textContent = t.sections.ceoGalleryTitle;
     document.getElementById("ceoGallerySubtitle").textContent = t.sections.ceoGallerySubtitle;
     document.getElementById("ceoAddPhotoBtn").textContent = t.sections.ceoAddPhotoBtn;
-    const storedCeo = getStoredCeoPhotos();
-    const clearBtn = document.getElementById("ceoClearPhotosBtn");
-    clearBtn.textContent = t.sections.ceoClearPhotosBtn;
-    clearBtn.hidden = storedCeo.length === 0;
-    const combinedCeo = [...storedCeo, ...state.remoteCeoGallery, ...DATA.ceoGallery];
+    const combinedCeo = [...state.remoteCeoGallery, ...DATA.ceoGallery];
     if (combinedCeo.length === 0) {
       const ceoGrid = document.getElementById("ceoGalleryGrid");
       ceoGrid.innerHTML = "";
       ceoGrid.appendChild(el("div", "gallery-empty-state", t.sections.ceoGalleryEmpty));
     } else {
-      renderMediaGrid("ceoGalleryGrid", combinedCeo, "tag");
+      renderMediaGrid("ceoGalleryGrid", combinedCeo, "tag", true);
     }
 
     if (document.getElementById("donateModal").classList.contains("open")) {
@@ -716,27 +724,27 @@
   }
 
   /* ============================================================
-     CEO Activities Gallery: Shared Repo Sync + Local Preview
+     CEO Activities Gallery: Secure Backend API Integration
      ============================================================ */
-  function getStoredCeoPhotos() {
-    try {
-      const raw = localStorage.getItem("jwo_ceo_gallery");
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function saveStoredCeoPhotos(items) {
-    try {
-      localStorage.setItem("jwo_ceo_gallery", JSON.stringify(items));
-    } catch {
-      // Ignore quota exceeded gracefully
-    }
-  }
+  let pendingDeleteItem = null;
 
   async function loadSharedCeoGallery() {
+    if (window.location.protocol !== "file:") {
+      try {
+        const apiRes = await fetch(`/api/gallery?t=${Date.now()}`, { cache: "no-store" });
+        if (apiRes.ok) {
+          const data = await apiRes.json();
+          if (Array.isArray(data.items)) {
+            state.remoteCeoGallery = data.items;
+            renderOverview();
+            return;
+          }
+        }
+      } catch {
+        // Fall back to static manifest for read-only viewing
+      }
+    }
+
     const repo = DATA.meta.githubRepo;
     const rawUrl = `https://raw.githubusercontent.com/${repo.owner}/${repo.repo}/${repo.branch}/${repo.galleryJsonPath}?t=${Date.now()}`;
     const localUrl = `${repo.galleryJsonPath}?t=${Date.now()}`;
@@ -753,35 +761,78 @@
           return;
         }
       } catch {
-        // Try next candidate silently
+        // Try next candidate
       }
+    }
+  }
+
+  async function validateBackendToken(bannerEl, actionBtn) {
+    const isUr = state.lang === "ur";
+    bannerEl.className = "auth-status-banner";
+    bannerEl.textContent = isUr ? "سرور پر گٹ ہب ٹوکن کی تصدیق ہو رہی ہے..." : "Validating server GitHub token...";
+    actionBtn.disabled = true;
+
+    if (window.location.protocol === "file:") {
+      bannerEl.classList.add("is-error");
+      bannerEl.textContent = isUr
+        ? "تصویر اپلوڈ یا حذف کرنے کے لیے محفوظ بیک اینڈ سرور (/api/gallery) اور GITHUB_TOKEN درکار ہے۔"
+        : "Backend server (/api/gallery) with server-side GITHUB_TOKEN is required for uploads and deletions.";
+      return { valid: false, error: bannerEl.textContent };
+    }
+
+    try {
+      const res = await fetch(`/api/gallery?action=validate&t=${Date.now()}`, { cache: "no-store" });
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error(
+          isUr
+            ? "محفوظ بیک اینڈ اینڈپوائنٹ (/api/gallery) دستیاب نہیں ہے۔ براہِ کرم سرور (Vercel یا server.py) پر GITHUB_TOKEN سیٹ کریں۔"
+            : "Secure backend endpoint (/api/gallery) is not active. Deploy with serverless backend (Vercel or server.py) and configure GITHUB_TOKEN."
+        );
+      }
+
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        throw new Error(data.error || (isUr ? "گٹ ہب ٹوکن غائب یا غیر مؤثر ہے۔" : "GitHub token is missing, invalid, or expired."));
+      }
+
+      bannerEl.classList.add("is-valid");
+      bannerEl.textContent = isUr
+        ? "سرور گٹ ہب ٹوکن کی تصدیق ہو گئی — آپ تصاویر شائع یا حذف کر سکتے ہیں۔"
+        : "Server GitHub token verified — authorized to upload or delete images.";
+      actionBtn.disabled = false;
+      return { valid: true };
+    } catch (err) {
+      bannerEl.classList.add("is-error");
+      bannerEl.textContent = err.message || "Token validation failed.";
+      actionBtn.disabled = true;
+      return { valid: false, error: bannerEl.textContent };
     }
   }
 
   function openCeoUploadModal() {
     const modal = document.getElementById("ceoUploadModal");
-    const savedToken = localStorage.getItem("jwo_ceo_gh_token") || "";
-    if (savedToken) {
-      document.getElementById("ceoTokenInput").value = savedToken;
-    }
     const isUr = state.lang === "ur";
-    document.getElementById("ceoModalTitle").textContent = isUr ? "سرگرمی کی تصویر شائع کریں (CEO)" : "Publish Activity Picture (CEO)";
+    document.getElementById("ceoModalTitle").textContent = isUr
+      ? "سرگرمی کی تصاویر شائع کریں (CEO)"
+      : "Publish Activity Pictures (CEO)";
     document.getElementById("ceoModalSubtitle").textContent = isUr
-      ? "شائع کی گئی تصاویر براہِ راست ویب سائٹ میں شامل ہو جاتی ہیں تاکہ ہر زائر دیکھ سکے۔"
-      : "Upload welfare activity pictures directly to the website repository so every visitor sees them.";
-    document.getElementById("ceoFileLabel").textContent = isUr ? "تصویر منتخب کریں" : "Select Picture";
-    document.getElementById("ceoTitleLabel").textContent = isUr ? "سرگرمی کا عنوان" : "Activity Title";
+      ? "ایک یا ایک سے زیادہ تصاویر منتخب کریں — تمام زائرین کو ویب سائٹ پر نظر آئیں گی۔"
+      : "Select one or multiple activity pictures to publish securely for all visitors.";
+    document.getElementById("ceoFileLabel").textContent = isUr
+      ? "تصاویر منتخب کریں (ایک سے زیادہ ممکن ہیں)"
+      : "Select Pictures (Multiple Allowed)";
+    document.getElementById("ceoTitleLabel").textContent = isUr
+      ? "سرگرمی کا عنوان (متعدد تصاویر کے لیے اختیاری)"
+      : "Activity Title (Optional for multiple files)";
     document.getElementById("ceoTagLabel").textContent = isUr ? "کیٹیگری ٹیگ" : "Category Tag";
     document.getElementById("ceoDescLabel").textContent = isUr ? "تفصیل (اختیاری)" : "Description (Optional)";
-    document.getElementById("ceoTokenLabel").textContent = isUr
-      ? "گٹ ہب ایکسس ٹوکن (صرف سی ای او کے لیے — تمام زائرین تک اشاعت کے لیے)"
-      : "GitHub Access Token (CEO Only — required to publish for all visitors)";
-    document.getElementById("ceoRememberLabel").textContent = isUr ? "اس براؤزر میں ٹوکن محفوظ رکھیں" : "Remember token on this browser";
     document.getElementById("ceoPublishBtn").textContent = isUr ? "تمام زائرین کے لیے شائع کریں" : "Publish for All Visitors";
-    document.getElementById("ceoLocalPreviewBtn").textContent = isUr ? "صرف لوکل پریویو" : "Preview Locally Only";
+    document.getElementById("ceoCancelUploadBtn").textContent = isUr ? "منسوخ کریں" : "Cancel";
 
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
+    validateBackendToken(document.getElementById("ceoAuthStatus"), document.getElementById("ceoPublishBtn"));
   }
 
   function closeCeoUploadModal() {
@@ -790,121 +841,85 @@
     modal.setAttribute("aria-hidden", "true");
   }
 
-  function compressImageToJpegDataUrl(file, maxWidth = 1280, quality = 0.84) {
+  function openDeleteConfirmModal(item) {
+    pendingDeleteItem = item;
+    const modal = document.getElementById("deleteConfirmModal");
+    const isUr = state.lang === "ur";
+    const itemTitle = isUr ? item.urTitle : item.enTitle;
+
+    document.getElementById("deleteModalTitle").textContent = isUr ? "گیلری تصویر حذف کریں" : "Delete Gallery Picture";
+    document.getElementById("deleteModalSubtitle").textContent = isUr
+      ? `کیا آپ واقعی "${itemTitle}" کو مستقل طور پر حذف کرنا چاہتے ہیں؟`
+      : `Are you sure you want to permanently delete "${itemTitle}"?`;
+    document.getElementById("confirmDeleteBtn").textContent = isUr ? "مستقل حذف کریں" : "Delete Permanently";
+    document.getElementById("cancelDeleteBtn").textContent = isUr ? "منسوخ کریں" : "Cancel";
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    validateBackendToken(document.getElementById("deleteAuthStatus"), document.getElementById("confirmDeleteBtn"));
+  }
+
+  function closeDeleteConfirmModal() {
+    pendingDeleteItem = null;
+    const modal = document.getElementById("deleteConfirmModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  function readFileAsDataUrl(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onerror = () => reject(new Error("Could not read file"));
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error("Invalid image"));
-        img.onload = () => {
-          const scale = Math.min(1, maxWidth / img.width);
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", quality));
-        };
-        img.src = reader.result;
-      };
+      reader.onerror = () => reject(new Error(`Could not read ${file.name}`));
+      reader.onload = () => resolve(String(reader.result || ""));
       reader.readAsDataURL(file);
     });
   }
 
-  function utf8ToBase64(str) {
-    const bytes = new TextEncoder().encode(str);
-    let bin = "";
-    bytes.forEach((b) => {
-      bin += String.fromCharCode(b);
-    });
-    return btoa(bin);
+  async function prepareImagePayload(file, maxWidth = 1280, quality = 0.82) {
+    const rawDataUrl = await readFileAsDataUrl(file);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("Canvas decode skipped"));
+        image.src = rawDataUrl;
+      });
+
+      const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const compressed = canvas.toDataURL("image/jpeg", quality);
+      return {
+        name: file.name,
+        contentType: "image/jpeg",
+        base64: compressed.split(",")[1]
+      };
+    } catch {
+      // Cross-platform fallback (e.g. HEIC on iOS Safari) if browser cannot canvas-decode
+      return {
+        name: file.name,
+        contentType: file.type || "image/jpeg",
+        base64: rawDataUrl.split(",")[1] || ""
+      };
+    }
   }
 
-  function base64ToUtf8(b64) {
-    const bin = atob(b64.replace(/\s/g, ""));
-    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-    return new TextDecoder().decode(bytes);
-  }
-
-  async function publishCeoPhotoToGitHub({ file, title, tag, desc, token }) {
-    const repo = DATA.meta.githubRepo;
-    const apiBase = `https://api.github.com/repos/${repo.owner}/${repo.repo}/contents`;
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "Content-Type": "application/json"
-    };
-
-    const dataUrl = await compressImageToJpegDataUrl(file);
-    const imgBase64 = dataUrl.split(",")[1];
-    const safeSlug = (title || "activity")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 32) || "activity";
-    const fileName = `${Date.now()}-${safeSlug}.jpg`;
-    const imgPath = `${repo.imagesDir}/${fileName}`;
-
-    // 1. Commit the image file into assets/images/activities/
-    const imgPutRes = await fetch(`${apiBase}/${imgPath}`, {
-      method: "PUT",
-      headers,
-      body: JSON.stringify({
-        message: `CEO gallery upload: ${fileName}`,
-        content: imgBase64,
-        branch: repo.branch
-      })
+  async function uploadBatchToBackend(batch, title, tag, desc) {
+    const res = await fetch("/api/gallery", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ files: batch, title, tag, desc })
     });
-    if (!imgPutRes.ok) {
-      const err = await imgPutRes.json().catch(() => ({}));
-      throw new Error(err.message || `GitHub image upload failed (${imgPutRes.status})`);
+    const contentType = res.headers.get("content-type") || "";
+    const data = contentType.includes("application/json") ? await res.json() : {};
+    if (!res.ok) {
+      throw new Error(data.error || `Upload failed (${res.status}).`);
     }
-
-    // 2. Fetch existing data/ceo-gallery.json SHA & content
-    let currentList = [];
-    let currentSha = undefined;
-    const jsonGetRes = await fetch(`${apiBase}/${repo.galleryJsonPath}?ref=${repo.branch}`, { headers });
-    if (jsonGetRes.ok) {
-      const jsonMeta = await jsonGetRes.json();
-      currentSha = jsonMeta.sha;
-      try {
-        const parsed = JSON.parse(base64ToUtf8(jsonMeta.content));
-        if (Array.isArray(parsed)) currentList = parsed;
-      } catch {
-        currentList = [];
-      }
-    }
-
-    const newItem = {
-      src: `https://raw.githubusercontent.com/${repo.owner}/${repo.repo}/${repo.branch}/${imgPath}`,
-      tagEn: tag || "CEO Update",
-      tagUr: tag || "سی ای او اپڈیٹ",
-      enTitle: title,
-      urTitle: title,
-      enDesc: desc || "Welfare activity picture published by the CEO of Jaffria Welfare Organization.",
-      urDesc: desc || "جعفریہ ویلفیئر آرگنائزیشن کے سی ای او کی جانب سے شائع کردہ فلاحی سرگرمی کی تصویر۔",
-      publishedAt: new Date().toISOString()
-    };
-
-    const updatedList = [newItem, ...currentList];
-    const jsonPutRes = await fetch(`${apiBase}/${repo.galleryJsonPath}`, {
-      method: "PUT",
-      headers,
-      body: JSON.stringify({
-        message: `Publish CEO activity photo: ${title}`,
-        content: utf8ToBase64(JSON.stringify(updatedList, null, 2)),
-        sha: currentSha,
-        branch: repo.branch
-      })
-    });
-
-    if (!jsonPutRes.ok) {
-      const err = await jsonPutRes.json().catch(() => ({}));
-      throw new Error(err.message || `Gallery JSON update failed (${jsonPutRes.status})`);
-    }
-
-    state.remoteCeoGallery = updatedList;
+    return data;
   }
 
   /* ============================================================
@@ -978,103 +993,182 @@
       if (e.target.id === "donateModal") closeDonateModal();
     });
 
-    // CEO Activities Gallery Modal & Publish
+    // CEO Activities Gallery Modal (Multi-Image Upload + Backend Token Auth)
     document.getElementById("ceoAddPhotoBtn").addEventListener("click", openCeoUploadModal);
     document.getElementById("ceoModalClose").addEventListener("click", closeCeoUploadModal);
+    document.getElementById("ceoCancelUploadBtn").addEventListener("click", closeCeoUploadModal);
     document.getElementById("ceoUploadModal").addEventListener("click", (e) => {
       if (e.target.id === "ceoUploadModal") closeCeoUploadModal();
     });
 
     const ceoFileInput = document.getElementById("ceoFileInput");
-    ceoFileInput.addEventListener("change", () => {
-      const file = ceoFileInput.files && ceoFileInput.files[0];
+    ceoFileInput.addEventListener("change", async () => {
+      const files = Array.from(ceoFileInput.files || []);
       const wrap = document.getElementById("ceoPreviewWrap");
-      if (!file) {
+      const grid = document.getElementById("ceoPreviewGrid");
+      const countEl = document.getElementById("ceoPreviewCount");
+      grid.innerHTML = "";
+
+      if (files.length === 0) {
         wrap.hidden = true;
         return;
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById("ceoPreviewImg").src = reader.result;
-        wrap.hidden = false;
-      };
-      reader.readAsDataURL(file);
+
+      countEl.textContent =
+        state.lang === "ur"
+          ? `${files.length} تصویر/تصاویر منتخب کی گئیں`
+          : `${files.length} picture(s) selected`;
+      wrap.hidden = false;
+
+      for (const file of files) {
+        try {
+          const url = await readFileAsDataUrl(file);
+          const thumb = el("img", "ceo-preview-thumb");
+          thumb.src = url;
+          thumb.alt = file.name;
+          grid.appendChild(thumb);
+        } catch {
+          // Skip unreadable preview thumbnail safely
+        }
+      }
     });
 
     document.getElementById("ceoUploadForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const file = ceoFileInput.files && ceoFileInput.files[0];
+      const files = Array.from(ceoFileInput.files || []);
       const title = document.getElementById("ceoTitleInput").value.trim();
       const tag = document.getElementById("ceoTagInput").value.trim();
       const desc = document.getElementById("ceoDescInput").value.trim();
-      const token = document.getElementById("ceoTokenInput").value.trim();
-      const remember = document.getElementById("ceoRememberToken").checked;
-
-      if (!file || !title) {
-        showToast(state.lang === "ur" ? "براہِ کرم تصویر اور عنوان منتخب کریں۔" : "Please select a picture and enter a title.");
-        return;
-      }
-      if (!token) {
-        showToast(state.lang === "ur" ? "تمام زائرین کے لیے شائع کرنے کے لیے گٹ ہب ٹوکن درج کریں۔" : "Please enter the CEO GitHub token to publish for all visitors.");
-        return;
-      }
-
-      if (remember) {
-        localStorage.setItem("jwo_ceo_gh_token", token);
-      } else {
-        localStorage.removeItem("jwo_ceo_gh_token");
-      }
-
       const publishBtn = document.getElementById("ceoPublishBtn");
+      const statusBanner = document.getElementById("ceoAuthStatus");
+
+      if (files.length === 0) {
+        showToast(state.lang === "ur" ? "براہِ کرم کم از کم ایک تصویر منتخب کریں۔" : "Please select at least one picture.");
+        return;
+      }
+
+      const authCheck = await validateBackendToken(statusBanner, publishBtn);
+      if (!authCheck.valid) {
+        showToast(authCheck.error);
+        return;
+      }
+
       publishBtn.disabled = true;
-      publishBtn.textContent = state.lang === "ur" ? "شائع ہو رہا ہے..." : "Publishing...";
       try {
-        await publishCeoPhotoToGitHub({ file, title, tag, desc, token });
+        // Prepare compressed payloads across iOS/Android/Desktop
+        const prepared = [];
+        for (let i = 0; i < files.length; i += 1) {
+          publishBtn.textContent =
+            state.lang === "ur"
+              ? `تیاری (${i + 1}/${files.length})...`
+              : `Preparing (${i + 1}/${files.length})...`;
+          prepared.push(await prepareImagePayload(files[i]));
+        }
+
+        // Send in size-safe batches (~2.2 MB max base64 per POST)
+        const MAX_BATCH_CHARS = 2_200_000;
+        let currentBatch = [];
+        let currentSize = 0;
+        let latestItems = null;
+        let uploadedTotal = 0;
+
+        for (let i = 0; i < prepared.length; i += 1) {
+          const item = prepared[i];
+          if (currentBatch.length > 0 && currentSize + item.base64.length > MAX_BATCH_CHARS) {
+            publishBtn.textContent =
+              state.lang === "ur"
+                ? `اپلوڈ ہو رہا ہے (${uploadedTotal}/${prepared.length})...`
+                : `Uploading (${uploadedTotal}/${prepared.length})...`;
+            const resData = await uploadBatchToBackend(currentBatch, title, tag, desc);
+            latestItems = resData.items;
+            uploadedTotal += currentBatch.length;
+            currentBatch = [];
+            currentSize = 0;
+          }
+          currentBatch.push(item);
+          currentSize += item.base64.length;
+        }
+
+        if (currentBatch.length > 0) {
+          publishBtn.textContent =
+            state.lang === "ur"
+              ? `اپلوڈ ہو رہا ہے (${uploadedTotal + currentBatch.length}/${prepared.length})...`
+              : `Uploading (${uploadedTotal + currentBatch.length}/${prepared.length})...`;
+          const resData = await uploadBatchToBackend(currentBatch, title, tag, desc);
+          latestItems = resData.items;
+          uploadedTotal += currentBatch.length;
+        }
+
+        if (Array.isArray(latestItems)) {
+          state.remoteCeoGallery = latestItems;
+        } else {
+          await loadSharedCeoGallery();
+        }
         renderOverview();
         closeCeoUploadModal();
         document.getElementById("ceoUploadForm").reset();
+        document.getElementById("ceoPreviewGrid").innerHTML = "";
         document.getElementById("ceoPreviewWrap").hidden = true;
-        showToast(state.lang === "ur" ? "تصویر تمام زائرین کے لیے کامیابی سے شائع ہو گئی!" : "Published! All website visitors can now see this picture.");
+        showToast(
+          state.lang === "ur"
+            ? `${uploadedTotal} تصویر/تصاویر کامیابی سے شائع ہو گئیں!`
+            : `Published ${uploadedTotal} picture(s) for all visitors!`
+        );
       } catch (err) {
-        showToast(err.message || "Publish failed");
+        showToast(err.message || "Upload failed");
       } finally {
         publishBtn.disabled = false;
         publishBtn.textContent = state.lang === "ur" ? "تمام زائرین کے لیے شائع کریں" : "Publish for All Visitors";
       }
     });
 
-    document.getElementById("ceoLocalPreviewBtn").addEventListener("click", async () => {
-      const file = ceoFileInput.files && ceoFileInput.files[0];
-      const title = document.getElementById("ceoTitleInput").value.trim() || "Welfare Activity";
-      const tag = document.getElementById("ceoTagInput").value.trim();
-      const desc = document.getElementById("ceoDescInput").value.trim();
-      if (!file) {
-        showToast(state.lang === "ur" ? "پہلے کوئی تصویر منتخب کریں۔" : "Please select a picture first.");
-        return;
-      }
-      const dataUrl = await compressImageToJpegDataUrl(file);
-      const existing = getStoredCeoPhotos();
-      existing.unshift({
-        src: dataUrl,
-        tagEn: tag || "Local Preview",
-        tagUr: tag || "لوکل پریویو",
-        enTitle: title,
-        urTitle: title,
-        enDesc: desc || "Local preview added on this device.",
-        urDesc: desc || "اس ڈیوائس پر شامل کردہ لوکل پریویو۔"
-      });
-      saveStoredCeoPhotos(existing.slice(0, 12));
-      renderOverview();
-      closeCeoUploadModal();
-      document.getElementById("ceoUploadForm").reset();
-      document.getElementById("ceoPreviewWrap").hidden = true;
-      showToast(state.lang === "ur" ? "لوکل پریویو شامل ہو گیا!" : "Local preview added on this browser.");
+    // Delete Confirmation Modal
+    document.getElementById("deleteModalClose").addEventListener("click", closeDeleteConfirmModal);
+    document.getElementById("cancelDeleteBtn").addEventListener("click", closeDeleteConfirmModal);
+    document.getElementById("deleteConfirmModal").addEventListener("click", (e) => {
+      if (e.target.id === "deleteConfirmModal") closeDeleteConfirmModal();
     });
 
-    document.getElementById("ceoClearPhotosBtn").addEventListener("click", () => {
-      localStorage.removeItem("jwo_ceo_gallery");
-      renderOverview();
-      showToast(state.lang === "ur" ? "لوکل پریویو تصاویر ہٹا دی گئیں۔" : "Local preview pictures cleared.");
+    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+      if (!pendingDeleteItem) return;
+      const confirmBtn = document.getElementById("confirmDeleteBtn");
+      const statusBanner = document.getElementById("deleteAuthStatus");
+
+      const authCheck = await validateBackendToken(statusBanner, confirmBtn);
+      if (!authCheck.valid) {
+        showToast(authCheck.error);
+        return;
+      }
+
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = state.lang === "ur" ? "حذف ہو رہا ہے..." : "Deleting...";
+      try {
+        const res = await fetch("/api/gallery", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id: pendingDeleteItem.id || "",
+            path: pendingDeleteItem.path || "",
+            src: pendingDeleteItem.src || ""
+          })
+        });
+        const contentType = res.headers.get("content-type") || "";
+        const data = contentType.includes("application/json") ? await res.json() : {};
+        if (!res.ok) {
+          throw new Error(data.error || `Delete failed (${res.status}).`);
+        }
+        if (Array.isArray(data.items)) {
+          state.remoteCeoGallery = data.items;
+        }
+        renderOverview();
+        closeDeleteConfirmModal();
+        showToast(state.lang === "ur" ? "تصویر کامیابی سے حذف کر دی گئی!" : "Image deleted successfully!");
+      } catch (err) {
+        showToast(err.message || "Delete failed");
+      } finally {
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = state.lang === "ur" ? "مستقل حذف کریں" : "Delete Permanently";
+      }
     });
 
     // Calculator controls
@@ -1118,6 +1212,7 @@
         closeLightbox();
         closeDonateModal();
         closeCeoUploadModal();
+        closeDeleteConfirmModal();
       }
     });
 

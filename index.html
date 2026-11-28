@@ -173,8 +173,7 @@
             <p id="ceoGallerySubtitle"></p>
           </div>
           <div class="gallery-toolbar">
-            <button type="button" class="btn btn-secondary btn-sm" id="ceoAddPhotoBtn">Publish Activity Picture (CEO)</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="ceoClearPhotosBtn" hidden>Clear Local Preview</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ceoAddPhotoBtn">Publish Activity Pictures (CEO)</button>
           </div>
         </div>
         <div class="posters-grid three-col-grid" id="ceoGalleryGrid"></div>
@@ -381,7 +380,7 @@
     </div>
 
     <div class="container footer-credit">
-      <p class="footer-credit-text" dir="ltr">Designed &amp; Developed By <span class="credit-author">Haseeb Zaidi</span> (Full Stack Developer)</p>
+      <p class="footer-credit-text" dir="ltr">Designed &amp; Developed By <span class="credit-author">Syed haseeb Abbas</span> (Full Stack Developer)</p>
     </div>
   </footer>
 
@@ -412,29 +411,32 @@
     </div>
   </div>
 
-  <!-- CEO Publish Activity Picture Modal -->
+  <!-- CEO Publish Activity Pictures Modal (Backend Token Validated) -->
   <div class="donate-modal" id="ceoUploadModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ceoModalTitle">
     <div class="donate-modal-card">
       <div class="donate-modal-header">
         <div>
-          <h3 id="ceoModalTitle">Publish Activity Picture (CEO)</h3>
-          <p id="ceoModalSubtitle">Upload welfare activity pictures directly to the website repository so every visitor sees them.</p>
+          <h3 id="ceoModalTitle">Publish Activity Pictures (CEO)</h3>
+          <p id="ceoModalSubtitle">Select one or multiple activity pictures to publish securely for all visitors.</p>
         </div>
         <button type="button" class="donate-modal-close" id="ceoModalClose" aria-label="Close upload dialog">&times;</button>
       </div>
 
+      <div class="auth-status-banner" id="ceoAuthStatus">Checking server authentication...</div>
+
       <form id="ceoUploadForm" novalidate>
         <div class="form-group">
-          <label for="ceoFileInput" id="ceoFileLabel">Select Picture</label>
-          <input type="file" id="ceoFileInput" accept="image/*" required />
+          <label for="ceoFileInput" id="ceoFileLabel">Select Pictures (Multiple Allowed)</label>
+          <input type="file" id="ceoFileInput" accept="image/*" multiple required />
         </div>
         <div class="ceo-preview-wrap" id="ceoPreviewWrap" hidden>
-          <img id="ceoPreviewImg" src="" alt="Preview" />
+          <p class="ceo-preview-count" id="ceoPreviewCount"></p>
+          <div class="ceo-preview-grid" id="ceoPreviewGrid"></div>
         </div>
         <div class="form-grid">
           <div class="form-group">
-            <label for="ceoTitleInput" id="ceoTitleLabel">Activity Title</label>
-            <input type="text" id="ceoTitleInput" placeholder="e.g., Ration Distribution Drive" required />
+            <label for="ceoTitleInput" id="ceoTitleLabel">Activity Title (Optional for multiple files)</label>
+            <input type="text" id="ceoTitleInput" placeholder="e.g., Ration Distribution Drive" />
           </div>
           <div class="form-group">
             <label for="ceoTagInput" id="ceoTagLabel">Category Tag</label>
@@ -445,19 +447,29 @@
           <label for="ceoDescInput" id="ceoDescLabel">Description (Optional)</label>
           <textarea id="ceoDescInput" rows="2" placeholder="Brief summary of this activity..."></textarea>
         </div>
-        <div class="form-group">
-          <label for="ceoTokenInput" id="ceoTokenLabel">GitHub Access Token (CEO Only — required to publish for all visitors)</label>
-          <input type="password" id="ceoTokenInput" placeholder="ghp_... or github_pat_..." autocomplete="off" />
-          <label class="checkbox-row" for="ceoRememberToken">
-            <input type="checkbox" id="ceoRememberToken" checked />
-            <span id="ceoRememberLabel">Remember token on this browser</span>
-          </label>
-        </div>
         <div class="form-actions">
           <button type="submit" class="btn btn-primary" id="ceoPublishBtn">Publish for All Visitors</button>
-          <button type="button" class="btn btn-secondary" id="ceoLocalPreviewBtn">Preview Locally Only</button>
+          <button type="button" class="btn btn-secondary" id="ceoCancelUploadBtn">Cancel</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="donate-modal" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="deleteModalTitle">
+    <div class="donate-modal-card delete-modal-card">
+      <div class="donate-modal-header">
+        <div>
+          <h3 id="deleteModalTitle">Delete Gallery Picture</h3>
+          <p id="deleteModalSubtitle"></p>
+        </div>
+        <button type="button" class="donate-modal-close" id="deleteModalClose" aria-label="Close confirmation">&times;</button>
+      </div>
+      <div class="auth-status-banner" id="deleteAuthStatus">Checking server authentication...</div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Permanently</button>
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+      </div>
     </div>
   </div>
 
