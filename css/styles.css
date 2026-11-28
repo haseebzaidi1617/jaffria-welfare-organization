@@ -134,6 +134,7 @@ html[lang="ur"] select,
 html[lang="ur"] textarea,
 html[lang="ur"] button {
   font-family: var(--font-urdu);
+  line-height: 1.75;
 }
 
 /* Subtle Islamic Geometric Background Pattern */
@@ -1673,6 +1674,23 @@ input[type="range"] {
 
 .delete-modal-card {
   width: min(460px, 100%);
+}
+
+.token-input-row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.token-input-row input {
+  flex: 1;
+  min-width: 0;
+  direction: ltr;
+}
+
+.token-input-row .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* ============================================================

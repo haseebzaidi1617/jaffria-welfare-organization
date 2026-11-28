@@ -73,24 +73,35 @@ def github_request(url, method="GET", token=None, payload=None):
         return 502, {"message": f"Unable to reach GitHub API: {e.reason}"}
 
 
-def validate_github_token():
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
+def get_request_token(req_headers=None):
+    env_token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if env_token:
+        return env_token, "server"
+    if req_headers:
+        user_token = (req_headers.get("X-GitHub-Token") or "").strip()
+        if user_token:
+            return user_token, "user"
+    return "", "none"
+
+
+def validate_github_token(req_headers=None):
+    token, source = get_request_token(req_headers)
     if not token:
-        return False, 401, "GitHub token is missing on the server. Configure the GITHUB_TOKEN environment variable."
+        return False, 401, "GitHub token is required. Enter your GitHub Personal Access Token below or configure GITHUB_TOKEN on the server.", source
 
     status, info = github_request(f"https://api.github.com/repos/{OWNER}/{REPO}", token=token)
     if status == 401:
-        return False, 401, "GitHub token is invalid or expired."
+        return False, 401, "GitHub token is invalid or expired.", source
     if status == 403:
-        return False, 403, "GitHub token lacks permission or API rate limit exceeded."
+        return False, 403, "GitHub token lacks permission or API rate limit exceeded.", source
     if status != 200:
-        return False, status, info.get("message") or f"GitHub verification failed ({status})."
+        return False, status, info.get("message") or f"GitHub verification failed ({status}).", source
 
     perms = info.get("permissions") or {}
     if perms.get("push") is False:
-        return False, 403, "GitHub token does not have write/push permission for this repository."
+        return False, 403, "GitHub token does not have write/push permission for this repository.", source
 
-    return True, 200, token
+    return True, 200, token, source
 
 
 def fetch_gallery_json(token=None):
@@ -170,10 +181,10 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         qs = urllib.parse.parse_qs(parsed.query)
         action = (qs.get("action") or [None])[0]
         if action == "validate":
-            valid, status, detail = validate_github_token()
+            valid, status, detail, source = validate_github_token(self.headers)
             if not valid:
                 return self.send_json(status, {"valid": False, "error": detail})
-            return self.send_json(200, {"valid": True})
+            return self.send_json(200, {"valid": True, "source": source})
 
         try:
             token = os.environ.get("GITHUB_TOKEN", "").strip() or None
@@ -186,7 +197,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         if urllib.parse.urlparse(self.path).path != "/api/gallery":
             return self.send_json(404, {"error": "Not found"})
 
-        valid, status, token_or_err = validate_github_token()
+        valid, status, token_or_err, _ = validate_github_token(self.headers)
         if not valid:
             return self.send_json(status, {"error": token_or_err})
         token = token_or_err
@@ -259,7 +270,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         if urllib.parse.urlparse(self.path).path != "/api/gallery":
             return self.send_json(404, {"error": "Not found"})
 
-        valid, status, token_or_err = validate_github_token()
+        valid, status, token_or_err, _ = validate_github_token(self.headers)
         if not valid:
             return self.send_json(status, {"error": token_or_err})
         token = token_or_err

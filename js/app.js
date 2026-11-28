@@ -727,6 +727,7 @@
      CEO Activities Gallery: Secure Backend API Integration
      ============================================================ */
   let pendingDeleteItem = null;
+  let sessionToken = "";
 
   async function loadSharedCeoGallery() {
     if (window.location.protocol !== "file:") {
@@ -766,42 +767,61 @@
     }
   }
 
-  async function validateBackendToken(bannerEl, actionBtn) {
+  async function validateBackendToken(bannerEl, actionBtn, tokenGroupEl, tokenInputEl) {
     const isUr = state.lang === "ur";
+    const enteredToken = (tokenInputEl && tokenInputEl.value.trim()) || sessionToken;
     bannerEl.className = "auth-status-banner";
-    bannerEl.textContent = isUr ? "سرور پر گٹ ہب ٹوکن کی تصدیق ہو رہی ہے..." : "Validating server GitHub token...";
+    bannerEl.textContent = isUr ? "گٹ ہب ٹوکن کی تصدیق ہو رہی ہے..." : "Validating GitHub token...";
     actionBtn.disabled = true;
 
     if (window.location.protocol === "file:") {
+      if (tokenGroupEl) tokenGroupEl.hidden = false;
       bannerEl.classList.add("is-error");
       bannerEl.textContent = isUr
-        ? "تصویر اپلوڈ یا حذف کرنے کے لیے محفوظ بیک اینڈ سرور (/api/gallery) اور GITHUB_TOKEN درکار ہے۔"
-        : "Backend server (/api/gallery) with server-side GITHUB_TOKEN is required for uploads and deletions.";
+        ? "تصویر اپلوڈ یا حذف کرنے کے لیے محفوظ بیک اینڈ سرور (/api/gallery) درکار ہے۔"
+        : "Backend server (/api/gallery) is required for uploads and deletions.";
       return { valid: false, error: bannerEl.textContent };
     }
 
     try {
-      const res = await fetch(`/api/gallery?action=validate&t=${Date.now()}`, { cache: "no-store" });
+      const headers = enteredToken ? { "X-GitHub-Token": enteredToken } : {};
+      const res = await fetch(`/api/gallery?action=validate&t=${Date.now()}`, {
+        cache: "no-store",
+        headers
+      });
       const contentType = res.headers.get("content-type") || "";
       if (!contentType.includes("application/json")) {
         throw new Error(
           isUr
-            ? "محفوظ بیک اینڈ اینڈپوائنٹ (/api/gallery) دستیاب نہیں ہے۔ براہِ کرم سرور (Vercel یا server.py) پر GITHUB_TOKEN سیٹ کریں۔"
-            : "Secure backend endpoint (/api/gallery) is not active. Deploy with serverless backend (Vercel or server.py) and configure GITHUB_TOKEN."
+            ? "محفوظ بیک اینڈ اینڈپوائنٹ (/api/gallery) دستیاب نہیں ہے۔"
+            : "Secure backend endpoint (/api/gallery) is not active."
         );
       }
 
       const data = await res.json();
       if (!res.ok || !data.valid) {
-        throw new Error(data.error || (isUr ? "گٹ ہب ٹوکن غائب یا غیر مؤثر ہے۔" : "GitHub token is missing, invalid, or expired."));
+        if (tokenGroupEl) tokenGroupEl.hidden = false;
+        const fallbackMsg = enteredToken
+          ? (isUr ? "درج کردہ گٹ ہب ٹوکن غلط یا زائد المیعاد ہے۔" : "GitHub token is invalid or expired.")
+          : (isUr
+              ? "اپلوڈ یا حذف کرنے کے لیے نیچے گٹ ہب پرسنل ایکسس ٹوکن (PAT) درج کر کے 'تصدیق کریں' دبائیں۔"
+              : "Enter your GitHub Personal Access Token (PAT) below and click Verify Token.");
+        throw new Error(enteredToken ? (data.error || fallbackMsg) : fallbackMsg);
+      }
+
+      if (data.source === "server") {
+        if (tokenGroupEl) tokenGroupEl.hidden = true;
+      } else {
+        if (tokenGroupEl) tokenGroupEl.hidden = false;
+        sessionToken = enteredToken;
       }
 
       bannerEl.classList.add("is-valid");
       bannerEl.textContent = isUr
-        ? "سرور گٹ ہب ٹوکن کی تصدیق ہو گئی — آپ تصاویر شائع یا حذف کر سکتے ہیں۔"
-        : "Server GitHub token verified — authorized to upload or delete images.";
+        ? "گٹ ہب ٹوکن کی تصدیق ہو گئی — آپ تصاویر شائع یا حذف کر سکتے ہیں۔"
+        : "GitHub token verified — authorized to upload or delete images.";
       actionBtn.disabled = false;
-      return { valid: true };
+      return { valid: true, source: data.source };
     } catch (err) {
       bannerEl.classList.add("is-error");
       bannerEl.textContent = err.message || "Token validation failed.";
@@ -827,12 +847,24 @@
       : "Activity Title (Optional for multiple files)";
     document.getElementById("ceoTagLabel").textContent = isUr ? "کیٹیگری ٹیگ" : "Category Tag";
     document.getElementById("ceoDescLabel").textContent = isUr ? "تفصیل (اختیاری)" : "Description (Optional)";
+    document.getElementById("ceoTokenLabel").textContent = isUr
+      ? "گٹ ہب پرسنل ایکسس ٹوکن (PAT)"
+      : "GitHub Personal Access Token (PAT)";
+    document.getElementById("ceoVerifyTokenBtn").textContent = isUr ? "تصدیق کریں" : "Verify Token";
     document.getElementById("ceoPublishBtn").textContent = isUr ? "تمام زائرین کے لیے شائع کریں" : "Publish for All Visitors";
     document.getElementById("ceoCancelUploadBtn").textContent = isUr ? "منسوخ کریں" : "Cancel";
 
+    const tokenInput = document.getElementById("ceoTokenInput");
+    if (sessionToken && !tokenInput.value) tokenInput.value = sessionToken;
+
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-    validateBackendToken(document.getElementById("ceoAuthStatus"), document.getElementById("ceoPublishBtn"));
+    validateBackendToken(
+      document.getElementById("ceoAuthStatus"),
+      document.getElementById("ceoPublishBtn"),
+      document.getElementById("ceoTokenGroup"),
+      tokenInput
+    );
   }
 
   function closeCeoUploadModal() {
@@ -851,12 +883,24 @@
     document.getElementById("deleteModalSubtitle").textContent = isUr
       ? `کیا آپ واقعی "${itemTitle}" کو مستقل طور پر حذف کرنا چاہتے ہیں؟`
       : `Are you sure you want to permanently delete "${itemTitle}"?`;
+    document.getElementById("deleteTokenLabel").textContent = isUr
+      ? "گٹ ہب پرسنل ایکسس ٹوکن (PAT)"
+      : "GitHub Personal Access Token (PAT)";
+    document.getElementById("deleteVerifyTokenBtn").textContent = isUr ? "تصدیق کریں" : "Verify Token";
     document.getElementById("confirmDeleteBtn").textContent = isUr ? "مستقل حذف کریں" : "Delete Permanently";
     document.getElementById("cancelDeleteBtn").textContent = isUr ? "منسوخ کریں" : "Cancel";
 
+    const tokenInput = document.getElementById("deleteTokenInput");
+    if (sessionToken && !tokenInput.value) tokenInput.value = sessionToken;
+
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-    validateBackendToken(document.getElementById("deleteAuthStatus"), document.getElementById("confirmDeleteBtn"));
+    validateBackendToken(
+      document.getElementById("deleteAuthStatus"),
+      document.getElementById("confirmDeleteBtn"),
+      document.getElementById("deleteTokenGroup"),
+      tokenInput
+    );
   }
 
   function closeDeleteConfirmModal() {
@@ -909,9 +953,11 @@
   }
 
   async function uploadBatchToBackend(batch, title, tag, desc) {
+    const headers = { "Content-Type": "application/json" };
+    if (sessionToken) headers["X-GitHub-Token"] = sessionToken;
     const res = await fetch("/api/gallery", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ files: batch, title, tag, desc })
     });
     const contentType = res.headers.get("content-type") || "";
@@ -1001,6 +1047,24 @@
       if (e.target.id === "ceoUploadModal") closeCeoUploadModal();
     });
 
+    document.getElementById("ceoVerifyTokenBtn").addEventListener("click", () => {
+      validateBackendToken(
+        document.getElementById("ceoAuthStatus"),
+        document.getElementById("ceoPublishBtn"),
+        document.getElementById("ceoTokenGroup"),
+        document.getElementById("ceoTokenInput")
+      );
+    });
+
+    document.getElementById("deleteVerifyTokenBtn").addEventListener("click", () => {
+      validateBackendToken(
+        document.getElementById("deleteAuthStatus"),
+        document.getElementById("confirmDeleteBtn"),
+        document.getElementById("deleteTokenGroup"),
+        document.getElementById("deleteTokenInput")
+      );
+    });
+
     const ceoFileInput = document.getElementById("ceoFileInput");
     ceoFileInput.addEventListener("change", async () => {
       const files = Array.from(ceoFileInput.files || []);
@@ -1041,13 +1105,15 @@
       const desc = document.getElementById("ceoDescInput").value.trim();
       const publishBtn = document.getElementById("ceoPublishBtn");
       const statusBanner = document.getElementById("ceoAuthStatus");
+      const tokenGroup = document.getElementById("ceoTokenGroup");
+      const tokenInput = document.getElementById("ceoTokenInput");
 
       if (files.length === 0) {
         showToast(state.lang === "ur" ? "براہِ کرم کم از کم ایک تصویر منتخب کریں۔" : "Please select at least one picture.");
         return;
       }
 
-      const authCheck = await validateBackendToken(statusBanner, publishBtn);
+      const authCheck = await validateBackendToken(statusBanner, publishBtn, tokenGroup, tokenInput);
       if (!authCheck.valid) {
         showToast(authCheck.error);
         return;
@@ -1133,8 +1199,10 @@
       if (!pendingDeleteItem) return;
       const confirmBtn = document.getElementById("confirmDeleteBtn");
       const statusBanner = document.getElementById("deleteAuthStatus");
+      const tokenGroup = document.getElementById("deleteTokenGroup");
+      const tokenInput = document.getElementById("deleteTokenInput");
 
-      const authCheck = await validateBackendToken(statusBanner, confirmBtn);
+      const authCheck = await validateBackendToken(statusBanner, confirmBtn, tokenGroup, tokenInput);
       if (!authCheck.valid) {
         showToast(authCheck.error);
         return;
@@ -1143,9 +1211,11 @@
       confirmBtn.disabled = true;
       confirmBtn.textContent = state.lang === "ur" ? "حذف ہو رہا ہے..." : "Deleting...";
       try {
+        const headers = { "Content-Type": "application/json" };
+        if (sessionToken) headers["X-GitHub-Token"] = sessionToken;
         const res = await fetch("/api/gallery", {
           method: "DELETE",
-          headers: { "Content-Type": "application/json" },
+          headers,
           body: JSON.stringify({
             id: pendingDeleteItem.id || "",
             path: pendingDeleteItem.path || "",

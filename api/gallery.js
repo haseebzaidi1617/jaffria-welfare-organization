@@ -30,13 +30,22 @@ function getHeaders(token) {
   };
 }
 
-async function validateGitHubToken() {
-  const token = (process.env.GITHUB_TOKEN || "").trim();
+function getRequestToken(req) {
+  const envToken = (process.env.GITHUB_TOKEN || "").trim();
+  if (envToken) return { token: envToken, source: "server" };
+  const headerVal = req && req.headers ? req.headers["x-github-token"] : "";
+  const userToken = Array.isArray(headerVal) ? String(headerVal[0] || "").trim() : String(headerVal || "").trim();
+  if (userToken) return { token: userToken, source: "user" };
+  return { token: "", source: "none" };
+}
+
+async function validateGitHubToken(req) {
+  const { token, source } = getRequestToken(req);
   if (!token) {
     return {
       valid: false,
       status: 401,
-      error: "GitHub token is missing on the server. Configure the GITHUB_TOKEN environment variable."
+      error: "GitHub token is required. Enter your GitHub Personal Access Token below or configure GITHUB_TOKEN on the server."
     };
   }
 
@@ -60,7 +69,7 @@ async function validateGitHubToken() {
       return { valid: false, status: 403, error: "GitHub token does not have write/push permission for this repository." };
     }
 
-    return { valid: true, status: 200, token };
+    return { valid: true, status: 200, token, source };
   } catch (err) {
     return { valid: false, status: 502, error: `Unable to reach GitHub API: ${err.message}` };
   }
@@ -153,11 +162,11 @@ module.exports = async function handler(req, res) {
 
   if (method === "GET") {
     if (action === "validate") {
-      const auth = await validateGitHubToken();
+      const auth = await validateGitHubToken(req);
       if (!auth.valid) {
         return sendJson(res, auth.status, { valid: false, error: auth.error });
       }
-      return sendJson(res, 200, { valid: true });
+      return sendJson(res, 200, { valid: true, source: auth.source });
     }
 
     try {
@@ -170,7 +179,7 @@ module.exports = async function handler(req, res) {
   }
 
   // All mutating operations (upload & delete) strictly require a valid GitHub token
-  const auth = await validateGitHubToken();
+  const auth = await validateGitHubToken(req);
   if (!auth.valid) {
     return sendJson(res, auth.status, { error: auth.error });
   }
