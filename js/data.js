@@ -8,7 +8,7 @@
 window.JWO_DATA = {
   meta: {
     phoneNumbers: [
-      { display: "03192626926", raw: "923192626926", tel: "+923192626926", primary: true },
+      { display: "0319-2626926", raw: "923192626926", tel: "+923192626926", primary: true },
       { display: "0309-3334446", raw: "923093334446", tel: "+923093334446", primary: true },
       { display: "0313-5074949", raw: "923135074949", tel: "+923135074949", primary: false },
       { display: "0300-1561464", raw: "923001561464", tel: "+923001561464", primary: false }
