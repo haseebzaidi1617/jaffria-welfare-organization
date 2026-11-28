@@ -150,6 +150,42 @@
     });
   }
 
+  function renderMediaGrid(gridId, items, badgeFieldPrefix) {
+    const lang = state.lang;
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    items.forEach((p) => {
+      const card = el("article", "poster-card");
+      card.tabIndex = 0;
+      const img = el("img", "poster-thumb");
+      img.src = p.src;
+      img.alt = lang === "ur" ? p.urTitle : p.enTitle;
+      img.loading = "lazy";
+
+      const body = el("div", "poster-body");
+      if (badgeFieldPrefix) {
+        const badgeText = lang === "ur" ? p[`${badgeFieldPrefix}Ur`] : p[`${badgeFieldPrefix}En`];
+        if (badgeText) body.appendChild(el("span", "card-badge", badgeText));
+      }
+      body.appendChild(el("h3", "", lang === "ur" ? p.urTitle : p.enTitle));
+      body.appendChild(el("p", "", lang === "ur" ? p.urDesc : p.enDesc));
+
+      card.appendChild(img);
+      card.appendChild(body);
+      const open = () => openLightbox(p.src, lang === "ur" ? p.urTitle : p.enTitle, lang === "ur" ? p.urDesc : p.enDesc);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+      grid.appendChild(card);
+    });
+  }
+
   function renderOverview() {
     const t = DATA.ui[state.lang];
     const lang = state.lang;
@@ -158,11 +194,12 @@
     document.getElementById("heroTitle").textContent = t.orgName;
     document.getElementById("heroMotto").textContent = `${t.sacredMotto} — ${t.tagline}`;
     document.querySelector("#heroLocation span").textContent = t.location;
+    document.getElementById("ctaDonate").textContent = t.hero.ctaDonate;
     document.getElementById("ctaJoin").textContent = t.hero.ctaJoin;
     document.getElementById("ctaConstitution").textContent = t.hero.ctaConstitution;
     document.getElementById("ctaCurrent").textContent = t.hero.ctaCurrent;
 
-    // Stats
+    // Stats (5 boxes including 70 Members & 100% Transparency)
     const statsGrid = document.getElementById("statsGrid");
     statsGrid.innerHTML = "";
     t.hero.stats.forEach((s) => {
@@ -198,35 +235,29 @@
     document.getElementById("calcRuleNote").textContent = t.calculator.ruleNote;
     updateCalculatorDisplay();
 
-    // Posters Gallery
-    document.getElementById("postersTitle").textContent = t.sections.postersTitle;
-    document.getElementById("postersSubtitle").textContent = t.sections.postersSubtitle;
-    const postersGrid = document.getElementById("postersGrid");
-    postersGrid.innerHTML = "";
-    DATA.posters.forEach((p) => {
-      const card = el("article", "poster-card");
-      card.tabIndex = 0;
-      const img = el("img", "poster-thumb");
-      img.src = p.src;
-      img.alt = lang === "ur" ? p.urTitle : p.enTitle;
-      img.loading = "lazy";
+    // 1. Events Posters Grid
+    document.getElementById("eventsPostersTitle").textContent = t.sections.eventsPostersTitle;
+    document.getElementById("eventsPostersSubtitle").textContent = t.sections.eventsPostersSubtitle;
+    renderMediaGrid("eventsPostersGrid", DATA.eventsPosters, null);
 
-      const body = el("div", "poster-body");
-      body.appendChild(el("h3", "", lang === "ur" ? p.urTitle : p.enTitle));
-      body.appendChild(el("p", "", lang === "ur" ? p.urDesc : p.enDesc));
+    // 2. Announcements Grid
+    document.getElementById("announcementsTitle").textContent = t.sections.announcementsTitle;
+    document.getElementById("announcementsSubtitle").textContent = t.sections.announcementsSubtitle;
+    renderMediaGrid("announcementsGrid", DATA.announcements, "badge");
 
-      card.appendChild(img);
-      card.appendChild(body);
-      const open = () => openLightbox(p.src, lang === "ur" ? p.urTitle : p.enTitle, lang === "ur" ? p.urDesc : p.enDesc);
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open();
-        }
-      });
-      postersGrid.appendChild(card);
-    });
+    // 3. CEO Activities Gallery Grid
+    document.getElementById("ceoGalleryTitle").textContent = t.sections.ceoGalleryTitle;
+    document.getElementById("ceoGallerySubtitle").textContent = t.sections.ceoGallerySubtitle;
+    document.getElementById("ceoAddPhotoBtn").textContent = t.sections.ceoAddPhotoBtn;
+    const storedCeo = getStoredCeoPhotos();
+    const clearBtn = document.getElementById("ceoClearPhotosBtn");
+    clearBtn.textContent = t.sections.ceoClearPhotosBtn;
+    clearBtn.hidden = storedCeo.length === 0;
+    renderMediaGrid("ceoGalleryGrid", [...storedCeo, ...DATA.ceoGallery], "tag");
+
+    if (document.getElementById("donateModal").classList.contains("open")) {
+      renderDonateModal();
+    }
   }
 
   function updateCalculatorDisplay() {
@@ -264,6 +295,19 @@
     });
   }
 
+  function renderRoster(gridId, members) {
+    const lang = state.lang;
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+    grid.innerHTML = "";
+    members.forEach((m) => {
+      const row = el("div", "roster-item");
+      row.appendChild(el("span", "roster-num", String(m.n)));
+      row.appendChild(el("span", "", lang === "ur" ? m.ur : m.en));
+      grid.appendChild(row);
+    });
+  }
+
   function renderTeam() {
     const t = DATA.ui[state.lang];
     const lang = state.lang;
@@ -291,6 +335,15 @@
       card.appendChild(el("p", "", item.desc));
       grid.appendChild(card);
     });
+
+    // Supervisory Members (14) & Core Committee Members (10)
+    document.getElementById("supervisoryMembersTitle").textContent = DATA.team.supervisoryMembersTitle[lang];
+    document.getElementById("supervisoryMembersCount").textContent = DATA.team.supervisoryMembersCount[lang];
+    renderRoster("supervisoryMembersGrid", DATA.team.supervisoryMembers);
+
+    document.getElementById("coreCommitteeMembersTitle").textContent = DATA.team.coreCommitteeMembersTitle[lang];
+    document.getElementById("coreCommitteeMembersCount").textContent = DATA.team.coreCommitteeMembersCount[lang];
+    renderRoster("coreCommitteeMembersGrid", DATA.team.coreCommitteeMembers);
   }
 
   function renderCurrent() {
@@ -498,6 +551,11 @@
           : "Note: Mandatory monthly meetings are held and transparent monthly fund reports are shared with all members."
       )
     );
+    const donateBtn = el("button", "btn btn-primary", t.hero.ctaDonate);
+    donateBtn.type = "button";
+    donateBtn.style.marginTop = "0.9rem";
+    donateBtn.setAttribute("data-open-donate", "");
+    locCard.appendChild(donateBtn);
 
     // Form Labels
     const f = t.form;
@@ -582,7 +640,7 @@
   }
 
   /* ============================================================
-     Lightbox
+     Lightbox & Donate Now Modal
      ============================================================ */
   function openLightbox(src, title, desc) {
     const lb = document.getElementById("lightbox");
@@ -598,6 +656,76 @@
     const lb = document.getElementById("lightbox");
     lb.classList.remove("open");
     lb.setAttribute("aria-hidden", "true");
+  }
+
+  function renderDonateModal() {
+    const t = DATA.ui[state.lang].donateModal;
+    document.getElementById("donateModalTitle").textContent = t.title;
+    document.getElementById("donateModalSubtitle").textContent = t.subtitle;
+    document.getElementById("donateModalNote").textContent = t.whatsappNote;
+
+    const list = document.getElementById("bankCardsList");
+    list.innerHTML = "";
+    DATA.meta.bankAccounts.forEach((acc) => {
+      const card = el("div", "bank-card");
+
+      const top = el("div", "bank-card-top");
+      top.appendChild(el("span", "bank-holder", acc.holder));
+      top.appendChild(el("span", "bank-name-badge", acc.bank));
+
+      const accRow = el("div", "bank-account-row");
+      accRow.appendChild(el("span", "bank-account-num", acc.account));
+
+      const copyBtn = el("button", "btn btn-secondary btn-sm", t.copyBtn);
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(acc.account);
+        } catch {
+          // Fallback ignored; toast still confirms action
+        }
+        showToast(`${t.copiedMsg} (${acc.account})`);
+      });
+      accRow.appendChild(copyBtn);
+
+      card.appendChild(top);
+      card.appendChild(accRow);
+      list.appendChild(card);
+    });
+  }
+
+  function openDonateModal() {
+    renderDonateModal();
+    const modal = document.getElementById("donateModal");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeDonateModal() {
+    const modal = document.getElementById("donateModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  /* ============================================================
+     CEO Activities Gallery Local Storage Helpers
+     ============================================================ */
+  function getStoredCeoPhotos() {
+    try {
+      const raw = localStorage.getItem("jwo_ceo_gallery");
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveStoredCeoPhotos(items) {
+    try {
+      localStorage.setItem("jwo_ceo_gallery", JSON.stringify(items));
+    } catch {
+      // Ignore quota exceeded gracefully
+    }
   }
 
   /* ============================================================
@@ -660,6 +788,55 @@
       });
     });
 
+    // Donate Now triggers
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-open-donate]")) {
+        openDonateModal();
+      }
+    });
+    document.getElementById("donateModalClose").addEventListener("click", closeDonateModal);
+    document.getElementById("donateModal").addEventListener("click", (e) => {
+      if (e.target.id === "donateModal") closeDonateModal();
+    });
+
+    // CEO Activities Gallery upload
+    const ceoInput = document.getElementById("ceoPhotoInput");
+    document.getElementById("ceoAddPhotoBtn").addEventListener("click", () => ceoInput.click());
+    ceoInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const existing = getStoredCeoPhotos();
+      let pending = files.length;
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          existing.unshift({
+            src: reader.result,
+            tagEn: "CEO Added",
+            tagUr: "سی ای او اپلوڈ",
+            enTitle: file.name.replace(/\.[^.]+$/, ""),
+            urTitle: file.name.replace(/\.[^.]+$/, ""),
+            enDesc: "Activity picture added by the CEO of Jaffria Welfare Organization.",
+            urDesc: "جعفریہ ویلفیئر آرگنائزیشن کے سی ای او کی جانب سے شامل کردہ تصویر۔"
+          });
+          pending -= 1;
+          if (pending === 0) {
+            saveStoredCeoPhotos(existing.slice(0, 12));
+            renderOverview();
+            showToast(state.lang === "ur" ? "تصویر گیلری میں شامل کر دی گئی!" : "Activity picture added to CEO Gallery!");
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      ceoInput.value = "";
+    });
+
+    document.getElementById("ceoClearPhotosBtn").addEventListener("click", () => {
+      localStorage.removeItem("jwo_ceo_gallery");
+      renderOverview();
+      showToast(state.lang === "ur" ? "اضافی تصاویر ہٹا دی گئیں۔" : "Added CEO pictures cleared.");
+    });
+
     // Calculator controls
     document.getElementById("memberRange").addEventListener("input", (e) => {
       state.calcMembers = Number(e.target.value);
@@ -697,7 +874,10 @@
       if (e.target.id === "lightbox") closeLightbox();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
+      if (e.key === "Escape") {
+        closeLightbox();
+        closeDonateModal();
+      }
     });
 
     // Form submit (WhatsApp) & copy
@@ -740,3 +920,4 @@
 
   document.addEventListener("DOMContentLoaded", init);
 })();
+

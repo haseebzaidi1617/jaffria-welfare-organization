@@ -82,8 +82,9 @@
           </p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-tab-link="contact" id="ctaJoin">Become a Member (Rs. 500/mo)</button>
-            <button type="button" class="btn btn-secondary" data-tab-link="constitution" id="ctaConstitution">Read Constitution</button>
+            <button type="button" class="btn btn-primary" data-open-donate id="ctaDonate">Donate Now</button>
+            <button type="button" class="btn btn-secondary" data-tab-link="contact" id="ctaJoin">Become a Member (Rs. 500/mo)</button>
+            <button type="button" class="btn btn-ghost" data-tab-link="constitution" id="ctaConstitution">Read Constitution</button>
             <button type="button" class="btn btn-ghost" data-tab-link="current" id="ctaCurrent">See Our Current Projects</button>
           </div>
         </div>
@@ -95,7 +96,7 @@
         </div>
       </div>
 
-      <!-- Key Metrics -->
+      <!-- Key Metrics (5 boxes including 70 Members & 100% Transparency) -->
       <div class="stats-grid" id="statsGrid"></div>
 
       <!-- 9 Aims & Objectives -->
@@ -146,13 +147,38 @@
         </div>
       </div>
 
-      <!-- Events & Posters Gallery -->
+      <!-- 1. Events Posters Grid -->
       <div class="section-block">
         <div class="section-header">
-          <h2 id="postersTitle">Events, Posters & Community Announcements</h2>
-          <p id="postersSubtitle"></p>
+          <h2 id="eventsPostersTitle">Events Posters</h2>
+          <p id="eventsPostersSubtitle"></p>
         </div>
-        <div class="posters-grid" id="postersGrid"></div>
+        <div class="posters-grid three-col-grid" id="eventsPostersGrid"></div>
+      </div>
+
+      <!-- 2. Announcements Grid -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 id="announcementsTitle">Announcements</h2>
+          <p id="announcementsSubtitle"></p>
+        </div>
+        <div class="posters-grid two-col-grid" id="announcementsGrid"></div>
+      </div>
+
+      <!-- 3. CEO Activities Gallery Grid -->
+      <div class="section-block">
+        <div class="section-header gallery-header-row">
+          <div>
+            <h2 id="ceoGalleryTitle">Activities Gallery (Added by CEO)</h2>
+            <p id="ceoGallerySubtitle"></p>
+          </div>
+          <div class="gallery-toolbar">
+            <input type="file" id="ceoPhotoInput" accept="image/*" multiple hidden />
+            <button type="button" class="btn btn-secondary btn-sm" id="ceoAddPhotoBtn">Add Activity Picture (CEO)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ceoClearPhotosBtn" hidden>Clear Added</button>
+          </div>
+        </div>
+        <div class="posters-grid three-col-grid" id="ceoGalleryGrid"></div>
       </div>
     </section>
 
@@ -178,9 +204,27 @@
       <!-- Supervisory Board (Nizarat) -->
       <div class="nizarat-card" id="nizaratCard"></div>
 
-      <!-- Core Committee -->
+      <!-- Core Committee Roles -->
       <div class="section-subhead" id="coreCommitteeIntro"></div>
       <div class="cards-grid three-col" id="teamGrid"></div>
+
+      <!-- Supervisory Members Roster (14) -->
+      <div class="roster-section" id="supervisoryMembersSection">
+        <div class="roster-header">
+          <h3 id="supervisoryMembersTitle">Jaffaria Welfare Supervisory Members (Nizarat)</h3>
+          <span class="roster-count-badge" id="supervisoryMembersCount">14 Members</span>
+        </div>
+        <div class="roster-grid" id="supervisoryMembersGrid"></div>
+      </div>
+
+      <!-- Core Committee Roster (10) -->
+      <div class="roster-section" id="coreCommitteeMembersSection">
+        <div class="roster-header">
+          <h3 id="coreCommitteeMembersTitle">Core Committee Members</h3>
+          <span class="roster-count-badge" id="coreCommitteeMembersCount">10 Members</span>
+        </div>
+        <div class="roster-grid" id="coreCommitteeMembersGrid"></div>
+      </div>
     </section>
 
     <!-- 4. OUR CURRENT PROJECTS TAB -->
@@ -351,6 +395,21 @@
         <h3 id="lightboxTitle"></h3>
         <p id="lightboxDesc"></p>
       </div>
+    </div>
+  </div>
+
+  <!-- Donate Now Bank Details Modal -->
+  <div class="donate-modal" id="donateModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="donateModalTitle">
+    <div class="donate-modal-card">
+      <div class="donate-modal-header">
+        <div>
+          <h3 id="donateModalTitle">Donate Now — Official Bank Accounts</h3>
+          <p id="donateModalSubtitle"></p>
+        </div>
+        <button type="button" class="donate-modal-close" id="donateModalClose" aria-label="Close donation details">&times;</button>
+      </div>
+      <div class="bank-cards-list" id="bankCardsList"></div>
+      <p class="donate-modal-note" id="donateModalNote"></p>
     </div>
   </div>
 

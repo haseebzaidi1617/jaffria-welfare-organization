@@ -10,8 +10,25 @@ window.JWO_DATA = {
     phoneNumbers: [
       { display: "0307-5439360", raw: "923075439360", tel: "+923075439360", primary: true },
       { display: "0309-3334446", raw: "923093334446", tel: "+923093334446", primary: true },
-      { display: "0323-5872794", raw: "923235872794", tel: "+923235872794", primary: false },
-      { display: "0346-5477512", raw: "923465477512", tel: "+923465477512", primary: false }
+      { display: "0313-5074949", raw: "923135074949", tel: "+923135074949", primary: false },
+      { display: "0300-1561464", raw: "923001561464", tel: "+923001561464", primary: false }
+    ],
+    bankAccounts: [
+      {
+        holder: "SYED SAMAR ABBAS ZAIDI",
+        bank: "ALFALAH BANK",
+        account: "84331011175908"
+      },
+      {
+        holder: "SYED ADNAN ALI",
+        bank: "MEEZAN BANK",
+        account: "02330104931918"
+      },
+      {
+        holder: "SYED AHSAN ALI",
+        bank: "ASKARI BANK",
+        account: "00260210118313"
+      }
     ],
     images: {
       logo: "assets/images/logo.jpeg",
@@ -47,21 +64,39 @@ window.JWO_DATA = {
         { id: "contact", label: "Contact & Join", icon: "phone" }
       ],
       hero: {
+        ctaDonate: "Donate Now",
         ctaJoin: "Become a Member (Rs. 500/mo)",
         ctaConstitution: "Read Constitution",
         ctaCurrent: "See Our Current Projects",
         stats: [
           { value: "Rs. 500", label: "Standard Monthly Fund" },
           { value: "9", label: "Core Welfare Pillars" },
-          { value: "5 + Board", label: "Committee & Nizarat" },
-          { value: "100%", label: "Receipt-Based Transparency" }
+          { value: "10 + 14", label: "Core Committee & Nizarat" },
+          { value: "100%", label: "Receipt-Based Transparency" },
+          { value: "70 Members", label: "Total Organization Members" }
         ]
+      },
+      donateModal: {
+        title: "Donate Now — Official Bank Accounts",
+        subtitle: "Per Article 4 of our Constitution, every rupee is recorded and spent strictly on verified welfare work with receipt-based transparency.",
+        holderLabel: "Account Title",
+        bankLabel: "Bank Name",
+        accountLabel: "Account Number",
+        copyBtn: "Copy Account No.",
+        copiedMsg: "Account number copied to clipboard!",
+        whatsappNote: "After sending your donation, share your receipt on WhatsApp for official record."
       },
       sections: {
         aimsTitle: "Aims & Objectives (Aghraz-o-Maqasid)",
         aimsSubtitle: "Nine foundational welfare pillars guiding our service for Momineen and the local community in Jamke Chattha.",
-        postersTitle: "Events, Posters & Community Announcements",
-        postersSubtitle: "Click any event picture or poster to inspect it in full resolution.",
+        eventsPostersTitle: "Events Posters",
+        eventsPostersSubtitle: "Official welfare posters and awareness charters — click any poster to inspect in full resolution.",
+        announcementsTitle: "Announcements",
+        announcementsSubtitle: "Current community appeals, fundraising updates, and milestone announcements.",
+        ceoGalleryTitle: "Activities Gallery (Added by CEO)",
+        ceoGallerySubtitle: "Field welfare activities and community moments added by the CEO of the organization.",
+        ceoAddPhotoBtn: "Add Activity Picture (CEO)",
+        ceoClearPhotosBtn: "Clear Added",
         historyTitle: "History",
         historySubtitle: "Founded on 28 October 2023 in Jamke Chatha to serve humanity, orphans, and underprivileged families.",
         teamTitle: "Organizational Structure & Team",
@@ -149,21 +184,39 @@ window.JWO_DATA = {
         { id: "contact", label: "رابطہ و رکنیت", icon: "phone" }
       ],
       hero: {
+        ctaDonate: "ابھی عطیہ دیں",
         ctaJoin: "رکن بنیں (ماہانہ 500 روپے)",
         ctaConstitution: "دستور پڑھیں",
         ctaCurrent: "موجودہ منصوبے دیکھیں",
         stats: [
           { value: "500 روپے", label: "ماہانہ بنیادی فنڈ" },
           { value: "9 ستون", label: "اغراض و مقاصد" },
-          { value: "نظارَت + 5", label: "کمیٹی اور عہدیداران" },
-          { value: "100%", label: "رسید کے ساتھ شفاف حساب" }
+          { value: "10 + 14", label: "کور کمیٹی اور نظارَت" },
+          { value: "100%", label: "رسید کے ساتھ شفاف حساب" },
+          { value: "70 اراکین", label: "تنظیم کے کل اراکین" }
         ]
+      },
+      donateModal: {
+        title: "ابھی عطیہ دیں — بینک اکاؤنٹس کی تفصیل",
+        subtitle: "دستور کی دفعہ 4 کے مطابق ہر روپیہ مکمل رسید اور شفافیت کے ساتھ صرف فلاحی کاموں پر خرچ کیا جاتا ہے۔",
+        holderLabel: "اکاؤنٹ ٹائٹل",
+        bankLabel: "بینک کا نام",
+        accountLabel: "اکاؤنٹ نمبر",
+        copyBtn: "اکاؤنٹ نمبر کاپی کریں",
+        copiedMsg: "اکاؤنٹ نمبر کاپی ہو گیا!",
+        whatsappNote: "عطیہ بھیجنے کے بعد رسید واٹس ایپ پر ضرور شیئر کریں۔"
       },
       sections: {
         aimsTitle: "اغراض و مقاصد",
         aimsSubtitle: "مومنین کی فلاح و بہبود کے لیے جامکے چٹھہ میں قائم پلیٹ فارم کے 9 بنیادی ستون۔",
-        postersTitle: "ایونٹس، پوسٹرز اور اعلانات",
-        postersSubtitle: "مکمل تصویر دیکھنے کے لیے کسی بھی ایونٹ یا پوسٹر پر کلک کریں۔",
+        eventsPostersTitle: "ایونٹس پوسٹرز",
+        eventsPostersSubtitle: "تنظیمی پوسٹرز اور فلاحی چارٹرز — مکمل تصویر دیکھنے کے لیے کلک کریں۔",
+        announcementsTitle: "اعلانات",
+        announcementsSubtitle: "تازہ ترین فلاحی اپیلیں، مہمات اور اہم اعلانات۔",
+        ceoGalleryTitle: "سرگرمیوں کی گیلری (سی ای او کی جانب سے)",
+        ceoGallerySubtitle: "تنظیم کے سی ای او کی جانب سے شامل کردہ فلاحی سرگرمیوں کی تصاویر۔",
+        ceoAddPhotoBtn: "سرگرمی کی تصویر شامل کریں (CEO)",
+        ceoClearPhotosBtn: "اضافی تصاویر ہٹائیں",
         historyTitle: "تاریخ",
         historySubtitle: "28 اکتوبر 2023ء کو جامکے چٹھہ میں خدمتِ خلق، یتیم بچوں اور مستحق خاندانوں کی مدد کے لیے بنیاد رکھی گئی۔",
         teamTitle: "تنظیمی ڈھانچہ اور ٹیم",
@@ -357,6 +410,50 @@ window.JWO_DATA = {
         en: { title: "Liaison Secretary (Rabta Secretary)", role: "Member Outreach & Invitations", desc: "Follows up with members (including 3-month inactive/non-paying outreach per Articles 3 & 6) and delivers invitations for motivational programs." },
         ur: { title: "رابطہ سیکرٹری", role: "اراکین سے رابطہ اور دعوت", desc: "ہر مومن تک دعوت پہنچانا، نئے اراکین سے رابطہ اور 3 ماہ تک فنڈ نہ دینے یا غیر حاضر رہنے والے اراکین سے رابطہ کرنا۔" }
       }
+    ],
+    supervisoryMembersTitle: {
+      en: "Jaffaria Welfare Supervisory Members (Nizarat)",
+      ur: "جعفریہ ویلفیئر سپروائزری ممبران (نظارَت)"
+    },
+    supervisoryMembersCount: {
+      en: "14 Members",
+      ur: "14 اراکین"
+    },
+    supervisoryMembers: [
+      { n: 1, en: "Syed Arif Hussain Zaidi", ur: "سید عارف حسین زیدی" },
+      { n: 2, en: "Syed Akhlaq Zaidi", ur: "سید اخلاق زیدی" },
+      { n: 3, en: "Syed Zahid Hussain Zaidi", ur: "سید زاہد حسین زیدی" },
+      { n: 4, en: "Syed Ghazanfar Zaidi", ur: "سید غضنفر زیدی" },
+      { n: 5, en: "Syed Shafqat Zaidi", ur: "سید شفقت زیدی" },
+      { n: 6, en: "Syed Dilshad Zaidi", ur: "سید دلشاد زیدی" },
+      { n: 7, en: "Syed Hassan Zaidi", ur: "سید حسن زیدی" },
+      { n: 8, en: "Syed Imran Zaidi", ur: "سید عمران زیدی" },
+      { n: 9, en: "Syed Waheed Kausar Zaidi", ur: "سید وحید کوثر زیدی" },
+      { n: 10, en: "Syed Moazzam Abbas Zaidi", ur: "سید معظم عباس زیدی" },
+      { n: 11, en: "Syed Athar Abbas", ur: "سید اطہر عباس" },
+      { n: 12, en: "Syed Itrat Hussain Naqvi", ur: "سید عترت حسین نقوی" },
+      { n: 13, en: "Syed Mubashir Zaidi", ur: "سید مبشر زیدی" },
+      { n: 14, en: "Syed Munazzam Hussain Zaidi", ur: "سید منظم حسین زیدی" }
+    ],
+    coreCommitteeMembersTitle: {
+      en: "Core Committee Members",
+      ur: "کور کمیٹی ممبران"
+    },
+    coreCommitteeMembersCount: {
+      en: "10 Members",
+      ur: "10 اراکین"
+    },
+    coreCommitteeMembers: [
+      { n: 1, en: "Syed Samar Zaidi", ur: "سید ثمر زیدی" },
+      { n: 2, en: "Syed Raza Ali Abidi", ur: "سید رضا علی عابدی" },
+      { n: 3, en: "Syed Ahsan Ali", ur: "سید احسن علی" },
+      { n: 4, en: "Syed Muntazir Mehdi", ur: "سید منتظر مہدی" },
+      { n: 5, en: "Syed Khursheed Zaidi", ur: "سید خورشید زیدی" },
+      { n: 6, en: "Syed Khurram Shahzad", ur: "سید خرم شہزاد" },
+      { n: 7, en: "Syed Sajid Hussain", ur: "سید ساجد حسین" },
+      { n: 8, en: "Syed Imran Safdar", ur: "سید عمران صفدر" },
+      { n: 9, en: "Syed Adnan Ali", ur: "سید عدنان علی" },
+      { n: 10, en: "Syed Aal-e-Raza Zaidi", ur: "سید آلِ رضا زیدی" }
     ]
   },
 
@@ -720,21 +817,7 @@ window.JWO_DATA = {
     ]
   },
 
-  posters: [
-    {
-      src: "assets/images/event-bedset-assistance.jpeg",
-      enTitle: "Event: Bed Set Assistance Appeal",
-      urTitle: "ایونٹ: اہم اطلاع بیڈ سیٹ تعاون",
-      enDesc: "Joint community welfare event: Rs. 80,000 bed set drive (Rs. 45,000 donor pledge, Rs. 25,000 approved by Jaffria Welfare, Rs. 10,000 appeal).",
-      urDesc: "مشترکہ فلاحی تعاون: 80,000 روپے بیڈ سیٹ مہم (45,000 مخیر حضرات، 25,000 جعفریہ ویلفیئر کی منظور شدہ امداد، 10,000 کمی)۔"
-    },
-    {
-      src: "assets/images/logo.jpeg",
-      enTitle: "Official Organization Emblem",
-      urTitle: "تنظیم کا باضابطہ لوگو",
-      enDesc: "Jaffria Welfare Fund — Jamke Chattha Welfare Organization: Together for a Better Tomorrow.",
-      urDesc: "جعفریہ ویلفیئر فنڈ — جامکے چٹھہ ویلفیئر آرگنائزیشن: بہتر کل کے لیے ایک ساتھ۔"
-    },
+  eventsPosters: [
     {
       src: "assets/images/poster-aims-emerald.jpeg",
       enTitle: "9 Aims & Objectives Poster",
@@ -743,18 +826,70 @@ window.JWO_DATA = {
       urDesc: "خدمتِ خلق عبادت ہے — تعلیم، صحت، روزگار، اثاثہ جات، جنازہ گاہ، واٹر پلانٹ اور مسجد کے بلوں کے مقاصد۔"
     },
     {
-      src: "assets/images/banner-crockery-fund.jpeg",
-      enTitle: "Crockery Milestone & Monthly Appeal",
-      urTitle: "کراکري کی خریداری اور ماہانہ اپیل",
-      enDesc: "Announcing the purchase of community crockery and inviting Momineen to contribute Rs. 300 or Rs. 500 monthly.",
-      urDesc: "مومنین کے تعاون سے کراکری کی خریداری کی خوشخبری اور ماہانہ 300 یا 500 روپے تعاون کی اپیل۔"
-    },
-    {
       src: "assets/images/poster-islamic-principles.jpeg",
       enTitle: "Quran & Ahlulbayt (A.S.) Guiding Principles",
       urTitle: "قرآن و اہلبیتؑ کے رہنما اصول",
       enDesc: "24 Guiding Principles, Usul-e-Din, Furu-e-Din, and Major Sins awareness published by Jaffria Welfare Society Jamke Chattha.",
       urDesc: "جعفریہ ویلفیئر سوسائٹی جامکے چٹھہ کی جانب سے 24 رہنما اصول، اصولِ دین و فروعِ دین کا چارٹر۔"
+    },
+    {
+      src: "assets/images/logo.jpeg",
+      enTitle: "Official Organization Emblem",
+      urTitle: "تنظیم کا باضابطہ لوگو",
+      enDesc: "Jaffria Welfare Fund — Jamke Chattha Welfare Organization: Together for a Better Tomorrow.",
+      urDesc: "جعفریہ ویلفیئر فنڈ — جامکے چٹھہ ویلفیئر آرگنائزیشن: بہتر کل کے لیے ایک ساتھ۔"
+    }
+  ],
+
+  announcements: [
+    {
+      src: "assets/images/event-bedset-assistance.jpeg",
+      badgeEn: "Urgent Appeal",
+      badgeUr: "اہم اطلاع",
+      enTitle: "Bed Set Assistance Appeal (Rs. 80,000 Drive)",
+      urTitle: "اہم اطلاع: بیڈ سیٹ تعاون مہم",
+      enDesc: "Joint community welfare effort: Rs. 45,000 donor pledge, Rs. 25,000 approved by Jaffria Welfare, Rs. 10,000 remaining appeal.",
+      urDesc: "مشترکہ فلاحی تعاون: 80,000 روپے بیڈ سیٹ مہم (45,000 مخیر حضرات، 25,000 جعفریہ ویلفیئر کی منظور شدہ امداد، 10,000 کمی)۔"
+    },
+    {
+      src: "assets/images/banner-crockery-fund.jpeg",
+      badgeEn: "Community Update",
+      badgeUr: "تنظیمی اعلان",
+      enTitle: "Crockery Milestone & Monthly Rs. 300 / 500 Appeal",
+      urTitle: "کراکري کی خریداری اور ماہانہ اپیل",
+      enDesc: "Alhamdulillah, community crockery has been purchased! Join our monthly Rs. 300 or Rs. 500 contribution drive.",
+      urDesc: "الحمدللہ مومنین کے تعاون سے کراکری کا سامان خریدا جا چکا ہے — ماہانہ 300 یا 500 روپے سے اپنا حصہ ڈالیں۔"
+    }
+  ],
+
+  ceoGallery: [
+    {
+      src: "assets/images/event-bedset-assistance.jpeg",
+      tagEn: "CEO Field Update",
+      tagUr: "سی ای او اپڈیٹ",
+      enTitle: "Orphan Marriage & Household Support Initiative",
+      urTitle: "یتیم بچیوں کی شادی و گھریلو سامان کی فراہمی",
+      enDesc: "Documented welfare assistance drive coordinated with generous donors in Jamke Chatha.",
+      urDesc: "جامکے چٹھہ میں مخیر حضرات کے تعاون سے مستحق خاندان کے لیے بیڈ سیٹ تعاون مہم۔"
+    },
+    {
+      src: "assets/images/banner-crockery-fund.jpeg",
+      tagEn: "Community Asset",
+      tagUr: "مشترکہ اثاثہ",
+      enTitle: "Community Crockery Set Procurement",
+      urTitle: "کمیونٹی کراکری کے سامان کی خریداری",
+      enDesc: "Shared crockery assets procured by the organization for Momineen gatherings and community welfare.",
+      urDesc: "تنظیم کی جانب سے مومنین کی سہولت کے لیے خریدا گیا مشترکہ کراکری کا سامان۔"
+    },
+    {
+      src: "assets/images/poster-aims-emerald.jpeg",
+      tagEn: "Welfare Charter",
+      tagUr: "فلاحی منشور",
+      enTitle: "Community Service & Welfare Roadmap",
+      urTitle: "خدمتِ خلق اور فلاحی منصوبہ بندی",
+      enDesc: "Visualizing our ongoing work across healthcare, education, ration distribution, water plant & Masjid support.",
+      urDesc: "صحت، تعلیم، راشن، واٹر پلانٹ اور مسجد تعاون کے جاری فلاحی منصوبوں کی جھلک۔"
     }
   ]
 };
+
