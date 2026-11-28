@@ -1,0 +1,745 @@
+/**
+ * Bilingual content repository (English & Urdu) for
+ * Jaffria Welfare Organization Jamke Chattha.
+ * All constitution clauses, aims, guiding principles, posters,
+ * and contact details are sourced from the organization's official records.
+ */
+
+window.JWO_DATA = {
+  meta: {
+    phoneNumbers: [
+      { display: "0307-5439360", raw: "923075439360", tel: "+923075439360", primary: true },
+      { display: "0309-3334446", raw: "923093334446", tel: "+923093334446", primary: true },
+      { display: "0323-5872794", raw: "923235872794", tel: "+923235872794", primary: false },
+      { display: "0346-5477512", raw: "923465477512", tel: "+923465477512", primary: false }
+    ],
+    images: {
+      logo: "assets/images/logo.jpeg",
+      crockeryBanner: "assets/images/banner-crockery-fund.jpeg",
+      aimsPoster: "assets/images/poster-aims-emerald.jpeg",
+      principlesPoster: "assets/images/poster-islamic-principles.jpeg"
+    }
+  },
+
+  ui: {
+    en: {
+      orgShort: "Jaffria Welfare",
+      orgName: "Jaffria Welfare Organization Jamke Chattha",
+      tagline: "Together for a Better Tomorrow",
+      sacredMotto: "Service to Humanity is Worship",
+      location: "Mohalla Sadaat, Jamke Chattha, District Wazirabad (Gujranwala Region)",
+      nonPoliticalBadge: "Non-Political • Non-Profit • Community Welfare",
+      switchToLang: "اردو",
+      switchLangTooltip: "Switch to Urdu (اردو)",
+      themeDarkLabel: "Dark",
+      themeLightLabel: "Light",
+      menuLabel: "Menu",
+      tabs: [
+        { id: "overview", label: "Overview", icon: "home" },
+        { id: "history", label: "History", icon: "history" },
+        { id: "team", label: "Team", icon: "users" },
+        { id: "current", label: "Current Workings", icon: "activity" },
+        { id: "previous", label: "Previous Activities", icon: "check-circle" },
+        { id: "future", label: "Future Missions", icon: "compass" },
+        { id: "constitution", label: "Constitution", icon: "book-open" },
+        { id: "principles", label: "Guiding Principles", icon: "sparkles" },
+        { id: "contact", label: "Contact & Join", icon: "phone" }
+      ],
+      hero: {
+        ctaJoin: "Become a Member (Rs. 500/mo)",
+        ctaConstitution: "Read Constitution",
+        ctaCurrent: "See Current Work",
+        stats: [
+          { value: "Rs. 500", label: "Standard Monthly Fund" },
+          { value: "9", label: "Core Welfare Pillars" },
+          { value: "5 + Board", label: "Committee & Nizarat" },
+          { value: "100%", label: "Receipt-Based Transparency" }
+        ]
+      },
+      sections: {
+        aimsTitle: "Aims & Objectives (Aghraz-o-Maqasid)",
+        aimsSubtitle: "Nine foundational welfare pillars guiding our service for Momineen and the local community in Jamke Chattha.",
+        postersTitle: "Official Posters & Community Announcements",
+        postersSubtitle: "Click any poster to inspect it in full resolution.",
+        historyTitle: "Our History & Evolution",
+        historySubtitle: "From a grassroots gathering of Momineen in Mohalla Sadaat to an organized, constitutional welfare body.",
+        teamTitle: "Organizational Structure & Team",
+        teamSubtitle: "A two-tier governance model ensuring elders' wisdom, majority consensus, and accountable day-to-day execution.",
+        currentTitle: "Current Workings & Ongoing Operations",
+        currentSubtitle: "Active welfare programs, monthly fund mobilization, and transparent community services underway right now.",
+        previousTitle: "Previous Activities & Milestones",
+        previousSubtitle: "Alhamdulillah — concrete steps already accomplished through the unity and generosity of Momineen.",
+        futureTitle: "Future Missions & Roadmap",
+        futureSubtitle: "Long-term community institutions we are building together — join us with Rs. 300 or Rs. 500 monthly.",
+        constitutionTitle: "Constitution (Dastoor)",
+        constitutionSubtitle: "The 10 official articles governing membership, financial transparency, discipline, and decision-making.",
+        constitutionSearchPlaceholder: "Search articles (e.g., 500, receipt, meeting, Nizarat)...",
+        principlesTitle: "Quran & Ahlulbayt (A.S.) Guiding Principles",
+        principlesSubtitle: "Moral, spiritual, and social guidelines published by Jaffria Welfare Society Jamke Chattha.",
+        contactTitle: "Contact & Membership Application",
+        contactSubtitle: "Reach out to our Liaison Secretary or join the monthly welfare mission in Jamke Chattha."
+      },
+      calculator: {
+        title: "Collective Impact Estimator",
+        subtitle: "See how small, consistent monthly contributions of Rs. 300 or Rs. 500 unite to build community welfare.",
+        membersLabel: "Contributing Members",
+        tierLabel: "Monthly Contribution Tier",
+        monthlyTotalLabel: "Monthly Fund Pool",
+        yearlyTotalLabel: "Annual Welfare Capacity",
+        ruleNote: "Per Article 10: Any major expenditure above Rs. 10,000 requires formal approval from the Supervisory Board (Nizarat)."
+      },
+      form: {
+        title: "Membership / Inquiry Request",
+        subtitle: "Per Article 3, new members join with the endorsement of 2 existing members and a monthly pledge of Rs. 500 (or Rs. 300 / as able).",
+        nameLabel: "Full Name",
+        namePlaceholder: "Enter your full name",
+        phoneLabel: "Phone / WhatsApp Number",
+        phonePlaceholder: "03XX-XXXXXXX",
+        mohallaLabel: "Area / Mohalla",
+        mohallaPlaceholder: "e.g., Mohalla Sadaat, Jamke Chattha",
+        planLabel: "Monthly Contribution Pledge",
+        planOptions: [
+          "Rs. 500 / month (Standard Membership)",
+          "Rs. 300 / month (Starter Contribution)",
+          "Custom / As Able (Article 3)",
+          "General Inquiry / Seeking Assistance"
+        ],
+        ref1Label: "Recommending Member 1 (Optional for inquiry)",
+        ref1Placeholder: "Name of 1st existing member",
+        ref2Label: "Recommending Member 2 (Optional for inquiry)",
+        ref2Placeholder: "Name of 2nd existing member",
+        messageLabel: "Message / Notes",
+        messagePlaceholder: "How would you like to contribute or connect?",
+        recipientLabel: "Send via WhatsApp to:",
+        submitWhatsApp: "Send via WhatsApp",
+        copySummary: "Copy Application Text",
+        copiedSuccess: "Application text copied to clipboard!",
+        validationError: "Please enter your full name and phone number first."
+      },
+      footer: {
+        prayer: "Duago: Jaffria Welfare Organization Jamke Chattha",
+        rights: "Non-Political • Non-Profit • Transparent Community Welfare",
+        quickLinks: "Quick Navigation",
+        contactHeading: "Official Contact Numbers"
+      }
+    },
+
+    ur: {
+      orgShort: "جعفریہ ویلفیئر",
+      orgName: "جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ",
+      tagline: "بہتر کل کے لیے ایک ساتھ",
+      sacredMotto: "خدمتِ خلق عبادت ہے",
+      location: "محلہ سادات، جامکے چٹھہ، ضلع وزیرآباد (ریجن گوجرانوالہ)",
+      nonPoliticalBadge: "غیر سیاسی • غیر منافع بخش • فلاحی تنظیم",
+      switchToLang: "English",
+      switchLangTooltip: "انگریزی زبان منتخب کریں (English)",
+      themeDarkLabel: "تاریک",
+      themeLightLabel: "روشن",
+      menuLabel: "مینو",
+      tabs: [
+        { id: "overview", label: "سرورق", icon: "home" },
+        { id: "history", label: "تاریخ", icon: "history" },
+        { id: "team", label: "تنظیمی ٹیم", icon: "users" },
+        { id: "current", label: "موجودہ کام", icon: "activity" },
+        { id: "previous", label: "سابقہ سرگرمیاں", icon: "check-circle" },
+        { id: "future", label: "مستقبل کے مشن", icon: "compass" },
+        { id: "constitution", label: "دستورِ تنظیم", icon: "book-open" },
+        { id: "principles", label: "رہنما اصول", icon: "sparkles" },
+        { id: "contact", label: "رابطہ و رکنیت", icon: "phone" }
+      ],
+      hero: {
+        ctaJoin: "رکن بنیں (ماہانہ 500 روپے)",
+        ctaConstitution: "دستور پڑھیں",
+        ctaCurrent: "موجودہ کام دیکھیں",
+        stats: [
+          { value: "500 روپے", label: "ماہانہ بنیادی فنڈ" },
+          { value: "9 ستون", label: "اغراض و مقاصد" },
+          { value: "نظارَت + 5", label: "کمیٹی اور عہدیداران" },
+          { value: "100%", label: "رسید کے ساتھ شفاف حساب" }
+        ]
+      },
+      sections: {
+        aimsTitle: "اغراض و مقاصد",
+        aimsSubtitle: "مومنین کی فلاح و بہبود کے لیے جامکے چٹھہ میں قائم پلیٹ فارم کے 9 بنیادی ستون۔",
+        postersTitle: "تنظیمی پوسٹرز اور اعلانات",
+        postersSubtitle: "مکمل تصویر دیکھنے کے لیے کسی بھی پوسٹر پر کلک کریں۔",
+        historyTitle: "تنظیم کی تاریخ اور ارتقاء",
+        historySubtitle: "محلہ سادات جامکے چٹھہ میں مومنین کے باہمی اتحاد سے ایک منظم اور دستوری فلاحی تنظیم تک کا سفر۔",
+        teamTitle: "تنظیمی ڈھانچہ اور ٹیم",
+        teamSubtitle: "بزرگوں کی نظارَت، اکثریتی مشاورت اور ذمہ دار کور کمیٹی پر مشتمل شفاف نظام۔",
+        currentTitle: "موجودہ سرگرمیاں اور جاری کام",
+        currentSubtitle: "اس وقت جاری فلاحی منصوبے، ماہانہ فنڈ مہم اور شفاف کمیونٹی خدمات۔",
+        previousTitle: "سابقہ سرگرمیاں اور سنگِ میل",
+        previousSubtitle: "الحمدللہ مومنین کے تعاون سے مکمل ہونے والے ابتدائی اور اہم فلاحی اقدامات۔",
+        futureTitle: "مستقبل کے منصوبے اور مشن",
+        futureSubtitle: "آنے والے بڑے فلاحی ادارے اور پروگرامز — ماہانہ 300 یا 500 روپے سے اپنا حصہ ڈالیں۔",
+        constitutionTitle: "دستورِ جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ",
+        constitutionSubtitle: "رکنیت، فنڈ کے اصول، میٹنگز، نظم و ضبط اور تنظیمی ڈھانچے کی مکمل 10 دفعات۔",
+        constitutionSearchPlaceholder: "دستور میں تلاش کریں (مثلاً: 500، رسید، میٹنگ، نظارت)...",
+        principlesTitle: "قرآن و اہلبیتؑ کے مطابق زندگی گزارنے کے رہنما اصول",
+        principlesSubtitle: "جعفریہ ویلفیئر سوسائٹی جامکے چٹھہ کی جانب سے شائع کردہ دینی و اخلاقی رہنمائی۔",
+        contactTitle: "رابطہ اور رکنیت فارم",
+        contactSubtitle: "گروپ میں شامل ہونے یا فلاحی تعاون کے لیے رابطہ سیکرٹری اور عہدیداران سے رابطہ کریں۔"
+      },
+      calculator: {
+        title: "اجتماعی فنڈ کا تخمینہ",
+        subtitle: "دیکھیں کہ کس طرح 300 یا 500 روپے ماہانہ کا چھوٹا سا تعاون مل کر بڑے فلاحی کام ممکن بناتا ہے۔",
+        membersLabel: "تعاون کرنے والے اراکین",
+        tierLabel: "ماہانہ تعاون کی شرح",
+        monthlyTotalLabel: "ماہانہ مجموعی فنڈ",
+        yearlyTotalLabel: "سالانہ فلاحی گنجائش",
+        ruleNote: "دفعہ 10 کے مطابق: 10,000 روپے سے زائد کا بڑا خرچ نظارَت (Supervisory Board) کی اجازت سے ہوگا۔"
+      },
+      form: {
+        title: "رکنیت / رابطہ درخواست",
+        subtitle: "دفعہ 3 کے مطابق نیا رکن 2 پرانے اراکین کی سفارش اور ماہانہ 500 روپے (یا استطاعت کے مطابق 300 روپے) سے شامل ہو سکتا ہے۔",
+        nameLabel: "مکمل نام",
+        namePlaceholder: "اپنا مکمل نام لکھیں",
+        phoneLabel: "فون / واٹس ایپ نمبر",
+        phonePlaceholder: "03XX-XXXXXXX",
+        mohallaLabel: "علاقہ / محلہ",
+        mohallaPlaceholder: "مثلاً: محلہ سادات، جامکے چٹھہ",
+        planLabel: "ماہانہ فنڈ کی نوعیت",
+        planOptions: [
+          "500 روپے ماہانہ (معیاری رکنیت)",
+          "300 روپے ماہانہ (ابتدائی تعاون)",
+          "استطاعت کے مطابق (دفعہ 3)",
+          "عمومی معلومات / مستحق امداد رابطہ"
+        ],
+        ref1Label: "سفارش کنندہ رکن 1 (اختیاری)",
+        ref1Placeholder: "پہلے پرانے رکن کا نام",
+        ref2Label: "سفارش کنندہ رکن 2 (اختیاری)",
+        ref2Placeholder: "دوسرے پرانے رکن کا نام",
+        messageLabel: "پیغام / تفصیل",
+        messagePlaceholder: "آپ کس طرح تعاون یا رابطہ کرنا چاہتے ہیں؟",
+        recipientLabel: "واٹس ایپ وصول کنندہ نمبر:",
+        submitWhatsApp: "واٹس ایپ پر بھیجیں",
+        copySummary: "درخواست کاپی کریں",
+        copiedSuccess: "درخواست کا متن کاپی ہو گیا!",
+        validationError: "براہِ کرم اپنا نام اور فون نمبر درج کریں۔"
+      },
+      footer: {
+        prayer: "دعا گو: جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ",
+        rights: "غیر سیاسی • غیر منافع بخش • شفاف فلاحی تنظیم",
+        quickLinks: "فوری لنکس",
+        contactHeading: "رابطہ نمبرز"
+      }
+    }
+  },
+
+  aims: [
+    {
+      id: 1,
+      icon: "book",
+      en: { title: "Dars-e-Quran & Seerat-e-Ahlulbayt (A.S.)", desc: "Promoting Quranic teachings and the noble character of Ahlulbayt (A.S.) for spiritual and moral upliftment." },
+      ur: { title: "درسِ قرآن و سیرتِ اہل بیتؑ", desc: "روحانی و اخلاقی تربیت کے لیے درسِ قرآن اور سیرتِ معصومینؑ کا فروغ۔" }
+    },
+    {
+      id: 2,
+      icon: "shield",
+      en: { title: "Protection of Community Assets", desc: "Preserving and expanding shared assets — starting with our community crockery bank for Momineen gatherings." },
+      ur: { title: "اپنے اثاثہ جات کی حفاظت", desc: "مشترکہ فلاحی اثاثہ جات (بشمول کراکری کا سامان) کی حفاظت اور ان میں اضافہ۔" }
+    },
+    {
+      id: 3,
+      icon: "briefcase",
+      en: { title: "Own Business & Employment Support", desc: "Creating self-employment opportunities and guiding unemployed youth toward dignified livelihoods." },
+      ur: { title: "اپنا کاروبار — بے روزگاروں کے لیے روزگار", desc: "بے روزگار افراد کے لیے باعزت روزگار اور ذاتی کاروبار میں رہنمائی و معاونت۔" }
+    },
+    {
+      id: 4,
+      icon: "graduation",
+      en: { title: "School System — Light of Education", desc: "Illuminating future generations through accessible, quality educational support and a community school system." },
+      ur: { title: "سکول سسٹم — تعلیم کی روشنی", desc: "نئی نسل کے روشن مستقبل کے لیے تعلیمی رہنمائی اور معیاری سکول سسٹم کا قیام۔" }
+    },
+    {
+      id: 5,
+      icon: "medical",
+      en: { title: "Free Dispensary & First Aid Center", desc: "Establishing a free medical dispensary and first aid center to serve sick and deserving residents." },
+      ur: { title: "فری ڈسپنسری / فرسٹ ایڈ میڈیکل سنٹر", desc: "بیمار اور مستحق افراد کے علاج معالجے کے لیے مفت ڈسپنسری اور فرسٹ ایڈ سنٹر۔" }
+    },
+    {
+      id: 6,
+      icon: "heart",
+      en: { title: "Assistance for Deserving Individuals", desc: "Supporting widows, orphans, and struggling families discreetly with dignity and verified accountability." },
+      ur: { title: "مستحق افراد کی امداد", desc: "یتیموں، بیواؤں اور ضرورت مند خاندانوں کی باعزت اور شفاف مالی و فلاحی مدد۔" }
+    },
+    {
+      id: 7,
+      icon: "landmark",
+      en: { title: "Janazah Gah, Graveyard & Burial Needs", desc: "Maintaining the Janazah Gah, cemetery upkeep, and providing essential burial arrangements for families." },
+      ur: { title: "جنازہ گاہ / قبرستان، تدفین کے لوازمات", desc: "جنازہ گاہ اور قبرستان کی دیکھ بھال اور تدفین کے ضروری لوازمات کی فراہمی۔" }
+    },
+    {
+      id: 8,
+      icon: "droplet",
+      en: { title: "Water Filtration Plant Maintenance", desc: "Regular maintenance and upkeep of community water filtration plants so families have clean drinking water." },
+      ur: { title: "واٹر فلٹریشن پلانٹ کی مرمت و دیکھ بھال", desc: "پینے کے صاف پانی کی فراہمی کے لیے واٹر فلٹریشن پلانٹ کی باقاعدہ مرمت و نگرانی۔" }
+    },
+    {
+      id: 9,
+      icon: "mosque",
+      en: { title: "Mosque & Imambargah Utility Bills", desc: "Ensuring timely payment of electricity and utility bills for local Masajid and Imambargahs." },
+      ur: { title: "مسجد و امام بارگاہ کے بل کی ادائیگی", desc: "مقامی مساجد و امام بارگاہوں کے بجلی و دیگر بلوں کی بروقت ادائیگی۔" }
+    }
+  ],
+
+  history: {
+    intro: {
+      en: "Jaffria Welfare Organization Jamke Chattha was born in Mohalla Sadaat, Jamke Chattha (District Wazirabad / Gujranwala Region) from a shared conviction among local Momineen: that united, small monthly sacrifices can transform an entire community without relying on politics or personal gain.",
+      ur: "جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ کا آغاز محلہ سادات، جامکے چٹھہ (ضلع وزیرآباد / ریجن گوجرانوالہ) میں مومنین کے اس مشترکہ عزم سے ہوا کہ سیاست اور ذاتی مفاد سے بالاتر ہو کر باہمی اتحاد اور معمولی ماہانہ تعاون سے پورے معاشرے کی فلاح ممکن بنائی جا سکتی ہے۔"
+    },
+    highlights: [
+      {
+        en: { badge: "Founding Spirit", title: "Rooted in Mohalla Sadaat", text: "Started as a collective platform (known across early posters as Jaffria Welfare Fund & Jaffria Welfare Society) to foster love, coordination, and mutual care among Momineen." },
+        ur: { badge: "بنیادی جذبہ", title: "محلہ سادات سے آغاز", text: "مومنین میں محبت، اتحاد اور باہمی رابطے کے فروغ کے لیے 'جعفریہ ویلفیئر فنڈ' اور 'جعفریہ ویلفیئر سوسائٹی' کے پلیٹ فارم سے اجتماعی خدمت کا آغاز ہوا۔" }
+      },
+      {
+        en: { badge: "First Community Asset", title: "Crockery Bank Procurement", text: "With the generous cooperation of Momineen, the organization successfully purchased community crockery items — saving families significant rental expenses during gatherings and Majalis." },
+        ur: { badge: "پہلا مشترکہ اثاثہ", title: "کراکري کے سامان کی خریداری", text: "الحمدللہ مومنین کے تعاون سے تنظیم نے اپنا پہلا بڑا اثاثہ یعنی کراکری کا سامان خریدا تاکہ اجتماعی تقریبات اور مجالس میں سہولت میسر ہو۔" }
+      },
+      {
+        en: { badge: "Spiritual Foundation", title: "Quran & Ahlulbayt (A.S.) Charter", text: "Published a comprehensive community poster of 24 Guiding Principles, Usul-e-Din, and Furu-e-Din to pair material welfare with moral and spiritual reformation." },
+        ur: { badge: "روحانی بنیاد", title: "قرآن و اہلبیتؑ کے رہنما اصولوں کی اشاعت", text: "مادی فلاح کے ساتھ ساتھ اخلاقی و دینی تربیت کے لیے 24 رہنما اصولوں، اصولِ دین اور فروعِ دین پر مبنی جامع چارٹر شائع کیا گیا۔" }
+      },
+      {
+        en: { badge: "Institutionalization", title: "Adoption of the 10-Article Constitution", text: "Formalized a non-political, non-profit constitution featuring a Supervisory Board (Nizarat), 5-member Core Committee, receipt-based accounting, and majority-vote governance." },
+        ur: { badge: "باقاعدہ نظم", title: "10 نکاتی دستورِ تنظیم کا نفاذ", text: "غیر سیاسی اور غیر منافع بخش اصولوں پر مبنی مکمل دستور مرتب کیا گیا جس میں نظارَت، 5 رکنی کور کمیٹی، رسید پر مبنی حساب اور اکثریتی فیصلوں کو لازم قرار دیا گیا۔" }
+      }
+    ]
+  },
+
+  team: {
+    governanceNote: {
+      en: "Every decision is anchored in collective consultation (Shura). No single individual can make unilateral decisions, and expenditures above Rs. 10,000 require formal Supervisory Board approval.",
+      ur: "تنظیم کا ہر فیصلہ باہمی مشاورت اور اکثریت کی رائے سے ہوتا ہے۔ کوئی فرد اکیلا فیصلہ نہیں کر سکتا اور 10,000 روپے سے زائد کا خرچ نظارَت کی اجازت سے مشروط ہے۔"
+    },
+    supervisoryBoard: {
+      en: {
+        title: "Supervisory Board (Nizarat)",
+        badge: "Highest Decision-Making Authority",
+        desc: "Composed of respected elders and experienced community members. Nizarat provides strategic guidance to office-bearers, approves major initiatives, authorizes large expenditures (e.g., over Rs. 10,000), and gives the final ruling in case of any dispute."
+      },
+      ur: {
+        title: "نظارَت (Supervisory Board)",
+        badge: "تنظیم کا سب سے بڑا فیصلہ ساز ادارہ",
+        desc: "یہ بزرگ اور تجربہ کار افراد پر مشتمل ہوتا ہے۔ نظارَت عہدیداران کی رہنمائی کرتی ہے، بڑے فیصلوں اور 10,000 روپے سے زائد کے اخراجات کی منظوری دیتی ہے اور اختلاف کی صورت میں حتمی فیصلہ کرتی ہے۔"
+      }
+    },
+    coreCommitteeIntro: {
+      en: "Core / Management Committee (5 Office-Bearers) — Coordinates weekly, holds mandatory monthly meetings, manages routine operations and events, and reports every decision to Nizarat.",
+      ur: "کور کمیٹی / مینجمنٹ کمیٹی (5 عہدیدار) — ہر ہفتے رابطے میں رہتی ہے، ماہانہ میٹنگ منعقد کرتی ہے، روزمرہ کے کام و پروگرام چلاتی ہے اور ہر فیصلے کی رپورٹ نظارَت کو پیش کرتی ہے۔"
+    },
+    roles: [
+      {
+        num: 1,
+        en: { title: "General Secretary", role: "Executive Coordination & Meetings", desc: "Convenes monthly meetings, documents majority decisions, oversees overall discipline, and submits committee reports to Nizarat." },
+        ur: { title: "جنرل سیکرٹری", role: "انتظامی رابطہ اور میٹنگز", desc: "ماہانہ میٹنگز کا انعقاد، اکثریتی فیصلوں کی دستاویز بندی، نظم و ضبط کی نگرانی اور نظارَت کو رپورٹس کی فراہمی۔" }
+      },
+      {
+        num: 2,
+        en: { title: "Finance Secretary", role: "Fund Mobilization & Receipts", desc: "Organizes monthly Rs. 500/300 member collections, issues official receipts, and ensures all incoming funds are recorded." },
+        ur: { title: "فنانس سیکرٹری", role: "فنڈ جمع کرنا اور رسیدات", desc: "ماہانہ 500/300 روپے فنڈ کی منظم وصولی، باقاعدہ رسیدوں کا اجرا اور تمام آمدن کا اندراج۔" }
+      },
+      {
+        num: 3,
+        en: { title: "Accounts Secretary", role: "Ledger Verification & Disbursement Control", desc: "No funds may be withdrawn without the Accounts Secretary. Maintains complete income/expense ledgers and prepares monthly group reports." },
+        ur: { title: "اکاؤنٹس سیکرٹری", role: "مکمل حساب کتاب اور رقم کا اجراء", desc: "اکاؤنٹس سیکرٹری کے بغیر کوئی رقم نکالی نہیں جا سکتی۔ آمدن و خرچ کا مکمل حساب اور ماہانہ رپورٹ تیار کرنا۔" }
+      },
+      {
+        num: 4,
+        en: { title: "Media Secretary", role: "Awareness, Posters & Public Updates", desc: "Designs educational posters, shares monthly transparency updates, documents welfare milestones, and communicates community appeals." },
+        ur: { title: "میڈیا سیکرٹری", role: "آگاہی، پوسٹرز اور میڈیا رپورٹس", desc: "فلاحی پوسٹرز کی تیاری، گروپ میں شفاف رپورٹس اور سرگرمیوں کی اشاعت اور عوامی آگاہی مہم۔" }
+      },
+      {
+        num: 5,
+        en: { title: "Liaison Secretary (Rabta Secretary)", role: "Member Outreach & Invitations", desc: "Follows up with members (including 3-month inactive/non-paying outreach per Articles 3 & 6) and delivers invitations for motivational programs." },
+        ur: { title: "رابطہ سیکرٹری", role: "اراکین سے رابطہ اور دعوت", desc: "ہر مومن تک دعوت پہنچانا، نئے اراکین سے رابطہ اور 3 ماہ تک فنڈ نہ دینے یا غیر حاضر رہنے والے اراکین سے رابطہ کرنا۔" }
+      }
+    ]
+  },
+
+  currentWorkings: [
+    {
+      statusEn: "Active",
+      statusUr: "جاری ہے",
+      progress: 85,
+      en: { title: "Monthly Rs. 500 / Rs. 300 Welfare Fund Drive", desc: "Collecting structured monthly contributions from Momineen in Mohalla Sadaat and Jamke Chattha with full receipt-based accounting and monthly reporting." },
+      ur: { title: "ماہانہ 500 / 300 روپے فلاحی فنڈ مہم", desc: "محلہ سادات اور جامکے چٹھہ کے مومنین سے باقاعدہ ماہانہ فنڈ کی وصولی، رسید کا اجرا اور گروپ میں ماہانہ حساب کی اشاعت۔" }
+    },
+    {
+      statusEn: "Operational",
+      statusUr: "فعال اثاثہ",
+      progress: 100,
+      en: { title: "Community Crockery Bank Management", desc: "Operating and safeguarding the purchased community crockery items so Momineen can utilize shared assets cleanly and respectfully." },
+      ur: { title: "کمیونٹی کراکری بینک کی دیکھ بھال", desc: "مومنین کے تعاون سے خریدے گئے کراکری کے سامان کی حفاظت اور اجتماعی مواقع پر اس کا منظم استعمال۔" }
+    },
+    {
+      statusEn: "Ongoing",
+      statusUr: "مسلسل جاری",
+      progress: 75,
+      en: { title: "Deserving Families & Mosque/Imambargah Support", desc: "Assisting verified needy families (Mustahiqeen) and supporting Mosque & Imambargah utility bills alongside water filtration plant upkeep." },
+      ur: { title: "مستحقین کی امداد اور مسجد و امام بارگاہ کے بل", desc: "ضرورت مند خاندانوں کی معاونت، مساجد و امام بارگاہوں کے بلوں کی ادائیگی اور واٹر فلٹریشن پلانٹ کی دیکھ بھال۔" }
+    },
+    {
+      statusEn: "Monthly Cycle",
+      statusUr: "ماہانہ نظام",
+      progress: 90,
+      en: { title: "Weekly Coordination & Monthly General Meetings", desc: "Core Committee maintains weekly coordination and holds at least one mandatory monthly meeting where every member has full right to voice opinions." },
+      ur: { title: "ہفتہ وار رابطہ اور ماہانہ لازمی میٹنگز", desc: "کور کمیٹی کا ہفتہ وار رابطہ اور ہر ماہ کم از کم ایک لازمی میٹنگ جس میں ہر رکن کو رائے دینے کا پورا حق حاصل ہے۔" }
+    }
+  ],
+
+  previousActivities: [
+    {
+      dateEn: "Milestone 01",
+      dateUr: "سنگِ میل 01",
+      en: { title: "Purchase of Community Crockery Set", desc: "Alhamdulillah, through united contributions from Momineen, the first major community asset — complete crockery items — was successfully procured." },
+      ur: { title: "کراکري کے سامان کی کامیاب خریداری", desc: "الحمدللہ آپ مومنین کے تعاون سے کراکری کا مکمل سامان خریدا جا چکا ہے جو تنظیم کا پہلا عملی اثاثہ ہے۔" }
+    },
+    {
+      dateEn: "Milestone 02",
+      dateUr: "سنگِ میل 02",
+      en: { title: "Publication of Quran & Ahlulbayt (A.S.) Guiding Poster", desc: "Designed and distributed the educational poster featuring 24 moral principles, 5 Usul-e-Din, 10 Furu-e-Din, and awareness on major sins across Jamke Chattha." },
+      ur: { title: "قرآن و اہلبیتؑ کے رہنما اصولوں کے پوسٹر کی اشاعت", desc: "جامکے چٹھہ میں 24 اخلاقی اصول، اصولِ دین، فروعِ دین اور گناہِ کبیرہ سے آگاہی پر مبنی پوسٹر شائع کر کے تقسیم کیا گیا۔" }
+    },
+    {
+      dateEn: "Milestone 03",
+      dateUr: "سنگِ میل 03",
+      en: { title: "9-Pillar Welfare Roadmap & Mohalla Mobilization", desc: "Established our Mohalla Sadaat outreach network with dedicated contact representatives and launched the 9-pillar community charter." },
+      ur: { title: "9 نکاتی فلاحی منشور اور محلہ سادات میں رابطہ مہم", desc: "محلہ سادات جامکے چٹھہ میں رابطہ نمبرز کے ذریعے مومنین کو جوڑنے اور 9 اغراض و مقاصد کو متعارف کرانے کی کامیاب مہم۔" }
+    },
+    {
+      dateEn: "Milestone 04",
+      dateUr: "سنگِ میل 04",
+      en: { title: "Drafting & Ratifying the Organization Constitution", desc: "Unified rules for Rs. 500 membership, 2-member recommendation, receipt-mandatory payouts, Nizarat oversight, and non-political discipline." },
+      ur: { title: "تنظیمی دستور کی تشکیل اور منظوری", desc: "ماہانہ 500 روپے فنڈ، 2 اراکین کی سفارش، رسید کی پابندی، نظارَت کی سرپرستی اور غیر سیاسی نظم و ضبط کا دستور نافذ کیا گیا۔" }
+    }
+  ],
+
+  futureMissions: [
+    {
+      priorityEn: "Phase 1 Priority",
+      priorityUr: "پہلی ترجیح",
+      en: { title: "Free Dispensary & First Aid Medical Center", desc: "Establishing a local clinic offering basic medicines, first aid, and checkups free of cost for deserving families in Jamke Chattha." },
+      ur: { title: "فری ڈسپنسری اور فرسٹ ایڈ میڈیکل سنٹر", desc: "جامکے چٹھہ کے مستحق اور بیمار افراد کے لیے مفت ادویات، فرسٹ ایڈ اور بنیادی طبی سہولیات کا مرکز۔" }
+    },
+    {
+      priorityEn: "Education Mission",
+      priorityUr: "تعلیمی مشن",
+      en: { title: "Jaffria School System — Light of Education", desc: "Building a structured educational platform and scholarship support so no child in our community is deprived of schooling." },
+      ur: { title: "سکول سسٹم — تعلیم کی روشنی", desc: "معیاری تعلیمی ادارے اور تعلیمی وظائف کا نظام تاکہ کوئی بھی بچہ وسائل کی کمی کے باعث تعلیم سے محروم نہ رہے۔" }
+    },
+    {
+      priorityEn: "Economic Empowerment",
+      priorityUr: "معاشی خود انحصاری",
+      en: { title: "Apna Karobar — Employment for Unemployed Youth", desc: "Interest-free micro-business guidance and livelihood setups so deserving families become self-reliant donors rather than recipients." },
+      ur: { title: "اپنا کاروبار — بے روزگاروں کے لیے روزگار", desc: "بلا سود چھوٹے کاروبار اور ہنر مندی کی فراہمی تاکہ ضرورت مند افراد خود کفیل ہو کر باعزت روزگار کما سکیں۔" }
+    },
+    {
+      priorityEn: "Civic Infrastructure",
+      priorityUr: "سماجی سہولیات",
+      en: { title: "Janazah Gah, Graveyard & Clean Water Expansion", desc: "Upgrading graveyard facilities, burial kits, and maintaining clean drinking water filtration plants across the neighborhood." },
+      ur: { title: "جنازہ گاہ، قبرستان اور صاف پانی کے منصوبے", desc: "تدفین کے لوازمات کی مکمل دستیابی، قبرستان کی بہتری اور واٹر فلٹریشن پلانٹس کی مستقل دیکھ بھال۔" }
+    },
+    {
+      priorityEn: "Spiritual Gatherings",
+      priorityUr: "دینی و تربیتی پروگرام",
+      en: { title: "Regular Dars-e-Quran & Motivational Programs", desc: "Hosting periodic motivational and spiritual sessions led by assigned teams with personal invitations from the Liaison Secretary." },
+      ur: { title: "باقاعدہ درسِ قرآن و موٹیویشنل پروگرامز", desc: "مومنین کو جوڑنے اور فلاحی شعور بیدار کرنے کے لیے وقتاً فوقتاً تربیتی و موٹیویشنل پروگراموں کا انعقاد۔" }
+    }
+  ],
+
+  constitution: [
+    {
+      num: 1,
+      en: {
+        title: "Name & Introduction",
+        points: [
+          "The name of the organization shall be Jaffria Welfare Organization Jamke Chattha.",
+          "It is a strictly non-political, non-profit, community welfare organization."
+        ]
+      },
+      ur: {
+        title: "1۔ نام اور تعارف",
+        points: [
+          "تنظیم کا نام: جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ ہوگا۔",
+          "یہ ایک غیر سیاسی، غیر منافع بخش، فلاحی تنظیم ہے۔"
+        ]
+      }
+    },
+    {
+      num: 2,
+      en: {
+        title: "Objectives (Maqsad)",
+        points: [
+          "Welfare and betterment of Momineen, and assistance to the needy.",
+          "Guidance and support in education, healthcare, and employment.",
+          "Fostering unity, love, and coordination among Momineen.",
+          "Collecting funds systematically and spending them with complete transparency."
+        ]
+      },
+      ur: {
+        title: "2۔ مقصد",
+        points: [
+          "مومنین کی فلاح و بہبود، ضرورت مندوں کی مدد",
+          "تعلیم، صحت اور روزگار میں رہنمائی",
+          "مومنین میں اتحاد، محبت اور کوآرڈینیشن پیدا کرنا",
+          "فنڈ کو منظم طریقے سے جمع کرنا اور شفاف طریقے سے خرچ کرنا"
+        ]
+      }
+    },
+    {
+      num: 3,
+      en: {
+        title: "Membership (Rukniyat)",
+        points: [
+          "Every Momin who accepts and abides by the organization's Constitution may become a member.",
+          "A new member shall be inducted upon the recommendation of 2 existing members.",
+          "Each member shall contribute a monthly fund of Rs. 500.",
+          "A member unable to contribute Rs. 500 may contribute according to their capacity, while the collective effort remains that every member contributes Rs. 500.",
+          "The Liaison Secretary shall contact any member who does not contribute to the fund for 3 consecutive months."
+        ]
+      },
+      ur: {
+        title: "3۔ رکنیت",
+        points: [
+          "ہر مومن جو تنظیم کے دستور کو مانتا ہو، رکن بن سکتا ہے۔",
+          "نیا رکن 2 پرانے اراکین کی سفارش پر شامل ہوگا۔",
+          "ہر رکن کو ماہانہ 500 روپے فنڈ دینا ہوگا۔",
+          "جو رکن 500 روپے نہ دے سکے، وہ اپنی استطاعت کے مطابق دے سکتا ہے، لیکن کوشش یہی ہوگی کہ ہر رکن 500 روپے لازمی دے۔",
+          "3 ماہ تک مسلسل فنڈ نہ دینے والے رکن سے رابطہ سیکرٹری رابطہ کرے گا۔"
+        ]
+      }
+    },
+    {
+      num: 4,
+      en: {
+        title: "Principles of Funds",
+        points: [
+          "Funds shall be spent exclusively on welfare activities.",
+          "A complete written record of every income and expense shall be maintained.",
+          "No amount shall be disbursed without a valid receipt.",
+          "A monthly fund report shall be shared in the group every month.",
+          "No funds shall be withdrawn without the authorization of the Accounts Secretary."
+        ]
+      },
+      ur: {
+        title: "4۔ فنڈ کے اصول",
+        points: [
+          "فنڈ صرف فلاحی کاموں پر خرچ ہوگا۔",
+          "ہر آمدن اور خرچ کا مکمل حساب لکھا جائے گا۔",
+          "بغیر رسید کے کوئی رقم نہیں دی جائے گی۔",
+          "ہر ماہ فنڈ کی رپورٹ گروپ میں شیئر کی جائے گی۔",
+          "اکاؤنٹس سیکرٹری کے بغیر کوئی رقم نکالی نہیں جائے گی۔"
+        ]
+      }
+    },
+    {
+      num: 5,
+      en: {
+        title: "Meeting Principles",
+        points: [
+          "At least 1 meeting per month shall be mandatory.",
+          "Essential decisions shall be made by majority vote.",
+          "Every member shall have the full right to express their opinion in the meeting."
+        ]
+      },
+      ur: {
+        title: "5۔ میٹنگ کے اصول",
+        points: [
+          "ہر ماہ کم از کم 1 میٹنگ لازمی ہوگی۔",
+          "ضروری فیصلے اکثریت کی رائے سے ہوں گے۔",
+          "میٹنگ میں ہر رکن کو اپنی رائے دینے کا پورا حق ہوگا۔"
+        ]
+      }
+    },
+    {
+      num: 6,
+      en: {
+        title: "Discipline (Nazm-o-Zabt)",
+        points: [
+          "Disrespect toward anyone, unproductive arguments, and political discussions shall not be permitted in the group.",
+          "Organizational work shall never be used for personal benefit.",
+          "Every member shall treat every other member with respect.",
+          "A member who remains absent without valid reason for 3 months shall be contacted, and an appropriate decision shall be taken."
+        ]
+      },
+      ur: {
+        title: "6۔ نظم و ضبط",
+        points: [
+          "گروپ میں کسی کی بے عزتی، بحث اور سیاسی گفتگو کی اجازت نہیں ہوگی۔",
+          "تنظیم کا کام ذاتی مفاد کے لیے استعمال نہیں ہوگا۔",
+          "ہر رکن ایک دوسرے کا احترام کرے گا۔",
+          "جو رکن 3 ماہ تک بغیر وجہ غیر حاضر رہے، اس سے رابطہ کر کے فیصلہ کیا جائے گا۔"
+        ]
+      }
+    },
+    {
+      num: 7,
+      en: {
+        title: "Motivational Programs",
+        points: [
+          "Periodic motivational programs shall be organized to increase funds and unite Momineen.",
+          "Responsibility for each program shall be assigned in advance.",
+          "The Liaison Secretary shall be responsible for delivering the invitation to every Momin."
+        ]
+      },
+      ur: {
+        title: "7۔ موٹیویشنل پروگرام",
+        points: [
+          "فنڈ بڑھانے اور مومنین کو جوڑنے کے لیے وقتاً فوقتاً موٹیویشنل پروگرام ہوں گے۔",
+          "ہر پروگرام کی ذمہ داری پہلے سے طے کی جائے گی۔",
+          "رابطہ سیکرٹری ہر مومن تک دعوت پہنچانے کا ذمہ دار ہوگا۔"
+        ]
+      }
+    },
+    {
+      num: 8,
+      en: {
+        title: "Final Decision",
+        points: [
+          "In case of any disagreement, the final decision shall be made by majority opinion in consultation with the Supervisory Board (Nizarat).",
+          "No single individual shall be permitted to make unilateral decisions."
+        ]
+      },
+      ur: {
+        title: "8۔ آخری فیصلہ",
+        points: [
+          "کسی بھی اختلاف کی صورت میں آخری فیصلہ اکثریت کی رائے اور نظارَت کی مشاورت سے ہوگا۔",
+          "کوئی بھی فرد اکیلا فیصلہ نہیں کر سکے گا۔"
+        ]
+      }
+    },
+    {
+      num: 9,
+      en: {
+        title: "Amendments to the Constitution",
+        points: [
+          "Amendments to the Constitution may only be made through a majority vote of all members.",
+          "Full consultation shall be conducted in the group prior to any amendment."
+        ]
+      },
+      ur: {
+        title: "9۔ دستور میں تبدیلی",
+        points: [
+          "دستور میں تبدیلی صرف تمام اراکین کی اکثریت کی رائے سے ہوگی۔",
+          "تبدیلی سے پہلے گروپ میں مکمل مشاورت کی جائے گی۔"
+        ]
+      }
+    },
+    {
+      num: 10,
+      en: {
+        title: "Organizational Structure",
+        points: [
+          "1. Supervisory Board (Nizarat): The highest decision-making body comprising respected elders and experienced individuals. Guides office-bearers, approves major decisions, resolves disputes, and authorizes major expenditures (e.g., over Rs. 10,000).",
+          "2. Core / Management Committee: Manages day-to-day affairs with 5 office-bearers — General Secretary, Finance Secretary, Accounts Secretary, Media Secretary, and Liaison Secretary. Coordinates weekly, meets monthly, manages minor decisions & events, and reports every decision to Nizarat."
+        ]
+      },
+      ur: {
+        title: "10۔ تنظیمی ڈھانچہ",
+        points: [
+          "1۔ نظارَت (Supervisory Board): یہ تنظیم کا سب سے بڑا فیصلہ ساز ادارہ ہوگا، جس میں بزرگ اور تجربہ کار افراد ہوں گے۔ عہدیداران کی رہنمائی، بڑے فیصلوں اور 10,000 روپے سے زیادہ کے خرچ کی منظوری اور اختلاف میں حتمی فیصلہ نظارَت کرے گی۔",
+          "2۔ کور کمیٹی / مینجمنٹ کمیٹی: روزمرہ کے کام چلانے والی 5 رکنی کمیٹی (1۔ جنرل سیکرٹری، 2۔ فنانس سیکرٹری، 3۔ اکاؤنٹس سیکرٹری، 4۔ میڈیا سیکرٹری، 5۔ رابطہ سیکرٹری)۔ ہر ہفتے رابطے میں رہے گی، ماہانہ میٹنگ کرے گی، چھوٹے فیصلے و پروگرام چلائے گی اور ہر فیصلے کی رپورٹ نظارَت کو دے گی۔"
+        ]
+      }
+    }
+  ],
+
+  principles: {
+    twentyFour: [
+      { n: 1, ur: "اپنے والدین کا احترام کیا کرو", en: "Respect and honor your parents." },
+      { n: 2, ur: "نماز قائم کرو", en: "Establish daily prayers (Salah)." },
+      { n: 3, ur: "نگاہِ حرام سے بچو اور طہارت قائم کرو", en: "Guard your gaze from the unlawful and maintain purity." },
+      { n: 4, ur: "تکبر، غرور اور حسد سے بچو", en: "Avoid arrogance, pride, and envy." },
+      { n: 5, ur: "اللہ کی ذات کے ساتھ کسی کو شریک نہ کرو", en: "Do not associate any partners with Allah." },
+      { n: 6, ur: "حق بات کہو چاہے اپنے خلاف ہی کیوں نہ ہو", en: "Speak the truth even if it goes against yourself." },
+      { n: 7, ur: "غصے کو قابو میں رکھو", en: "Control your anger." },
+      { n: 8, ur: "سود نہ کھاؤ", en: "Do not consume interest or usury (Riba)." },
+      { n: 9, ur: "مہمانوں کی عزت کیا کرو", en: "Honor and welcome your guests." },
+      { n: 10, ur: "وعدہ خلافی نہ کرو", en: "Never break your promises." },
+      { n: 11, ur: "صدقہ و خیرات دیا کرو", en: "Give charity and alms regularly." },
+      { n: 12, ur: "گالی گلوچ سے پرہیز کرو", en: "Refrain from foul and abusive language." },
+      { n: 13, ur: "فضول خرچی نہ کیا کرو", en: "Avoid extravagance and wastefulness." },
+      { n: 14, ur: "یتیموں کی کفالت کرو", en: "Support and care for orphans." },
+      { n: 15, ur: "لوگوں کے درمیان عدل و انصاف سے کام لو", en: "Act with justice and fairness among people." },
+      { n: 16, ur: "چھوٹے بڑوں کا ادب کیا کرو", en: "Respect elders and show kindness to the young." },
+      { n: 17, ur: "نیکی پہلے خود کرو اور پھر دوسروں کو تلقین کرو", en: "Practice goodness yourself before advising others." },
+      { n: 18, ur: "اللہ کی رحمت سے مایوس نہ ہو", en: "Never despair of Allah's mercy." },
+      { n: 19, ur: "غیبت، چغلی اور جھوٹ سے بچو", en: "Avoid backbiting, slander, and falsehood." },
+      { n: 20, ur: "شراب اور دوسری منشیات سے پرہیز کرو", en: "Abstain from alcohol and all intoxicants." },
+      { n: 21, ur: "گناہ اور زیادتی میں کسی کی مدد نہ کرو", en: "Do not assist anyone in sin or oppression." },
+      { n: 22, ur: "کسی کی ٹوہ میں نہ رہا کرو (تجسس نہ کرو)", en: "Do not spy or pry into others' private affairs." },
+      { n: 23, ur: "نیکی اور اچھائی میں دوسروں کی مدد کرو", en: "Cooperate with others in righteousness and goodness." },
+      { n: 24, ur: "بغیر اجازت دوسروں کے گھروں میں داخل نہ ہوں", en: "Do not enter others' homes without permission." }
+    ],
+    usulEDin: [
+      { n: 1, ur: "توحید", en: "Tawhid (Oneness of Allah)" },
+      { n: 2, ur: "عدل", en: "Adl (Divine Justice)" },
+      { n: 3, ur: "نبوت", en: "Nubuwwah (Prophethood)" },
+      { n: 4, ur: "امامت", en: "Imamah (Divine Leadership)" },
+      { n: 5, ur: "قیامت", en: "Qiyamah (Day of Judgment)" }
+    ],
+    furuEDin: [
+      { n: 1, ur: "نماز", en: "Salah (Prayer)" },
+      { n: 2, ur: "روزہ", en: "Sawm (Fasting)" },
+      { n: 3, ur: "حج", en: "Hajj (Pilgrimage)" },
+      { n: 4, ur: "زکوٰۃ (صدقہ)", en: "Zakah (Almsgiving)" },
+      { n: 5, ur: "خمس (پانچواں حصہ)", en: "Khums (One-Fifth)" },
+      { n: 6, ur: "جہاد (جدوجہد)", en: "Jihad (Striving in Allah's Path)" },
+      { n: 7, ur: "امر بالمعروف (صحیح کا حکم دینا)", en: "Amr bil Ma'ruf (Enjoining Good)" },
+      { n: 8, ur: "نہی عن المنکر (غلط سے منع کرنا)", en: "Nahy 'anil Munkar (Forbidding Evil)" },
+      { n: 9, ur: "تولیٰ (اہلبیتؑ سے محبت و حمایت)", en: "Tawalla (Love for Ahlulbayt A.S.)" },
+      { n: 10, ur: "تبریٰ (اہلبیتؑ کے دشمنوں سے لاتعلقی)", en: "Tabarra (Dissociation from their Enemies)" }
+    ],
+    majorSins: [
+      { n: 1, ur: "شرک (اللہ کے ساتھ شریک ٹھہرانا)", en: "Shirk (Associating partners with Allah)" },
+      { n: 2, ur: "کفر (اللہ کو نہ ماننا)", en: "Kufr (Disbelief)" },
+      { n: 3, ur: "قتل", en: "Unlawful Killing" },
+      { n: 4, ur: "زنا اور ہم جنس پرستی", en: "Adultery & Immorality" },
+      { n: 5, ur: "سود", en: "Usury / Interest (Riba)" },
+      { n: 6, ur: "شراب کا استعمال", en: "Consuming Alcohol" },
+      { n: 7, ur: "جوا", en: "Gambling" },
+      { n: 8, ur: "خودکشی", en: "Suicide" },
+      { n: 9, ur: "نماز کو ترک کرنا", en: "Abandoning Prayer (Salah)" },
+      { n: 10, ur: "رمضان المبارک میں روزے چھوڑنا", en: "Neglecting Ramadan Fasts" },
+      { n: 11, ur: "چوری", en: "Theft" },
+      { n: 12, ur: "زکوٰۃ ادا نہ کرنا", en: "Withholding Zakah" },
+      { n: 13, ur: "اپنے والدین کی بے عزتی کرنا", en: "Disrespecting Parents" },
+      { n: 14, ur: "پاک دامن عورت پر الزام لگانا", en: "False Accusation against Chaste Women" },
+      { n: 15, ur: "ناجائز طریقوں سے حاصل کردہ دولت کا استعمال", en: "Consuming Unlawfully Acquired Wealth" }
+    ]
+  },
+
+  posters: [
+    {
+      src: "assets/images/logo.jpeg",
+      enTitle: "Official Organization Emblem",
+      urTitle: "تنظیم کا باضابطہ لوگو",
+      enDesc: "Jaffria Welfare Fund — Jamke Chattha Welfare Organization: Together for a Better Tomorrow.",
+      urDesc: "جعفریہ ویلفیئر فنڈ — جامکے چٹھہ ویلفیئر آرگنائزیشن: بہتر کل کے لیے ایک ساتھ۔"
+    },
+    {
+      src: "assets/images/poster-aims-emerald.jpeg",
+      enTitle: "9 Aims & Objectives Poster",
+      urTitle: "9 اغراض و مقاصد پوسٹر",
+      enDesc: "Service to Humanity is Worship — showcasing education, medical, employment, assets, graveyard, water plant & mosque support.",
+      urDesc: "خدمتِ خلق عبادت ہے — تعلیم، صحت، روزگار، اثاثہ جات، جنازہ گاہ، واٹر پلانٹ اور مسجد کے بلوں کے مقاصد۔"
+    },
+    {
+      src: "assets/images/banner-crockery-fund.jpeg",
+      enTitle: "Crockery Milestone & Monthly Appeal",
+      urTitle: "کراکري کی خریداری اور ماہانہ اپیل",
+      enDesc: "Announcing the purchase of community crockery and inviting Momineen to contribute Rs. 300 or Rs. 500 monthly.",
+      urDesc: "مومنین کے تعاون سے کراکری کی خریداری کی خوشخبری اور ماہانہ 300 یا 500 روپے تعاون کی اپیل۔"
+    },
+    {
+      src: "assets/images/poster-islamic-principles.jpeg",
+      enTitle: "Quran & Ahlulbayt (A.S.) Guiding Principles",
+      urTitle: "قرآن و اہلبیتؑ کے رہنما اصول",
+      enDesc: "24 Guiding Principles, Usul-e-Din, Furu-e-Din, and Major Sins awareness published by Jaffria Welfare Society Jamke Chattha.",
+      urDesc: "جعفریہ ویلفیئر سوسائٹی جامکے چٹھہ کی جانب سے 24 رہنما اصول، اصولِ دین و فروعِ دین کا چارٹر۔"
+    }
+  ]
+};

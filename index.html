@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaffria Welfare Organization Jamke Chattha | جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ</title>
+  <meta name="description" content="Jaffria Welfare Organization Jamke Chattha — Non-political, non-profit welfare organization serving Momineen and the community in Mohalla Sadaat, Jamke Chattha." />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg" />
+
+  <!-- Google Fonts for crisp English & Nastaliq/Naskh Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Background subtle geometric accent -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <!-- Top Utility & Brand Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#overview" class="brand" data-tab-link="overview">
+        <img src="assets/images/logo.jpeg" alt="Jaffria Welfare Organization Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title" id="headerOrgName">Jaffria Welfare Organization Jamke Chattha</span>
+          <span class="brand-subtitle" id="headerTagline">Together for a Better Tomorrow</span>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <!-- Bilingual Segmented Toggle -->
+        <div class="lang-switch" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" data-lang-select="en">English</button>
+          <button type="button" class="lang-btn" data-lang-select="ur">اردو</button>
+        </div>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true"></span>
+          <span class="theme-label" id="themeLabel">Dark</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="tabNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav-wrapper" id="tabNav" aria-label="Primary sections">
+      <div class="container">
+        <ul class="tab-list" id="tabList" role="tablist">
+          <!-- Populated dynamically from js/data.js -->
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Panels -->
+  <main class="main-content container">
+
+    <!-- 1. OVERVIEW TAB -->
+    <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="pill-badge" id="heroBadge">Non-Political • Non-Profit • Community Welfare</span>
+          <h1 class="hero-title" id="heroTitle">Jaffria Welfare Organization Jamke Chattha</h1>
+          <p class="hero-motto" id="heroMotto">Service to Humanity is Worship — Together for a Better Tomorrow</p>
+          <p class="hero-location" id="heroLocation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Mohalla Sadaat, Jamke Chattha, District Wazirabad (Gujranwala Region)</span>
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-tab-link="contact" id="ctaJoin">Become a Member (Rs. 500/mo)</button>
+            <button type="button" class="btn btn-secondary" data-tab-link="constitution" id="ctaConstitution">Read Constitution</button>
+            <button type="button" class="btn btn-ghost" data-tab-link="current" id="ctaCurrent">See Current Work</button>
+          </div>
+        </div>
+
+        <div class="hero-emblem-wrap">
+          <div class="hero-emblem-ring">
+            <img src="assets/images/logo.jpeg" alt="Jaffria Welfare Emblem" class="hero-emblem" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics -->
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- 9 Aims & Objectives -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 id="aimsTitle">Aims & Objectives (Aghraz-o-Maqasid)</h2>
+          <p id="aimsSubtitle"></p>
+        </div>
+        <div class="cards-grid three-col" id="aimsGrid"></div>
+      </div>
+
+      <!-- Interactive Collective Fund Calculator -->
+      <div class="section-block calculator-card">
+        <div class="calc-info">
+          <h2 id="calcTitle">Collective Impact Estimator</h2>
+          <p id="calcSubtitle"></p>
+
+          <div class="calc-controls">
+            <div class="calc-control-group">
+              <label for="memberRange">
+                <span id="calcMembersLabel">Contributing Members</span>:
+                <strong id="memberCountDisplay">50</strong>
+              </label>
+              <input type="range" id="memberRange" min="10" max="250" step="5" value="50" />
+            </div>
+
+            <div class="calc-control-group">
+              <span class="control-label" id="calcTierLabel">Monthly Contribution Tier</span>
+              <div class="tier-buttons" id="tierButtons">
+                <button type="button" class="tier-btn" data-tier="300">Rs. 300</button>
+                <button type="button" class="tier-btn active" data-tier="500">Rs. 500</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="calc-rule-note" id="calcRuleNote"></p>
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-stat">
+            <span id="calcMonthlyLabel">Monthly Fund Pool</span>
+            <strong id="calcMonthlyValue">Rs. 25,000</strong>
+          </div>
+          <div class="calc-stat highlight">
+            <span id="calcYearlyLabel">Annual Welfare Capacity</span>
+            <strong id="calcYearlyValue">Rs. 300,000</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Posters Gallery -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 id="postersTitle">Official Posters & Community Announcements</h2>
+          <p id="postersSubtitle"></p>
+        </div>
+        <div class="posters-grid" id="postersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. HISTORY TAB -->
+    <section class="tab-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history">
+      <div class="section-header">
+        <h2 id="historyTitle">Our History & Evolution</h2>
+        <p id="historySubtitle"></p>
+      </div>
+      <div class="callout-card" id="historyIntro"></div>
+      <div class="timeline" id="historyTimeline"></div>
+    </section>
+
+    <!-- 3. TEAM TAB -->
+    <section class="tab-panel" id="panel-team" role="tabpanel" aria-labelledby="tab-team">
+      <div class="section-header">
+        <h2 id="teamTitle">Organizational Structure & Team</h2>
+        <p id="teamSubtitle"></p>
+      </div>
+
+      <div class="callout-card accent-gold" id="teamGovernanceNote"></div>
+
+      <!-- Supervisory Board (Nizarat) -->
+      <div class="nizarat-card" id="nizaratCard"></div>
+
+      <!-- Core Committee -->
+      <div class="section-subhead" id="coreCommitteeIntro"></div>
+      <div class="cards-grid three-col" id="teamGrid"></div>
+    </section>
+
+    <!-- 4. CURRENT WORKINGS TAB -->
+    <section class="tab-panel" id="panel-current" role="tabpanel" aria-labelledby="tab-current">
+      <div class="section-header">
+        <h2 id="currentTitle">Current Workings & Ongoing Operations</h2>
+        <p id="currentSubtitle"></p>
+      </div>
+      <div class="cards-grid two-col" id="currentGrid"></div>
+    </section>
+
+    <!-- 5. PREVIOUS ACTIVITIES TAB -->
+    <section class="tab-panel" id="panel-previous" role="tabpanel" aria-labelledby="tab-previous">
+      <div class="section-header">
+        <h2 id="previousTitle">Previous Activities & Milestones</h2>
+        <p id="previousSubtitle"></p>
+      </div>
+      <div class="cards-grid two-col" id="previousGrid"></div>
+    </section>
+
+    <!-- 6. FUTURE MISSIONS TAB -->
+    <section class="tab-panel" id="panel-future" role="tabpanel" aria-labelledby="tab-future">
+      <div class="section-header">
+        <h2 id="futureTitle">Future Missions & Roadmap</h2>
+        <p id="futureSubtitle"></p>
+      </div>
+      <div class="cards-grid two-col" id="futureGrid"></div>
+    </section>
+
+    <!-- 7. CONSTITUTION TAB -->
+    <section class="tab-panel" id="panel-constitution" role="tabpanel" aria-labelledby="tab-constitution">
+      <div class="section-header">
+        <h2 id="constitutionTitle">Constitution (Dastoor)</h2>
+        <p id="constitutionSubtitle"></p>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="constitutionSearch" placeholder="Search articles..." />
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="toggleAllArticlesBtn">Collapse All</button>
+      </div>
+
+      <div class="constitution-list" id="constitutionList"></div>
+    </section>
+
+    <!-- 8. GUIDING PRINCIPLES TAB -->
+    <section class="tab-panel" id="panel-principles" role="tabpanel" aria-labelledby="tab-principles">
+      <div class="section-header">
+        <h2 id="principlesTitle">Quran & Ahlulbayt (A.S.) Guiding Principles</h2>
+        <p id="principlesSubtitle"></p>
+      </div>
+
+      <div class="subtab-bar" id="principlesFilterBar">
+        <button type="button" class="subtab-btn active" data-principle-cat="twentyFour" id="cat24Btn">24 Guiding Principles</button>
+        <button type="button" class="subtab-btn" data-principle-cat="usulEDin" id="catUsulBtn">Usul-e-Din (5)</button>
+        <button type="button" class="subtab-btn" data-principle-cat="furuEDin" id="catFuruBtn">Furu-e-Din (10)</button>
+        <button type="button" class="subtab-btn" data-principle-cat="majorSins" id="catSinsBtn">Major Sins Awareness (15)</button>
+      </div>
+
+      <div class="cards-grid three-col" id="principlesGrid"></div>
+    </section>
+
+    <!-- 9. CONTACT & JOIN TAB -->
+    <section class="tab-panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact">
+      <div class="section-header">
+        <h2 id="contactTitle">Contact & Membership Application</h2>
+        <p id="contactSubtitle"></p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info-col">
+          <div class="info-card" id="contactNumbersCard"></div>
+          <div class="info-card" id="contactLocationCard"></div>
+        </div>
+
+        <div class="form-card">
+          <h3 id="formTitle">Membership / Inquiry Request</h3>
+          <p class="form-subtitle" id="formSubtitle"></p>
+
+          <form id="membershipForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="inputName" id="labelName">Full Name</label>
+                <input type="text" id="inputName" required />
+              </div>
+              <div class="form-group">
+                <label for="inputPhone" id="labelPhone">Phone / WhatsApp Number</label>
+                <input type="tel" id="inputPhone" required />
+              </div>
+              <div class="form-group">
+                <label for="inputMohalla" id="labelMohalla">Area / Mohalla</label>
+                <input type="text" id="inputMohalla" />
+              </div>
+              <div class="form-group">
+                <label for="inputPlan" id="labelPlan">Monthly Contribution Pledge</label>
+                <select id="inputPlan"></select>
+              </div>
+              <div class="form-group">
+                <label for="inputRef1" id="labelRef1">Recommending Member 1</label>
+                <input type="text" id="inputRef1" />
+              </div>
+              <div class="form-group">
+                <label for="inputRef2" id="labelRef2">Recommending Member 2</label>
+                <input type="text" id="inputRef2" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputMessage" id="labelMessage">Message / Notes</label>
+              <textarea id="inputMessage" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="inputRecipient" id="labelRecipient">Send via WhatsApp to:</label>
+              <select id="inputRecipient"></select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btnSubmitWhatsApp">Send via WhatsApp</button>
+              <button type="button" class="btn btn-secondary" id="btnCopySummary">Copy Application Text</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.jpeg" alt="Logo" class="footer-logo" />
+        <div>
+          <h4 id="footerOrgName">Jaffria Welfare Organization Jamke Chattha</h4>
+          <p id="footerPrayer">Duago: Jaffria Welfare Organization Jamke Chattha</p>
+          <p class="footer-meta" id="footerRights"></p>
+        </div>
+      </div>
+
+      <div>
+        <h5 id="footerQuickLinksTitle">Quick Navigation</h5>
+        <ul class="footer-links" id="footerQuickLinks"></ul>
+      </div>
+
+      <div>
+        <h5 id="footerContactHeading">Official Contact Numbers</h5>
+        <ul class="footer-contacts" id="footerContacts"></ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
