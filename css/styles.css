@@ -1036,6 +1036,298 @@ input[type="range"] {
   margin-bottom: 0.35rem;
 }
 
+#principlesGrid[hidden],
+#khidmatSection[hidden] {
+  display: none;
+}
+
+/* ============================================================
+   Khidmat-e-Khalq (5th Tab) — Islamic Content Cards & RTL
+   ============================================================ */
+.khidmat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.khidmat-banner {
+  text-align: center;
+  margin-bottom: 0;
+  padding: 1.6rem 1.75rem;
+}
+
+.khidmat-urdu-title {
+  font-family: var(--font-urdu);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  line-height: 2.1;
+  color: var(--text-primary);
+  margin: 0.35rem 0 0.25rem;
+}
+
+.khidmat-en-subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.khidmat-section-nav {
+  margin-bottom: 0;
+}
+
+.khidmat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.khidmat-block-head {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.khidmat-block-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  color: var(--accent-primary);
+}
+
+.khidmat-block-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.islamic-card {
+  position: relative;
+  border-top: 3px solid var(--accent-gold);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.khidmat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.khidmat-card-top .principle-num,
+.khidmat-card-top .card-badge,
+.khidmat-hadith-header .principle-num {
+  margin-bottom: 0;
+}
+
+.khidmat-topic-title {
+  margin: 0;
+  font-family: var(--font-urdu);
+  font-size: 1.28rem;
+  line-height: 2;
+  color: var(--accent-primary);
+  text-align: right;
+}
+
+.khidmat-topic-en {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-top: -0.35rem;
+}
+
+.khidmat-urdu-body {
+  margin: 0;
+  font-family: var(--font-urdu);
+  font-size: 1.03rem;
+  line-height: 2.25;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+/* Future verified Quranic verses layout */
+.khidmat-verses-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.khidmat-verse-box {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-inline-start: 4px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.khidmat-arabic-ayat {
+  margin: 0 0 0.45rem;
+  font-family: "Noto Naskh Arabic", var(--font-urdu);
+  font-size: 1.2rem;
+  line-height: 2;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.khidmat-verse-urdu {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-urdu);
+  font-size: 0.98rem;
+  line-height: 2.1;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.khidmat-verse-ref {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+/* Narrator Filter Bar */
+.khidmat-narrator-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.khidmat-filter-pill {
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-alt);
+  color: var(--text-secondary);
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-urdu);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.khidmat-filter-pill:hover {
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+}
+
+.khidmat-filter-pill.active {
+  background: var(--accent-gold);
+  color: #ffffff;
+  border-color: var(--accent-gold);
+}
+
+/* Individual Ahadees Cards */
+.khidmat-ahadees-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.khidmat-hadith-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.khidmat-narrator-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.khidmat-narrator-badge {
+  display: inline-block;
+  padding: 0.22rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-emerald-soft);
+  color: var(--accent-primary);
+  font-family: var(--font-urdu);
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+
+.khidmat-narrator-en {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.khidmat-lead-in {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gold-soft);
+  color: var(--text-primary);
+  font-family: var(--font-urdu);
+  font-size: 0.95rem;
+  line-height: 2.1;
+  text-align: right;
+}
+
+.khidmat-attribution {
+  margin: 0;
+  font-family: var(--font-urdu);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 2;
+  color: var(--accent-primary);
+  text-align: right;
+}
+
+.khidmat-quote-box {
+  margin: 0;
+  padding: 0.85rem 1.05rem;
+  background: var(--bg-surface-alt);
+  border-radius: var(--radius-sm);
+  border-right: 4px solid var(--accent-gold);
+  font-family: var(--font-urdu);
+  font-size: 1.03rem;
+  line-height: 2.25;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* Special Incident Card: Safwan Jammal & Imam Jafar Sadiq (A.S.) */
+.khidmat-incident-card {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--accent-emerald-soft) 100%);
+  border-color: var(--accent-gold);
+}
+
+[data-theme="dark"] .khidmat-incident-card {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(3, 105, 161, 0.08) 100%);
+}
+
+.khidmat-incident-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.khidmat-conclusion-card {
+  margin-bottom: 0;
+}
+
+.khidmat-conclusion-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  color: var(--accent-primary);
+}
+
 /* ============================================================
    Contact & Membership Form
    ============================================================ */
@@ -1791,13 +2083,30 @@ input[type="range"] {
   }
 }
 
+@media (max-width: 900px) {
+  .khidmat-ahadees-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .hero-card {
     padding: 1.5rem;
   }
 
+  .khidmat-banner {
+    padding: 1.25rem;
+  }
+
+  .khidmat-quote-box,
+  .khidmat-urdu-body {
+    font-size: 0.96rem;
+    line-height: 2.1;
+  }
+
   .cards-grid.three-col,
   .cards-grid.two-col,
+  .khidmat-ahadees-grid,
   .posters-grid,
   .posters-grid.three-col-grid,
   .posters-grid.two-col-grid,
