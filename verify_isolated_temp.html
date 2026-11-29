@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><body style="margin:0;">
+    <iframe id="f" src="" style="width:1000px;height:600px;"></iframe>
+    <script>
+    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+    const params = new URLSearchParams(location.search);
+    const target = params.get("target") || "/index.html#constitution";
+    const f = document.getElementById("f");
+    f.src = target;
+    f.addEventListener("load", async function onFirstLoad() {
+      f.removeEventListener("load", onFirstLoad);
+      await wait(400);
+      const d = f.contentDocument;
+      const w = f.contentWindow;
+      const out = [];
+      out.push("initialHash=" + w.location.hash);
+      out.push("constActive=" + d.getElementById("panel-constitution").classList.contains("active"));
+      out.push("khidmatVisible=" + !d.getElementById("khidmatSection").hidden);
+
+      w.location.reload();
+      await wait(500);
+      const d2 = f.contentDocument;
+      const w2 = f.contentWindow;
+      out.push("afterReloadHash=" + w2.location.hash);
+      out.push("afterReloadKhidmat=" + !d2.getElementById("khidmatSection").hidden);
+
+      w2.history.back();
+      await wait(200);
+      out.push("afterBackHash=" + w2.location.hash);
+      out.push("overviewActive=" + d2.getElementById("panel-overview").classList.contains("active"));
+      document.body.setAttribute("data-res", out.join(" | "));
+    });
+    </script></body></html>

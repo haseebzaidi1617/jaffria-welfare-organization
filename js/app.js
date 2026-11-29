@@ -97,22 +97,95 @@
   }
 
   /* ============================================================
-     Tab Routing
+     Tab Routing & Browser History Management (pushState / popstate)
      ============================================================ */
-  function switchTab(tabId, pushHash = true) {
-    const valid = DATA.ui.en.tabs.some((t) => t.id === tabId);
-    const target = valid ? tabId : "overview";
-    state.activeTab = target;
+  const VALID_PRINCIPLE_CATS = ["twentyFour", "usulEDin", "furuEDin", "majorSins", "khidmatEKhalq"];
+  const VALID_KHIDMAT_SUBTABS = ["all", "quran", "ahadees"];
+
+  function normalizeRoute(raw) {
+    const input = raw || {};
+    const validTab = DATA.ui.en.tabs.some((t) => t.id === input.tab);
+    const tab = validTab ? input.tab : "overview";
+
+    let principleCat = "twentyFour";
+    let khidmatSubTab = "all";
+    let khidmatNarrator = "all";
+
+    if (tab === "principles") {
+      principleCat = VALID_PRINCIPLE_CATS.includes(input.principleCat) ? input.principleCat : "twentyFour";
+      if (principleCat === "khidmatEKhalq") {
+        khidmatSubTab = VALID_KHIDMAT_SUBTABS.includes(input.khidmatSubTab) ? input.khidmatSubTab : "all";
+        const narrators = DATA.principles.khidmatEKhalq.ahadeesSection.narrators;
+        const validNarrator = narrators.some((n) => n.key === input.khidmatNarrator);
+        khidmatNarrator = validNarrator ? input.khidmatNarrator : "all";
+      }
+    }
+
+    return {
+      jwoRoute: true,
+      tab,
+      principleCat,
+      khidmatSubTab,
+      khidmatNarrator,
+      modal: input.modal || null
+    };
+  }
+
+  function getCurrentRoute() {
+    return normalizeRoute({
+      tab: state.activeTab,
+      principleCat: state.principleCat,
+      khidmatSubTab: state.khidmatSubTab,
+      khidmatNarrator: state.khidmatNarrator
+    });
+  }
+
+  function routeKey(r) {
+    return `${r.tab}|${r.principleCat}|${r.khidmatSubTab}|${r.khidmatNarrator}`;
+  }
+
+  function buildHash(route) {
+    const r = normalizeRoute(route);
+    if (r.tab !== "principles") return `#${r.tab}`;
+    if (r.principleCat === "twentyFour") return "#principles";
+    if (r.principleCat !== "khidmatEKhalq") return `#principles/${r.principleCat}`;
+    if (r.khidmatNarrator !== "all") return `#principles/khidmatEKhalq/${r.khidmatSubTab}/${r.khidmatNarrator}`;
+    if (r.khidmatSubTab !== "all") return `#principles/khidmatEKhalq/${r.khidmatSubTab}`;
+    return "#principles/khidmatEKhalq";
+  }
+
+  function parseHash(hashStr) {
+    const cleaned = String(hashStr || "").replace(/^#/, "").trim();
+    if (!cleaned) return normalizeRoute({ tab: "overview" });
+    const parts = cleaned.split("/").filter(Boolean);
+    return normalizeRoute({
+      tab: parts[0],
+      principleCat: parts[1],
+      khidmatSubTab: parts[2],
+      khidmatNarrator: parts[3]
+    });
+  }
+
+  function applyRouteToUI(route, options = {}) {
+    const r = normalizeRoute(route);
+    state.activeTab = r.tab;
+    state.principleCat = r.principleCat;
+    state.khidmatSubTab = r.khidmatSubTab;
+    state.khidmatNarrator = r.khidmatNarrator;
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
-      const isActive = btn.dataset.tabId === target;
+      const isActive = btn.dataset.tabId === r.tab;
       btn.classList.toggle("active", isActive);
       btn.setAttribute("aria-selected", String(isActive));
     });
 
     document.querySelectorAll(".tab-panel").forEach((panel) => {
-      panel.classList.toggle("active", panel.id === `panel-${target}`);
+      panel.classList.toggle("active", panel.id === `panel-${r.tab}`);
     });
+
+    if (r.tab === "principles") {
+      renderPrinciples();
+    }
 
     // Close mobile drawer after selection
     const nav = document.getElementById("tabNav");
@@ -120,10 +193,32 @@
     nav.classList.remove("mobile-open");
     menuBtn.setAttribute("aria-expanded", "false");
 
-    if (pushHash && window.location.hash !== `#${target}`) {
-      history.replaceState(null, "", `#${target}`);
+    if (options.scroll !== false) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function navigateTo(partial, options = {}) {
+    const current = getCurrentRoute();
+    const next = normalizeRoute({ ...current, ...partial, modal: null });
+    const targetHash = buildHash(next);
+
+    closeAllModalsDOM();
+
+    if (routeKey(next) === routeKey(current)) {
+      applyRouteToUI(next, options);
+      if (window.location.hash !== targetHash) {
+        history.replaceState(next, "", targetHash);
+      }
+      return;
+    }
+
+    applyRouteToUI(next, options);
+    history.pushState(next, "", targetHash);
+  }
+
+  function switchTab(tabId) {
+    navigateTo({ tab: tabId }, { scroll: true });
   }
 
   /* ============================================================
@@ -577,8 +672,15 @@
         if (lang === "en") btn.title = n.en;
       }
       btn.addEventListener("click", () => {
-        state.khidmatNarrator = n.key;
-        renderPrinciples();
+        navigateTo(
+          {
+            tab: "principles",
+            principleCat: "khidmatEKhalq",
+            khidmatSubTab: state.khidmatSubTab,
+            khidmatNarrator: n.key
+          },
+          { scroll: false }
+        );
       });
       filterBar.appendChild(btn);
     });
@@ -670,8 +772,15 @@
       btn.type = "button";
       btn.classList.toggle("active", state.khidmatSubTab === st.key);
       btn.addEventListener("click", () => {
-        state.khidmatSubTab = st.key;
-        renderPrinciples();
+        navigateTo(
+          {
+            tab: "principles",
+            principleCat: "khidmatEKhalq",
+            khidmatSubTab: st.key,
+            khidmatNarrator: "all"
+          },
+          { scroll: false }
+        );
       });
       navBar.appendChild(btn);
     });
@@ -871,8 +980,64 @@
   }
 
   /* ============================================================
-     Lightbox & Donate Now Modal
+     Lightbox, Donate & Modals (with Back-Button Integration)
      ============================================================ */
+  function isModalOpen(modalName) {
+    const map = {
+      lightbox: "lightbox",
+      donate: "donateModal",
+      ceoUpload: "ceoUploadModal",
+      deleteConfirm: "deleteConfirmModal"
+    };
+    const elNode = document.getElementById(map[modalName]);
+    return Boolean(elNode && elNode.classList.contains("open"));
+  }
+
+  function closeAllModalsDOM() {
+    const lb = document.getElementById("lightbox");
+    if (lb) {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+    }
+    const donate = document.getElementById("donateModal");
+    if (donate) {
+      donate.classList.remove("open");
+      donate.setAttribute("aria-hidden", "true");
+    }
+    const ceo = document.getElementById("ceoUploadModal");
+    if (ceo) {
+      ceo.classList.remove("open");
+      ceo.setAttribute("aria-hidden", "true");
+    }
+    const del = document.getElementById("deleteConfirmModal");
+    if (del) {
+      del.classList.remove("open");
+      del.setAttribute("aria-hidden", "true");
+    }
+    pendingDeleteItem = null;
+  }
+
+  function pushModalHistory(modalName) {
+    if (history.state && history.state.modal === modalName) return;
+    const modalRoute = { ...getCurrentRoute(), modal: modalName };
+    history.pushState(modalRoute, "", buildHash(modalRoute));
+  }
+
+  function closeModalWithHistory(modalName) {
+    if (history.state && history.state.modal === modalName) {
+      history.back();
+      return;
+    }
+    closeAllModalsDOM();
+  }
+
+  function closeActiveModal() {
+    if (isModalOpen("deleteConfirm")) return closeDeleteConfirmModal();
+    if (isModalOpen("ceoUpload")) return closeCeoUploadModal();
+    if (isModalOpen("donate")) return closeDonateModal();
+    if (isModalOpen("lightbox")) return closeLightbox();
+  }
+
   function openLightbox(src, title, desc) {
     const lb = document.getElementById("lightbox");
     document.getElementById("lightboxImg").src = src;
@@ -881,12 +1046,11 @@
     document.getElementById("lightboxDesc").textContent = desc;
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
+    pushModalHistory("lightbox");
   }
 
   function closeLightbox() {
-    const lb = document.getElementById("lightbox");
-    lb.classList.remove("open");
-    lb.setAttribute("aria-hidden", "true");
+    closeModalWithHistory("lightbox");
   }
 
   function renderDonateModal() {
@@ -930,12 +1094,11 @@
     const modal = document.getElementById("donateModal");
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
+    pushModalHistory("donate");
   }
 
   function closeDonateModal() {
-    const modal = document.getElementById("donateModal");
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
+    closeModalWithHistory("donate");
   }
 
   /* ============================================================
@@ -1074,6 +1237,7 @@
 
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
+    pushModalHistory("ceoUpload");
     validateBackendToken(
       document.getElementById("ceoAuthStatus"),
       document.getElementById("ceoPublishBtn"),
@@ -1083,9 +1247,7 @@
   }
 
   function closeCeoUploadModal() {
-    const modal = document.getElementById("ceoUploadModal");
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
+    closeModalWithHistory("ceoUpload");
   }
 
   function openDeleteConfirmModal(item) {
@@ -1110,6 +1272,7 @@
 
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
+    pushModalHistory("deleteConfirm");
     validateBackendToken(
       document.getElementById("deleteAuthStatus"),
       document.getElementById("confirmDeleteBtn"),
@@ -1119,10 +1282,7 @@
   }
 
   function closeDeleteConfirmModal() {
-    pendingDeleteItem = null;
-    const modal = document.getElementById("deleteConfirmModal");
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
+    closeModalWithHistory("deleteConfirm");
   }
 
   function readFileAsDataUrl(file) {
@@ -1483,8 +1643,15 @@
     document.getElementById("principlesFilterBar").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-principle-cat]");
       if (!btn) return;
-      state.principleCat = btn.dataset.principleCat;
-      renderPrinciples();
+      navigateTo(
+        {
+          tab: "principles",
+          principleCat: btn.dataset.principleCat,
+          khidmatSubTab: "all",
+          khidmatNarrator: "all"
+        },
+        { scroll: false }
+      );
     });
 
     // Lightbox close
@@ -1494,10 +1661,7 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeLightbox();
-        closeDonateModal();
-        closeCeoUploadModal();
-        closeDeleteConfirmModal();
+        closeActiveModal();
       }
     });
 
@@ -1522,21 +1686,69 @@
       }
     });
 
-    // Hash navigation support
+    // Browser Back/Forward navigation via History API (popstate + hashchange + bfcache pageshow)
+    window.addEventListener("popstate", (e) => {
+      const incoming = e.state && e.state.jwoRoute ? normalizeRoute(e.state) : parseHash(window.location.hash);
+
+      // Modals are transient: if navigating Forward into a stale modal entry, clear it cleanly
+      if (incoming.modal && !isModalOpen(incoming.modal)) {
+        const clean = { ...incoming, modal: null };
+        closeAllModalsDOM();
+        applyRouteToUI(clean, { scroll: true });
+        history.replaceState(clean, "", buildHash(clean));
+        return;
+      }
+
+      if (!incoming.modal) {
+        closeAllModalsDOM();
+      }
+      const prevTab = state.activeTab;
+      applyRouteToUI(incoming, { scroll: !incoming.modal && incoming.tab !== prevTab });
+    });
+
     window.addEventListener("hashchange", () => {
-      const hash = window.location.hash.replace("#", "");
-      if (hash) switchTab(hash, false);
+      const parsed = parseHash(window.location.hash);
+      if (routeKey(parsed) === routeKey(getCurrentRoute())) return;
+      closeAllModalsDOM();
+      applyRouteToUI(parsed, { scroll: true });
+      history.replaceState(parsed, "", buildHash(parsed));
+    });
+
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      const route =
+        history.state && history.state.jwoRoute
+          ? normalizeRoute({ ...history.state, modal: null })
+          : parseHash(window.location.hash);
+      closeAllModalsDOM();
+      applyRouteToUI(route, { scroll: false });
     });
   }
 
   function init() {
-    const initialHash = window.location.hash.replace("#", "");
-    if (initialHash && DATA.ui.en.tabs.some((t) => t.id === initialHash)) {
-      state.activeTab = initialHash;
-    }
+    const initialRoute = parseHash(window.location.hash);
+    state.activeTab = initialRoute.tab;
+    state.principleCat = initialRoute.principleCat;
+    state.khidmatSubTab = initialRoute.khidmatSubTab;
+    state.khidmatNarrator = initialRoute.khidmatNarrator;
+
     bindEvents();
     applyLanguage(state.lang);
-    switchTab(state.activeTab, false);
+    applyRouteToUI(initialRoute, { scroll: false });
+
+    // Seed Home (#overview) underneath direct deep-links so Back navigates to Home instead of exiting
+    const isInternalDeepLink = initialRoute.tab !== "overview" || initialRoute.principleCat !== "twentyFour";
+    const alreadySeeded = Boolean(history.state && history.state.jwoRoute);
+
+    if (isInternalDeepLink && !alreadySeeded) {
+      const homeRoute = normalizeRoute({ tab: "overview" });
+      history.replaceState(homeRoute, "", buildHash(homeRoute));
+      history.pushState(initialRoute, "", buildHash(initialRoute));
+    } else {
+      const targetHash = window.location.hash ? buildHash(initialRoute) : "#overview";
+      history.replaceState(initialRoute, "", targetHash);
+    }
+
     loadSharedCeoGallery();
   }
 
