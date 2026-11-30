@@ -78,7 +78,7 @@ window.JWO_DATA = {
         stats: [
           { value: "Rs. 500", label: "Standard Monthly Fund" },
           { value: "9", label: "Core Welfare Pillars" },
-          { value: "10 + 14", label: "Core Committee & Nizarat" },
+          { value: "10 + 17", label: "Core Committee & Nizarat" },
           { value: "100%", label: "Receipt-Based Transparency" },
           { value: "70 Members", label: "Total Organization Members" }
         ]
@@ -198,7 +198,7 @@ window.JWO_DATA = {
         stats: [
           { value: "500 روپے", label: "ماہانہ بنیادی فنڈ" },
           { value: "9 ستون", label: "اغراض و مقاصد" },
-          { value: "10 + 14", label: "کور کمیٹی اور نظارَت" },
+          { value: "10 + 17", label: "کور کمیٹی اور نظارَت" },
           { value: "100%", label: "رسید کے ساتھ شفاف حساب" },
           { value: "70 اراکین", label: "تنظیم کے کل اراکین" }
         ]
@@ -423,8 +423,8 @@ window.JWO_DATA = {
       ur: "جعفریہ ویلفیئر سپروائزری ممبران (نظارَت)"
     },
     supervisoryMembersCount: {
-      en: "14 Members",
-      ur: "14 اراکین"
+      en: "17 Members",
+      ur: "17 اراکین"
     },
     supervisoryMembers: [
       { n: 1, en: "Syed Arif Hussain Zaidi", ur: "سید عارف حسین زیدی" },
@@ -440,7 +440,10 @@ window.JWO_DATA = {
       { n: 11, en: "Syed Athar Abbas", ur: "سید اطہر عباس" },
       { n: 12, en: "Syed Itrat Hussain Naqvi", ur: "سید عترت حسین نقوی" },
       { n: 13, en: "Syed Mubashir Zaidi", ur: "سید مبشر زیدی" },
-      { n: 14, en: "Syed Munazzam Hussain Zaidi", ur: "سید منظم حسین زیدی" }
+      { n: 14, en: "Syed Munazzam Hussain Zaidi", ur: "سید منظم حسین زیدی" },
+      { n: 15, en: "Syed Aqeel Zaidi", ur: "سید عقیل زیدی" },
+      { n: 16, en: "Syed Fazal Abbas", ur: "سید فضل عباس" },
+      { n: 17, en: "Syed Sabir Hussain", ur: "سید صابر حسین" }
     ],
     coreCommitteeMembersTitle: {
       en: "Core Committee Members",

@@ -499,7 +499,7 @@
       grid.appendChild(card);
     });
 
-    // Supervisory Members (14) & Core Committee Members (10)
+    // Supervisory Members (17) & Core Committee Members (10)
     document.getElementById("supervisoryMembersTitle").textContent = DATA.team.supervisoryMembersTitle[lang];
     document.getElementById("supervisoryMembersCount").textContent = DATA.team.supervisoryMembersCount[lang];
     renderRoster("supervisoryMembersGrid", DATA.team.supervisoryMembers);
