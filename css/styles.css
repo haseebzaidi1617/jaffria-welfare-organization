@@ -1288,12 +1288,50 @@ input[type="range"] {
   padding: 0.85rem 1.05rem;
   background: var(--bg-surface-alt);
   border-radius: var(--radius-sm);
-  border-right: 4px solid var(--accent-gold);
+  border-inline-start: 4px solid var(--accent-gold);
   font-family: var(--font-urdu);
   font-size: 1.03rem;
   line-height: 2.25;
   color: var(--text-primary);
   text-align: right;
+}
+
+/* English LTR Typography & Alignment Overrides for Khidmat-e-Khalq */
+html[lang="en"] .khidmat-urdu-title {
+  font-family: var(--font-sans);
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+html[lang="en"] .khidmat-topic-title {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: 700;
+  text-align: left;
+}
+
+html[lang="en"] .khidmat-urdu-body,
+html[lang="en"] .khidmat-verse-urdu,
+html[lang="en"] .khidmat-lead-in,
+html[lang="en"] .khidmat-attribution,
+html[lang="en"] .khidmat-quote-box {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  text-align: left;
+}
+
+html[lang="en"] .khidmat-filter-pill {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+html[lang="en"] .khidmat-narrator-badge {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.45;
 }
 
 /* Special Incident Card: Safwan Jammal & Imam Jafar Sadiq (A.S.) */

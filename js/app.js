@@ -588,12 +588,19 @@
     return node;
   }
 
+  function createLocalizedNode(tag, className, lang, urText, enText) {
+    if (lang === "ur") {
+      return createRtlNode(tag, className, urText);
+    }
+    return el(tag, className, enText || urText);
+  }
+
   function renderKhidmatQuranSection(quranSection, lang) {
     const wrapper = el("section", "khidmat-block");
     const headingRow = el("div", "khidmat-block-head");
     const titleText = lang === "ur"
       ? `حصہ اول: ${quranSection.titleUr}`
-      : `Section A: ${quranSection.titleEn} (${quranSection.titleUr})`;
+      : `Section A: ${quranSection.titleEn}`;
     headingRow.appendChild(el("h3", "khidmat-block-title", titleText));
     headingRow.appendChild(
       el("p", "khidmat-block-note", lang === "ur" ? quranSection.noteUr : quranSection.noteEn)
@@ -606,22 +613,18 @@
       const topRow = el("div", "khidmat-card-top");
       topRow.appendChild(el("span", "principle-num", `#${topic.n}`));
       topRow.appendChild(
-        el(
-          "span",
-          "card-badge",
-          lang === "ur" ? topic.urTitle : `${topic.enTitle} • ${topic.urTitle}`
-        )
+        el("span", "card-badge", lang === "ur" ? topic.urTitle : topic.enTitle)
       );
       card.appendChild(topRow);
 
-      const titleEl = createRtlNode("h4", "khidmat-topic-title", topic.urTitle);
-      card.appendChild(titleEl);
-      if (lang === "en") {
-        card.appendChild(el("span", "khidmat-topic-en", topic.enTitle));
-      }
-      card.appendChild(createRtlNode("p", "khidmat-urdu-body", topic.urText));
+      card.appendChild(
+        createLocalizedNode("h4", "khidmat-topic-title", lang, topic.urTitle, topic.enTitle)
+      );
+      card.appendChild(
+        createLocalizedNode("p", "khidmat-urdu-body", lang, topic.urText, topic.enText)
+      );
 
-      // Render verified Quranic verses if added later (Arabic text, Urdu translation, Surah/Ayat ref)
+      // Render verified Quranic verses if added later (Arabic text, Urdu/English translation, Surah/Ayat ref)
       if (Array.isArray(topic.verses) && topic.verses.length > 0) {
         const versesWrap = el("div", "khidmat-verses-wrap");
         topic.verses.forEach((v) => {
@@ -632,8 +635,12 @@
             arEl.setAttribute("lang", "ar");
             vBox.appendChild(arEl);
           }
-          if (v.urdu) {
+          if (lang === "ur" && v.urdu) {
             vBox.appendChild(createRtlNode("p", "khidmat-verse-urdu", v.urdu));
+          } else if (lang === "en" && (v.english || v.urdu)) {
+            vBox.appendChild(
+              createLocalizedNode("p", "khidmat-verse-urdu", lang, v.urdu, v.english)
+            );
           }
           if (v.reference) {
             vBox.appendChild(el("span", "khidmat-verse-ref", v.reference));
@@ -655,21 +662,20 @@
     const headingRow = el("div", "khidmat-block-head");
     const titleText = lang === "ur"
       ? `حصہ دوم: ${ahadeesSection.titleUr}`
-      : `Section B: ${ahadeesSection.titleEn} (${ahadeesSection.titleUr})`;
+      : `Section B: ${ahadeesSection.titleEn}`;
     headingRow.appendChild(el("h3", "khidmat-block-title", titleText));
     wrapper.appendChild(headingRow);
 
     // Narrator Filter Bar
     const filterBar = el("div", "khidmat-narrator-bar");
     ahadeesSection.narrators.forEach((n) => {
-      const label = n.key === "all" && lang === "en" ? n.en : n.ur;
+      const label = lang === "en" ? n.en : n.ur;
       const btn = el("button", "khidmat-filter-pill", label);
       btn.type = "button";
       btn.classList.toggle("active", state.khidmatNarrator === n.key);
-      if (n.key !== "all") {
+      if (lang === "ur" && n.key !== "all") {
         btn.setAttribute("dir", "rtl");
         btn.setAttribute("lang", "ur");
-        if (lang === "en") btn.title = n.en;
       }
       btn.addEventListener("click", () => {
         navigateTo(
@@ -699,31 +705,39 @@
         : "card islamic-card khidmat-hadith-card";
       const card = el("article", cardClass);
 
-      if (item.leadInUr) {
-        card.appendChild(createRtlNode("p", "khidmat-lead-in", item.leadInUr));
+      if (item.leadInUr || item.leadInEn) {
+        card.appendChild(
+          createLocalizedNode("p", "khidmat-lead-in", lang, item.leadInUr, item.leadInEn)
+        );
       }
 
       const header = el("div", "khidmat-hadith-header");
       const narratorWrap = el("div", "khidmat-narrator-wrap");
-      const narratorBadge = createRtlNode("span", "khidmat-narrator-badge", item.narratorUr);
-      narratorWrap.appendChild(narratorBadge);
-      if (lang === "en" && item.narratorEn) {
-        narratorWrap.appendChild(el("span", "khidmat-narrator-en", item.narratorEn));
-      }
+      narratorWrap.appendChild(
+        createLocalizedNode("span", "khidmat-narrator-badge", lang, item.narratorUr, item.narratorEn)
+      );
       header.appendChild(narratorWrap);
       header.appendChild(el("span", "principle-num", `#${item.n}`));
       card.appendChild(header);
 
       if (item.isIncident) {
-        const incidentLabel = lang === "ur" ? item.incidentLabelUr : `${item.incidentLabelEn} • ${item.incidentLabelUr}`;
+        const incidentLabel = lang === "ur" ? item.incidentLabelUr : item.incidentLabelEn;
         card.appendChild(el("div", "khidmat-incident-tag", incidentLabel));
       }
 
-      if (item.attributionUr) {
-        card.appendChild(createRtlNode("p", "khidmat-attribution", item.attributionUr));
+      if (item.attributionUr || item.attributionEn) {
+        card.appendChild(
+          createLocalizedNode("p", "khidmat-attribution", lang, item.attributionUr, item.attributionEn)
+        );
       }
 
-      const quoteBox = createRtlNode("blockquote", "khidmat-quote-box", item.urText);
+      const quoteBox = createLocalizedNode(
+        "blockquote",
+        "khidmat-quote-box",
+        lang,
+        item.urText,
+        item.enText
+      );
       card.appendChild(quoteBox);
 
       grid.appendChild(card);
@@ -735,9 +749,17 @@
       const concCard = el("article", "callout-card accent-gold khidmat-conclusion-card");
       const concTitle = lang === "ur"
         ? ahadeesSection.conclusion.urTitle
-        : `${ahadeesSection.conclusion.enTitle} (${ahadeesSection.conclusion.urTitle})`;
+        : ahadeesSection.conclusion.enTitle;
       concCard.appendChild(el("h4", "khidmat-conclusion-title", concTitle));
-      concCard.appendChild(createRtlNode("p", "khidmat-urdu-body", ahadeesSection.conclusion.urText));
+      concCard.appendChild(
+        createLocalizedNode(
+          "p",
+          "khidmat-urdu-body",
+          lang,
+          ahadeesSection.conclusion.urText,
+          ahadeesSection.conclusion.enText
+        )
+      );
       wrapper.appendChild(concCard);
     }
 
@@ -756,8 +778,16 @@
     const banner = el("div", "nizarat-card khidmat-banner");
     const badgeText = lang === "ur" ? data.header.articleTitleUr : data.header.articleTitleEn;
     banner.appendChild(el("span", "card-badge", badgeText));
-    banner.appendChild(createRtlNode("h3", "khidmat-urdu-title", data.header.urTitle));
-    banner.appendChild(el("p", "khidmat-en-subtitle", data.header.enSubtitle));
+    banner.appendChild(
+      createLocalizedNode("h3", "khidmat-urdu-title", lang, data.header.urTitle, data.header.enTitle)
+    );
+    banner.appendChild(
+      el(
+        "p",
+        "khidmat-en-subtitle",
+        lang === "ur" ? data.header.enSubtitle : data.header.enSubtitle
+      )
+    );
     container.appendChild(banner);
 
     // Section A / Section B Navigation Sub-tabs

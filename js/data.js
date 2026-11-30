@@ -825,6 +825,8 @@ window.JWO_DATA = {
     khidmatEKhalq: {
       header: {
         urTitle: "خدمتِ خلق از نظرِ قرآن و حدیث",
+        enTitle: "Khidmat-e-Khalq in the Light of Quran and Hadith",
+        urSubtitle: "قرآن و حدیث کی روشنی میں خدمتِ انسانیت کا بیان",
         enSubtitle: "Serving Humanity in the Light of Quran and Hadith",
         articleTitleUr: "خدمتِ خلق",
         articleTitleEn: "Khidmat-e-Khalq (Serving Humanity)"
@@ -833,7 +835,7 @@ window.JWO_DATA = {
         titleUr: "قرآنی اصول",
         titleEn: "Quranic Principles",
         noteUr: "تعارفی و فکری اصول (مضمون کی روشنی میں) — تصدیق شدہ قرآنی آیات شامل کیے جانے کی صورت میں عربی متن، اردو ترجمہ اور سورہ و آیت حوالہ یہاں دکھایا جائے گا۔",
-        noteEn: "Explanatory principles from the article — verified Quranic Ayat (Arabic text, Urdu translation, and Surah/Ayat reference) will appear here when added.",
+        noteEn: "Explanatory principles from the article — verified Quranic Ayat (Arabic text, English/Urdu translation, and Surah/Ayat reference) will appear here when added.",
         topics: [
           {
             id: "cooperation",
@@ -841,6 +843,7 @@ window.JWO_DATA = {
             urTitle: "تعاون",
             enTitle: "Cooperation",
             urText: "بہت سی مشکلات ایسی ہوتی ہیں جن کے سامنے ایک اکیلا شخص گھٹنے ٹیک دیتا ہے لیکن اگر اس کی کوشش کے ساتھ ایک یا چند دوسرے اشخاص کی کوششیں بھی شامل ہوں تو وہ ان مشکلات پر قابو پا سکتا ہے۔ اصولاً انسانی زندگی \"تعاون\" کی بنیاد کے بغیر کوئی مفہوم نہیں رکھتی اور حیوانی زندگی میں تبدیل ہو جاتی ہے۔",
+            enText: "There are many hardships before which a single individual may falter, yet if the efforts of one or more other people join with theirs, those difficulties can be overcome. Fundamentally, human life loses its true meaning without the foundation of \"mutual cooperation\" and is reduced to a mere animal existence.",
             verses: []
           },
           {
@@ -849,6 +852,7 @@ window.JWO_DATA = {
             urTitle: "ضرورت مندوں کی مدد",
             enTitle: "Helping Those in Need",
             urText: "لہذا اسلام باتاکید حکم دیتا ہے کہ مسلمان اپنے دینی بھائیوں کی ضرورت کے سلسلے میں ان کی مدد کریں اور انھیں مشکلات کا مقابلہ کرنے کے لیے تنہا نہ چھوڑ دیں۔",
+            enText: "Therefore, Islam emphatically commands that Muslims assist their brothers and sisters in faith in times of need and never leave them alone to face hardships.",
             verses: []
           },
           {
@@ -857,6 +861,7 @@ window.JWO_DATA = {
             urTitle: "اجتماعی ذمہ داری",
             enTitle: "Social Responsibility",
             urText: "اس نے اس عظیم کام کی انجام دہی کے لیے ہر مسلمان کو ذمہ دار ٹھہرایا ہے اور اس سلسلے میں کسی غفلت اور کوتاہی کو جائز قرار نہیں دیا۔",
+            enText: "Islam has held every Muslim accountable for fulfilling this noble duty and does not permit any negligence or shortcoming in carrying it out.",
             verses: []
           },
           {
@@ -865,6 +870,7 @@ window.JWO_DATA = {
             urTitle: "خدمتِ انسانیت",
             enTitle: "Serving Humanity",
             urText: "ان واضح اور روشن بیانات سے جو دین کے بزرگ رہنماؤں سے نقل کیے گئے ہیں اور دوسری روایات سے جن کی تشریح کی یہاں گنجائش نہیں ہے، یہ بات بخوبی عیاں ہو جاتی ہے کہ اسلام نے مسلمانوں اور ہم جنسوں کی مدد اور ان کی ضروریات کی بجا آوری کی کوشش اور اجتماعی خدمات کے سلسلے میں قدم اٹھانے کو محبوب ترین اور اہم ترین عبادات کی صف میں قرار دیا ہے۔",
+            enText: "From these clear and illuminating statements narrated from the great leaders of the faith, as well as other traditions that space does not allow us to elaborate here, it becomes abundantly clear that Islam has ranked helping fellow Muslims and humanity at large, striving to fulfill their needs, and stepping forward in collective social service among the most beloved and foremost acts of worship.",
             verses: []
           }
         ]
@@ -889,7 +895,9 @@ window.JWO_DATA = {
             narratorUr: "رسول اکرم ﷺ",
             narratorEn: "Holy Prophet (S.A.W.W.)",
             attributionUr: "رسول اکرم صلی اللہ علیہ وآلہ وسلم نے فرمایا ہے:",
-            urText: "\"وہ جس شخص کو مسلمانوں کے کاموں کا خیال نہ ہو وہ مسلمان نہیں ہے اور وہ شخص بھی مسلمان نہیں جو ایک مسلمان کو مدد کے لیے پکارتے سنے اور اس کی مدد نہ کرے\""
+            attributionEn: "The Holy Prophet (S.A.W.W.) said:",
+            urText: "\"وہ جس شخص کو مسلمانوں کے کاموں کا خیال نہ ہو وہ مسلمان نہیں ہے اور وہ شخص بھی مسلمان نہیں جو ایک مسلمان کو مدد کے لیے پکارتے سنے اور اس کی مدد نہ کرے\"",
+            enText: "\"Whoever does not care about the affairs of Muslims is not a Muslim, and neither is the one who hears a Muslim calling out for help and does not respond to assist them.\""
           },
           {
             n: 2,
@@ -897,7 +905,9 @@ window.JWO_DATA = {
             narratorUr: "امام صادق علیہ السلام",
             narratorEn: "Imam Jafar Sadiq (A.S.)",
             attributionUr: "امام صادق علیہ السلام فرماتے ہیں:",
-            urText: "\"اگر کسی ایک مومن بھائی اس کے پاس آئے اور اپنی کوئی ضرورت پوری کرنے کے لیے اس سے مدد طلب کرے اور وہ قدرت رکھتے ہوئے اس کی مدد نہ کرے تو خدا اسے اس بات میں مبتلا کر دیتا ہے کہ وہ ہمارے کسی دشمن کی مدد کرے اور اس بنا پر اس عذاب کا مالک بنے\""
+            attributionEn: "Imam Jafar Sadiq (A.S.) says:",
+            urText: "\"اگر کسی ایک مومن بھائی اس کے پاس آئے اور اپنی کوئی ضرورت پوری کرنے کے لیے اس سے مدد طلب کرے اور وہ قدرت رکھتے ہوئے اس کی مدد نہ کرے تو خدا اسے اس بات میں مبتلا کر دیتا ہے کہ وہ ہمارے کسی دشمن کی مدد کرے اور اس بنا پر اس عذاب کا مالک بنے\"",
+            enText: "\"If a believing brother comes to someone seeking help to fulfill a need, and despite having the ability to assist, that person refuses to help him, Allah will afflict him by causing him to end up aiding one of our enemies—thereby making him deserving of divine punishment.\""
           },
           {
             n: 3,
@@ -905,7 +915,9 @@ window.JWO_DATA = {
             narratorUr: "امام صادق علیہ السلام",
             narratorEn: "Imam Jafar Sadiq (A.S.)",
             attributionUr: "امام صادق علیہ السلام فرماتے ہیں:",
-            urText: "\"وہ جس شخص سے اس کا کوئی مومن بھائی کوئی حاجت طلب کرے اور وہ قدرت رکھتے ہوئے بھی اسے پورا نہ کرے تو قیامت کے دن خدا اسے اس حالت میں اٹھائے گا کہ اس کے ہاتھ کن سے بندھے ہوں گے اور جب تک تمام لوگوں کا حساب ختم نہیں ہو جائے گا اسے اسی حالت میں رکھے گا\""
+            attributionEn: "Imam Jafar Sadiq (A.S.) says:",
+            urText: "\"وہ جس شخص سے اس کا کوئی مومن بھائی کوئی حاجت طلب کرے اور وہ قدرت رکھتے ہوئے بھی اسے پورا نہ کرے تو قیامت کے دن خدا اسے اس حالت میں اٹھائے گا کہ اس کے ہاتھ کن سے بندھے ہوں گے اور جب تک تمام لوگوں کا حساب ختم نہیں ہو جائے گا اسے اسی حالت میں رکھے گا\"",
+            enText: "\"Whoever has a believing brother ask him for a need and refuses to fulfill it despite having the means, Allah will raise him on the Day of Judgment with his hands bound and shackled, and will keep him in that state until the reckoning of all people is completed.\""
           },
           {
             n: 4,
@@ -913,7 +925,9 @@ window.JWO_DATA = {
             narratorUr: "امام صادق علیہ السلام",
             narratorEn: "Imam Jafar Sadiq (A.S.)",
             attributionUr: "امام صادق علیہ السلام فرماتے ہیں:",
-            urText: "\"دوسری طرف خدا تعالیٰ نے اس عمل کے لیے جو ثواب قرار دیا ہے وہ اتنا عظیم ہے کہ دوسرے اعمال سے حاصل کردہ ثواب میں اس کی مثال کہیں ملتی ہے۔\""
+            attributionEn: "Imam Jafar Sadiq (A.S.) says:",
+            urText: "\"دوسری طرف خدا تعالیٰ نے اس عمل کے لیے جو ثواب قرار دیا ہے وہ اتنا عظیم ہے کہ دوسرے اعمال سے حاصل کردہ ثواب میں اس کی مثال کہیں ملتی ہے۔\"",
+            enText: "\"On the other hand, the reward that Almighty Allah has ordained for this act is so immense that its equal is scarcely found among the rewards earned through other deeds.\""
           },
           {
             n: 5,
@@ -921,7 +935,9 @@ window.JWO_DATA = {
             narratorUr: "رسول اکرم ﷺ",
             narratorEn: "Holy Prophet (S.A.W.W.)",
             attributionUr: "رسول اکرم صلی اللہ علیہ وآلہ وسلم کا ارشاد ہے:",
-            urText: "\"خدا تعالیٰ کے نزدیک بہشت میں ایسے بندے بھی ہیں جو راہ کو کرتے ہیں اور اونچا مقام رکھتے ہیں، اور وہ لوگ وہ ہیں جو اپنے بھائیوں کی ضرورت پوری کرتے رہے ہوں\""
+            attributionEn: "The Holy Prophet (S.A.W.W.) stated:",
+            urText: "\"خدا تعالیٰ کے نزدیک بہشت میں ایسے بندے بھی ہیں جو راہ کو کرتے ہیں اور اونچا مقام رکھتے ہیں، اور وہ لوگ وہ ہیں جو اپنے بھائیوں کی ضرورت پوری کرتے رہے ہوں\"",
+            enText: "\"Near Almighty Allah in Paradise, there are servants who enjoy a lofty rank and high station; they are the ones who devoted themselves to fulfilling the needs of their brothers.\""
           },
           {
             n: 6,
@@ -929,7 +945,9 @@ window.JWO_DATA = {
             narratorUr: "رسول اکرم ﷺ",
             narratorEn: "Holy Prophet (S.A.W.W.)",
             attributionUr: "رسول اکرم صلی اللہ علیہ وآلہ وسلم کا ارشاد ہے:",
-            urText: "\"جو شخص اپنے مسلمان بھائی کی حاجت پوری کرتا ہے وہ اس شخص کی مانند ہے جس نے تمام عمر خدا کی عبادت کی ہو\""
+            attributionEn: "The Holy Prophet (S.A.W.W.) stated:",
+            urText: "\"جو شخص اپنے مسلمان بھائی کی حاجت پوری کرتا ہے وہ اس شخص کی مانند ہے جس نے تمام عمر خدا کی عبادت کی ہو\"",
+            enText: "\"Whoever fulfills the need of his Muslim brother is like one who has worshipped Allah for his entire lifetime.\""
           },
           {
             n: 7,
@@ -937,7 +955,9 @@ window.JWO_DATA = {
             narratorUr: "رسول اکرم ﷺ",
             narratorEn: "Holy Prophet (S.A.W.W.)",
             attributionUr: "رسول اکرم صلی اللہ علیہ وآلہ وسلم کا ارشاد ہے:",
-            urText: "\"جو شخص کسی مسلمان کی مدد کرے اور پانی پلاتا ہے یا کسی کا گھر کا رخ اس کی جانب سے پھیرے، جو شخص سیلاب یا آگ میں پھنسے ہوئے لوگوں کی مدد کو جائے اور انھیں نجات دلائے، خدا تعالیٰ اس پر بہشت واجب کر دیتا ہے\""
+            attributionEn: "The Holy Prophet (S.A.W.W.) stated:",
+            urText: "\"جو شخص کسی مسلمان کی مدد کرے اور پانی پلاتا ہے یا کسی کا گھر کا رخ اس کی جانب سے پھیرے، جو شخص سیلاب یا آگ میں پھنسے ہوئے لوگوں کی مدد کو جائے اور انھیں نجات دلائے، خدا تعالیٰ اس پر بہشت واجب کر دیتا ہے\"",
+            enText: "\"Whoever assists a Muslim, gives them water to drink, wards off harm from their household, or rushes to aid and rescue people trapped in a flood or fire—Almighty Allah makes Paradise obligatory for them.\""
           },
           {
             n: 8,
@@ -945,7 +965,9 @@ window.JWO_DATA = {
             narratorUr: "امام باقر علیہ السلام",
             narratorEn: "Imam Muhammad Baqir (A.S.)",
             attributionUr: "امام باقر علیہ السلام بھی فرماتے ہیں:",
-            urText: "\"جب کوئی شخص مجھ سے حاجت طلب کرے تو میں اسے انجام دینے میں جلدی کرتا کہ کہیں ایسا نہ ہو کہ وہ اس سے بے نیاز ہو جائے اور اسی باعث میرے نصیب میں نہ ہو\""
+            attributionEn: "Imam Muhammad Baqir (A.S.) also says:",
+            urText: "\"جب کوئی شخص مجھ سے حاجت طلب کرے تو میں اسے انجام دینے میں جلدی کرتا کہ کہیں ایسا نہ ہو کہ وہ اس سے بے نیاز ہو جائے اور اسی باعث میرے نصیب میں نہ ہو\"",
+            enText: "\"Whenever someone asks me for a need, I hasten to fulfill it lest they no longer require it and I thereby miss the blessing of serving them.\""
           },
           {
             n: 9,
@@ -953,7 +975,9 @@ window.JWO_DATA = {
             narratorUr: "امام صادق علیہ السلام",
             narratorEn: "Imam Jafar Sadiq (A.S.)",
             attributionUr: "اسی طرح امام صادق علیہ السلام فرماتے ہیں:",
-            urText: "\"جو شخص دوسرے مسلمان کی ضرورت پوری کرنے کی خاطر اس کا ہاتھ پکڑے اور اس شخص کی مانند ہے جس نے خدا کی راہ میں جہاد کیا ہو\""
+            attributionEn: "Likewise, Imam Jafar Sadiq (A.S.) says:",
+            urText: "\"جو شخص دوسرے مسلمان کی ضرورت پوری کرنے کی خاطر اس کا ہاتھ پکڑے اور اس شخص کی مانند ہے جس نے خدا کی راہ میں جہاد کیا ہو\"",
+            enText: "\"Whoever takes the hand of another Muslim to help fulfill his need is like one who has striven in the path of Allah (Jihad).\""
           },
           {
             n: 10,
@@ -961,7 +985,9 @@ window.JWO_DATA = {
             narratorUr: "امام صادق علیہ السلام",
             narratorEn: "Imam Jafar Sadiq (A.S.)",
             attributionUr: "اسی طرح امام صادق علیہ السلام فرماتے ہیں:",
-            urText: "\"وہ بھی ایسا ہی ہے کہ جو اگر ایک مسلمان دوسرے مسلمان کی حاجت پوری کرے گا تو خدا تعالیٰ اسے آواز دے کر کہے گا کہ اس کا ثواب میرے پاس ہے اور میں تیرے لیے بہشت سے کم پر راضی نہیں ہوں\""
+            attributionEn: "Likewise, Imam Jafar Sadiq (A.S.) says:",
+            urText: "\"وہ بھی ایسا ہی ہے کہ جو اگر ایک مسلمان دوسرے مسلمان کی حاجت پوری کرے گا تو خدا تعالیٰ اسے آواز دے کر کہے گا کہ اس کا ثواب میرے پاس ہے اور میں تیرے لیے بہشت سے کم پر راضی نہیں ہوں\"",
+            enText: "\"It is likewise so that when a Muslim fulfills the need of another Muslim, Almighty Allah calls out to him saying: 'Your reward rests with Me, and I will not be pleased to grant you anything less than Paradise.'\""
           },
           {
             n: 11,
@@ -969,7 +995,9 @@ window.JWO_DATA = {
             narratorUr: "امام صادق علیہ السلام",
             narratorEn: "Imam Jafar Sadiq (A.S.)",
             attributionUr: "اسی طرح امام صادق علیہ السلام فرماتے ہیں:",
-            urText: "جو شخص اپنے دینی بھائی کی ضروریات میں سے کوئی ضرورت پوری کرے تو قیامت کے دن خداوندِ عالم اس کی ایک لاکھ خواہشات کو عملی شکل دے گا، جن میں سے پہلی خود اس کے لیے بہشت ہے۔ اور باقی میں سے اس کی قوم اور رشتہ داروں اور دینی بھائیوں کے لیے بہشت ہے، بشرطیکہ وہ جنت پرست نہ ہوں۔"
+            attributionEn: "Likewise, Imam Jafar Sadiq (A.S.) says:",
+            urText: "جو شخص اپنے دینی بھائی کی ضروریات میں سے کوئی ضرورت پوری کرے تو قیامت کے دن خداوندِ عالم اس کی ایک لاکھ خواہشات کو عملی شکل دے گا، جن میں سے پہلی خود اس کے لیے بہشت ہے۔ اور باقی میں سے اس کی قوم اور رشتہ داروں اور دینی بھائیوں کے لیے بہشت ہے، بشرطیکہ وہ جنت پرست نہ ہوں۔",
+            enText: "Whoever fulfills one of the needs of his brother in faith, on the Day of Judgment the Lord of the Worlds will grant one hundred thousand of his wishes—the very first of which is Paradise for himself, and from the rest, Paradise for his people, relatives, and brothers in faith, provided they are not idolaters.",
           },
           {
             n: 12,
@@ -977,7 +1005,9 @@ window.JWO_DATA = {
             narratorUr: "امام صادق علیہ السلام",
             narratorEn: "Imam Jafar Sadiq (A.S.)",
             attributionUr: "اسی طرح امام صادق علیہ السلام فرماتے ہیں:",
-            urText: "جو مومن اپنے بھائی کی مشکل آسان کر دے، خدا تعالیٰ اس کی حاجت اس پر آسان کر دے گا اور جب وہ اس کی ایک لغزش اور عیب مخفی رکھے تو خداوندِ عالم اس کے ستر عیبوں پر پردہ ڈالے گا۔ خدا کی قسم جب تک انسان اپنے مسلمان بھائی کا یار و مددگار خدا تعالیٰ اس کا یار و مددگار ہو گا۔"
+            attributionEn: "Likewise, Imam Jafar Sadiq (A.S.) says:",
+            urText: "جو مومن اپنے بھائی کی مشکل آسان کر دے، خدا تعالیٰ اس کی حاجت اس پر آسان کر دے گا اور جب وہ اس کی ایک لغزش اور عیب مخفی رکھے تو خداوندِ عالم اس کے ستر عیبوں پر پردہ ڈالے گا۔ خدا کی قسم جب تک انسان اپنے مسلمان بھائی کا یار و مددگار خدا تعالیٰ اس کا یار و مددگار ہو گا۔",
+            enText: "Whoever among the believers eases the hardship of his brother, Almighty Allah will ease his own need for him; and when he conceals one slip or fault of his brother, the Lord of the Worlds will veil seventy of his faults. By Allah, as long as a person remains a helper and supporter of his Muslim brother, Almighty Allah remains his helper and supporter."
           },
           {
             n: 13,
@@ -989,7 +1019,9 @@ window.JWO_DATA = {
             narratorUr: "امام صادق علیہ السلام (بواسطہ صفوان جمال)",
             narratorEn: "Imam Jafar Sadiq (A.S.) & Safwan Jammal",
             attributionUr: "صفوان جمال جو امام صادق علیہ السلام اور امام کاظم علیہ السلام کے رفقاء میں سے تھے، یوں کہتا ہے:",
-            urText: "\"میں امام صادق علیہ السلام کی خدمت میں حاضر تھا۔ اہلِ مکہ میں سے میمون نامی ایک شخص وارد ہوا اور تنگدستی اور وطن واپسی کے لیے سفر خرچ نہ ہونے کی شکایت کی، تو امام علیہ السلام نے مجھے حکم دیا کہ اٹھ کھڑا ہوں اور اس کی مدد کروں۔ میں اٹھ کھڑا ہوا اور پروردگار کی مدد سے اس کی ضرورت پوری کی اور پھر دوبارہ مجلس میں لوٹ آیا۔ امام علیہ السلام نے مجھ سے صورتحال کے بارے میں دریافت کیا۔ میں نے عرض کیا کہ خدا تعالیٰ نے اس کی ضرورت پوری کر دی ہے۔ آپ نے فرمایا: یاد رکھ، میرے نزدیک ایک مسلمان بھائی کی مدد کرنا خانہ کعبہ کے اطراف میں سات مرتبہ طواف کرنے سے بہتر ہے۔\""
+            attributionEn: "Safwan Jammal, one of the companions of Imam Sadiq (A.S.) and Imam Kadhim (A.S.), narrates:",
+            urText: "\"میں امام صادق علیہ السلام کی خدمت میں حاضر تھا۔ اہلِ مکہ میں سے میمون نامی ایک شخص وارد ہوا اور تنگدستی اور وطن واپسی کے لیے سفر خرچ نہ ہونے کی شکایت کی، تو امام علیہ السلام نے مجھے حکم دیا کہ اٹھ کھڑا ہوں اور اس کی مدد کروں۔ میں اٹھ کھڑا ہوا اور پروردگار کی مدد سے اس کی ضرورت پوری کی اور پھر دوبارہ مجلس میں لوٹ آیا۔ امام علیہ السلام نے مجھ سے صورتحال کے بارے میں دریافت کیا۔ میں نے عرض کیا کہ خدا تعالیٰ نے اس کی ضرورت پوری کر دی ہے۔ آپ نے فرمایا: یاد رکھ، میرے نزدیک ایک مسلمان بھائی کی مدد کرنا خانہ کعبہ کے اطراف میں سات مرتبہ طواف کرنے سے بہتر ہے۔\"",
+            enText: "\"I was present in the company of Imam Jafar Sadiq (A.S.) when a man from Makkah named Maymun arrived and complained of hardship and lacking travel expenses to return home. The Imam (A.S.) instructed me to rise and help him. I stood up, fulfilled his need with the help of the Lord, and then returned to the gathering. The Imam (A.S.) asked me how the matter went. I replied that Almighty Allah had fulfilled his need. The Imam (A.S.) said: 'Remember, in my sight, helping a Muslim brother is better than performing Tawaf (circumambulation) around the Holy Kaaba seven times.'\""
           },
           {
             n: 14,
@@ -997,7 +1029,9 @@ window.JWO_DATA = {
             narratorUr: "امام صادق علیہ السلام",
             narratorEn: "Imam Jafar Sadiq (A.S.)",
             attributionUr: "اور آخر میں امام صادق علیہ السلام فرماتے ہیں:",
-            urText: "\"خداوندِ عزوجل نے یوں فرمایا ہے: لوگ میرے روزی خوار اور (بندے) ہیں، لہٰذا میرے نزدیک وہی زیادہ محبوب ہے جو ان سے زیادہ محبت رکھے اور ان کی ضروریات پوری کرنے میں زیادہ کوشش کرے۔\""
+            attributionEn: "And finally, Imam Jafar Sadiq (A.S.) says:",
+            urText: "\"خداوندِ عزوجل نے یوں فرمایا ہے: لوگ میرے روزی خوار اور (بندے) ہیں، لہٰذا میرے نزدیک وہی زیادہ محبوب ہے جو ان سے زیادہ محبت رکھے اور ان کی ضروریات پوری کرنے میں زیادہ کوشش کرے۔\"",
+            enText: "\"Allah, the Almighty and Exalted, has declared: 'Creation is My dependent family (servants); therefore, the most beloved to Me among them is the one who loves them most and strives hardest to fulfill their needs.'\""
           },
           {
             n: 15,
@@ -1005,8 +1039,11 @@ window.JWO_DATA = {
             narratorUr: "امام کاظم علیہ السلام",
             narratorEn: "Imam Musa Kadhim (A.S.)",
             leadInUr: "بلا شبہ مسلمانوں کو خوش اور مسرور کرنا اس بات کا موجب بنتا ہے کہ قیامت کے دن انسان خود مسرور ہو۔",
+            leadInEn: "Undoubtedly, bringing joy and happiness to Muslims becomes the means for a person to be filled with joy on the Day of Judgment.",
             attributionUr: "امام کاظم علیہ السلام فرماتے ہیں:",
-            urText: "\"خدا کے بندوں کا ایک گروہ ایسا ہے جو لوگوں کی حاجات پوری کرنے کی کوشش کرتا ہے۔ قیامت کے دن ان لوگوں کے دل مطمئن ہوں گے اور جو شخص کسی مومن کو خوش کرتا ہے، خداوندِ عالم قیامت کے دن اس کے دل کو مسرور کرے گا۔\""
+            attributionEn: "Imam Musa Kadhim (A.S.) says:",
+            urText: "\"خدا کے بندوں کا ایک گروہ ایسا ہے جو لوگوں کی حاجات پوری کرنے کی کوشش کرتا ہے۔ قیامت کے دن ان لوگوں کے دل مطمئن ہوں گے اور جو شخص کسی مومن کو خوش کرتا ہے، خداوندِ عالم قیامت کے دن اس کے دل کو مسرور کرے گا۔\"",
+            enText: "\"There is a group among Allah's servants who strive to fulfill the needs of people; on the Day of Judgment, their hearts will be at peace. Whoever brings joy to a believer, the Lord of the Worlds will gladden their heart on the Day of Judgment.\""
           },
           {
             n: 16,
@@ -1014,8 +1051,11 @@ window.JWO_DATA = {
             narratorUr: "امام باقر علیہ السلام",
             narratorEn: "Imam Muhammad Baqir (A.S.)",
             leadInUr: "مختصر یہ کہ یہ عمل یعنی اپنے ہم جنسوں اور مسلمانوں کی مدد کرنا اتنی اہمیت رکھتا ہے کہ خداوند تعالیٰ اس کی نیت اور ارادہ کرنے کا بھی ثواب دیتا ہے۔",
+            leadInEn: "In short, helping one's fellow human beings and Muslims holds such immense value that Almighty Allah rewards even the sincere intention and desire to do so.",
             attributionUr: "امام باقر علیہ السلام فرماتے ہیں:",
-            urText: "\"بعض اوقات یہ ہوتا ہے کہ کوئی شخص کسی مومن سے حاجت طلب کرتا ہے اور گو وہ اسے پورا کرنے پر مائل ہوتا ہے لیکن اس پر قدرت نہیں رکھتا۔ خداوندِ عالم اس کے اسی ارادے اور باطنی میلان کی بنا پر اسے بہشت عطا فرماتا ہے۔\""
+            attributionEn: "Imam Muhammad Baqir (A.S.) says:",
+            urText: "\"بعض اوقات یہ ہوتا ہے کہ کوئی شخص کسی مومن سے حاجت طلب کرتا ہے اور گو وہ اسے پورا کرنے پر مائل ہوتا ہے لیکن اس پر قدرت نہیں رکھتا۔ خداوندِ عالم اس کے اسی ارادے اور باطنی میلان کی بنا پر اسے بہشت عطا فرماتا ہے۔\"",
+            enText: "\"Sometimes a person asks a believer for help, and although the believer earnestly desires to fulfill that need, he lacks the means to do so. Because of that very intention and sincere inner inclination, the Lord of the Worlds grants him Paradise.\""
           },
           {
             n: 17,
@@ -1023,7 +1063,9 @@ window.JWO_DATA = {
             narratorUr: "امام حسین علیہ السلام",
             narratorEn: "Imam Hussain (A.S.)",
             attributionUr: "نتیجہ اس بحث کا وہی ہے جیسا کہ امام حسین علیہ السلام نے فرمایا ہے:",
-            urText: "\"لوگوں کا تم سے حاجات طلب کرنا پروردگار کی نعمتوں میں سے ہے، لہٰذا تم ان کی وجہ سے ملول اور پریشان مت ہو۔\""
+            attributionEn: "The essence of this entire discussion is summed up in the words of Imam Hussain (A.S.):",
+            urText: "\"لوگوں کا تم سے حاجات طلب کرنا پروردگار کی نعمتوں میں سے ہے، لہٰذا تم ان کی وجہ سے ملول اور پریشان مت ہو۔\"",
+            enText: "\"People turning to you with their needs is among the blessings of the Lord upon you; therefore, do not grow weary or distressed because of them.\""
           },
           {
             n: 18,
@@ -1031,13 +1073,16 @@ window.JWO_DATA = {
             narratorUr: "امام علی علیہ السلام",
             narratorEn: "Imam Ali (A.S.)",
             attributionUr: "امام علی علیہ السلام فرماتے ہیں:",
-            urText: "\"اس شخص پر حیرت ہوتی ہے جس سے اس کا مسلمان بھائی کوئی حاجت طلب کرتا ہے اور وہ اسے پوری کرنے سے پہلو تہی کرتا ہے اور اپنے آپ کو اچھا کام کرنے کے قابل نہیں سمجھتا۔ کیا یہ کام ثواب نہیں رکھتا کہ وہ اس کا امیدوار ہو؟ اور کیا اس وسیلے سے پروردگارِ عالم کے عذاب کو اپنے اوپر سے کم نہیں کر سکتا؟ سچ پوچھیے کیا پسندیدہ اخلاق اور صفات میں سے بھی زہد پرہیزگاری برتنا چاہیے؟\""
+            attributionEn: "Imam Ali (A.S.) says:",
+            urText: "\"اس شخص پر حیرت ہوتی ہے جس سے اس کا مسلمان بھائی کوئی حاجت طلب کرتا ہے اور وہ اسے پوری کرنے سے پہلو تہی کرتا ہے اور اپنے آپ کو اچھا کام کرنے کے قابل نہیں سمجھتا۔ کیا یہ کام ثواب نہیں رکھتا کہ وہ اس کا امیدوار ہو؟ اور کیا اس وسیلے سے پروردگارِ عالم کے عذاب کو اپنے اوپر سے کم نہیں کر سکتا؟ سچ پوچھیے کیا پسندیدہ اخلاق اور صفات میں سے بھی زہد پرہیزگاری برتنا چاہیے؟\"",
+            enText: "\"How astonishing is the person whose Muslim brother asks him for a need, yet he turns away from fulfilling it and does not deem himself worthy of doing a good deed! Does this act not carry a reward worth hoping for? Can he not, through this means, lighten the punishment of the Lord of the Worlds upon himself? Tell the truth—should one ever practice abstinence even from noble character and virtuous deeds?\""
           }
         ],
         conclusion: {
           urTitle: "خلاصہ مضمون",
           enTitle: "Conclusion",
-          urText: "ان واضح اور روشن بیانات سے جو دین کے بزرگ رہنماؤں سے نقل کیے گئے ہیں اور دوسری روایات سے جن کی تشریح کی یہاں گنجائش نہیں ہے، یہ بات بخوبی عیاں ہو جاتی ہے کہ اسلام نے مسلمانوں اور ہم جنسوں کی مدد اور ان کی ضروریات کی بجا آوری کی کوشش اور اجتماعی خدمات کے سلسلے میں قدم اٹھانے کو محبوب ترین اور اہم ترین عبادات کی صف میں قرار دیا ہے۔ اس نے اس عظیم کام کی انجام دہی کے لیے ہر مسلمان کو ذمہ دار ٹھہرایا ہے اور اس سلسلے میں کسی غفلت اور کوتاہی کو جائز قرار نہیں دیا۔"
+          urText: "ان واضح اور روشن بیانات سے جو دین کے بزرگ رہنماؤں سے نقل کیے گئے ہیں اور دوسری روایات سے جن کی تشریح کی یہاں گنجائش نہیں ہے، یہ بات بخوبی عیاں ہو جاتی ہے کہ اسلام نے مسلمانوں اور ہم جنسوں کی مدد اور ان کی ضروریات کی بجا آوری کی کوشش اور اجتماعی خدمات کے سلسلے میں قدم اٹھانے کو محبوب ترین اور اہم ترین عبادات کی صف میں قرار دیا ہے۔ اس نے اس عظیم کام کی انجام دہی کے لیے ہر مسلمان کو ذمہ دار ٹھہرایا ہے اور اس سلسلے میں کسی غفلت اور کوتاہی کو جائز قرار نہیں دیا۔",
+          enText: "From these clear and illuminating teachings narrated from the great leaders of the faith, as well as numerous other traditions that space does not permit us to elaborate here, it becomes abundantly clear that Islam has placed helping fellow Muslims and all human beings, striving to fulfill their needs, and stepping forward in collective social service among the most beloved and foremost acts of worship. It has held every Muslim responsible for carrying out this noble duty and has not permitted any negligence or shortcoming in this regard."
         }
       }
     }
