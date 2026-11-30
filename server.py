@@ -158,6 +158,45 @@ def slugify(text):
     return (s[:32] or "activity")
 
 
+def validate_bilingual_meta(body):
+    en_title = str(body.get("enTitle") or "").strip()
+    ur_title = str(body.get("urTitle") or "").strip()
+    en_desc = str(body.get("enDesc") or "").strip()
+    ur_desc = str(body.get("urDesc") or "").strip()
+    raw_tag_en = str(body.get("tagEn") or "").strip()
+    raw_tag_ur = str(body.get("tagUr") or "").strip()
+
+    if not en_title or not ur_title:
+        return False, "Both English Title and Urdu Title are required.", None
+    if not en_desc or not ur_desc:
+        return False, "Both English Description and Urdu Description are required.", None
+    if (raw_tag_en and not raw_tag_ur) or (not raw_tag_en and raw_tag_ur):
+        return False, "Please enter both English and Urdu Category Tags (or leave both blank for default).", None
+
+    return True, None, {
+        "enTitle": en_title,
+        "urTitle": ur_title,
+        "enDesc": en_desc,
+        "urDesc": ur_desc,
+        "tagEn": raw_tag_en or "CEO Update",
+        "tagUr": raw_tag_ur or "سی ای او اپڈیٹ",
+    }
+
+
+def find_gallery_index(items, target):
+    target_id = str(target.get("id") or "").strip()
+    target_src = str(target.get("src") or "").strip()
+    target_path = str(target.get("path") or "").strip()
+    for idx, item in enumerate(items):
+        if (
+            (target_id and item.get("id") == target_id)
+            or (target_src and item.get("src") == target_src)
+            or (target_path and item.get("path") == target_path)
+        ):
+            return idx
+    return -1
+
+
 class AppHandler(http.server.SimpleHTTPRequestHandler):
     def send_json(self, status, payload):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -205,25 +244,31 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         try:
             body = self.read_json_body()
             files = body.get("files") if isinstance(body.get("files"), list) else []
-            title = str(body.get("title") or "").strip()
-            tag = str(body.get("tag") or "").strip()
-            desc = str(body.get("desc") or "").strip()
-
             if not files:
                 return self.send_json(400, {"error": "Please select at least one image to upload."})
+
+            meta_ok, meta_err, meta = validate_bilingual_meta(body)
+            if not meta_ok:
+                return self.send_json(400, {"error": meta_err})
+
+            cleaned_files = []
+            for idx, f in enumerate(files):
+                clean_b64 = re.sub(r"^data:[^;]+;base64,", "", str(f.get("base64") or "")).strip()
+                if not clean_b64:
+                    return self.send_json(400, {"error": f"Invalid image payload for file #{idx + 1}."})
+                cleaned_files.append({
+                    "name": f.get("name"),
+                    "contentType": f.get("contentType"),
+                    "clean_b64": clean_b64,
+                })
 
             current_list, manifest_sha = fetch_gallery_json(token)
             newly_added = []
             base_ts = int(time.time() * 1000)
 
-            for idx, f in enumerate(files):
-                clean_b64 = re.sub(r"^data:[^;]+;base64,", "", str(f.get("base64") or "")).strip()
-                if not clean_b64:
-                    return self.send_json(400, {"error": f"Invalid image payload for file #{idx + 1}."})
-
+            for idx, f in enumerate(cleaned_files):
                 ext = resolve_extension(f.get("name"), f.get("contentType"))
-                item_title = title or re.sub(r"\.[^.]+$", "", str(f.get("name") or "Welfare Activity"))
-                slug = slugify(item_title)
+                slug = slugify(meta["enTitle"] or f.get("name") or "activity")
                 file_name = f"{base_ts}-{idx + 1}-{slug}.{ext}"
                 repo_path = f"{IMAGES_DIR}/{file_name}"
 
@@ -234,7 +279,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                     token=token,
                     payload={
                         "message": f"CEO gallery upload: {file_name}",
-                        "content": clean_b64,
+                        "content": f["clean_b64"],
                         "branch": BRANCH,
                     },
                 )
@@ -244,27 +289,72 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                         {"error": put_resp.get("message") or f"GitHub image upload failed for {file_name} ({put_status})."},
                     )
 
-                label = f"{title} ({idx + 1})" if (len(files) > 1 and title) else item_title
+                en_label = f"{meta['enTitle']} ({idx + 1})" if len(cleaned_files) > 1 else meta["enTitle"]
+                ur_label = f"{meta['urTitle']} ({idx + 1})" if len(cleaned_files) > 1 else meta["urTitle"]
                 newly_added.append(
                     {
                         "id": f"{base_ts}-{idx + 1}",
                         "path": repo_path,
                         "src": f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/{repo_path}",
-                        "tagEn": tag or "CEO Update",
-                        "tagUr": tag or "سی ای او اپڈیٹ",
-                        "enTitle": label,
-                        "urTitle": label,
-                        "enDesc": desc or "Welfare activity picture published by the CEO of Jaffria Welfare Organization.",
-                        "urDesc": desc or "جعفریہ ویلفیئر آرگنائزیشن کے سی ای او کی جانب سے شائع کردہ فلاحی سرگرمی کی تصویر۔",
+                        "tagEn": meta["tagEn"],
+                        "tagUr": meta["tagUr"],
+                        "enTitle": en_label,
+                        "urTitle": ur_label,
+                        "enDesc": meta["enDesc"],
+                        "urDesc": meta["urDesc"],
                         "publishedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                     }
                 )
 
             updated_list = list(reversed(newly_added)) + current_list
-            save_gallery_json(token, updated_list, manifest_sha, f"Publish {len(newly_added)} CEO activity photo(s)")
+            save_gallery_json(token, updated_list, manifest_sha, f"Publish {len(newly_added)} bilingual CEO activity photo(s)")
             return self.send_json(200, {"ok": True, "uploadedCount": len(newly_added), "items": updated_list})
         except Exception as exc:
             return self.send_json(500, {"error": str(exc)})
+
+    def _handle_update(self):
+        if urllib.parse.urlparse(self.path).path != "/api/gallery":
+            return self.send_json(404, {"error": "Not found"})
+
+        valid, status, token_or_err, _ = validate_github_token(self.headers)
+        if not valid:
+            return self.send_json(status, {"error": token_or_err})
+        token = token_or_err
+
+        try:
+            body = self.read_json_body()
+            meta_ok, meta_err, meta = validate_bilingual_meta(body)
+            if not meta_ok:
+                return self.send_json(400, {"error": meta_err})
+
+            current_list, manifest_sha = fetch_gallery_json(token)
+            match_idx = find_gallery_index(current_list, body)
+            if match_idx == -1:
+                return self.send_json(404, {"error": "Selected gallery record was not found."})
+
+            existing = dict(current_list[match_idx])
+            existing.update(
+                {
+                    "tagEn": meta["tagEn"],
+                    "tagUr": meta["tagUr"],
+                    "enTitle": meta["enTitle"],
+                    "urTitle": meta["urTitle"],
+                    "enDesc": meta["enDesc"],
+                    "urDesc": meta["urDesc"],
+                    "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                }
+            )
+            updated_list = [existing if idx == match_idx else item for idx, item in enumerate(current_list)]
+            save_gallery_json(token, updated_list, manifest_sha, f"Update bilingual details: {existing['enTitle']}")
+            return self.send_json(200, {"ok": True, "item": existing, "items": updated_list})
+        except Exception as exc:
+            return self.send_json(500, {"error": str(exc)})
+
+    def do_PUT(self):
+        return self._handle_update()
+
+    def do_PATCH(self):
+        return self._handle_update()
 
     def do_DELETE(self):
         if urllib.parse.urlparse(self.path).path != "/api/gallery":
@@ -277,21 +367,11 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
 
         try:
             body = self.read_json_body()
-            target_id = str(body.get("id") or "").strip()
-            target_src = str(body.get("src") or "").strip()
             target_path = str(body.get("path") or "").strip()
 
             current_list, manifest_sha = fetch_gallery_json(token)
-            matched = next(
-                (
-                    item
-                    for item in current_list
-                    if (target_id and item.get("id") == target_id)
-                    or (target_src and item.get("src") == target_src)
-                    or (target_path and item.get("path") == target_path)
-                ),
-                None,
-            )
+            match_idx = find_gallery_index(current_list, body)
+            matched = current_list[match_idx] if match_idx != -1 else None
             if not matched:
                 return self.send_json(404, {"error": "Selected image was not found in the gallery."})
 
@@ -335,7 +415,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("0.0.0.0", PORT), AppHandler) as httpd:
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+    with socketserver.ThreadingTCPServer(("0.0.0.0", PORT), AppHandler) as httpd:
         print(f"Serving Jaffria Welfare Organization at http://localhost:{PORT}")
         httpd.serve_forever()

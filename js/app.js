@@ -54,6 +54,40 @@
     return node;
   }
 
+  function applyTextDir(node, lang = state.lang) {
+    if (!node) return node;
+    if (lang === "ur") {
+      node.setAttribute("dir", "rtl");
+      node.setAttribute("lang", "ur");
+    } else {
+      node.setAttribute("dir", "ltr");
+      node.setAttribute("lang", "en");
+    }
+    return node;
+  }
+
+  function resolveBilingual(record, key, lang = state.lang) {
+    if (!record || !key) return "";
+    const otherLang = lang === "ur" ? "en" : "ur";
+
+    const tryLang = (targetLang) => {
+      if (record.translations && record.translations[targetLang] && record.translations[targetLang][key]) {
+        return String(record.translations[targetLang][key]).trim();
+      }
+      if (record[targetLang] && typeof record[targetLang] === "object" && record[targetLang][key]) {
+        return String(record[targetLang][key]).trim();
+      }
+      const cap = key.charAt(0).toUpperCase() + key.slice(1);
+      const prefixed = `${targetLang}${cap}`; // e.g. enTitle, urTitle, enDesc, urDesc
+      if (record[prefixed]) return String(record[prefixed]).trim();
+      const suffixed = `${key}${targetLang.charAt(0).toUpperCase()}${targetLang.slice(1)}`; // e.g. tagEn, tagUr, badgeEn, badgeUr
+      if (record[suffixed]) return String(record[suffixed]).trim();
+      return "";
+    };
+
+    return tryLang(lang) || tryLang(otherLang) || String(record[key] || "").trim();
+  }
+
   function showToast(msg) {
     const toast = document.getElementById("toast");
     toast.textContent = msg;
@@ -94,6 +128,7 @@
 
     renderAll();
     applyTheme(state.theme);
+    refreshOpenModalsLanguage();
   }
 
   /* ============================================================
@@ -257,34 +292,49 @@
     items.forEach((p) => {
       const card = el("article", "poster-card");
       card.tabIndex = 0;
+      const itemTitle = resolveBilingual(p, "title", lang);
+      const itemDesc = resolveBilingual(p, "desc", lang);
+
       const img = el("img", "poster-thumb");
       img.src = p.src;
-      img.alt = lang === "ur" ? p.urTitle : p.enTitle;
+      img.alt = itemTitle;
       img.loading = "lazy";
 
       const body = el("div", "poster-body");
       if (badgeFieldPrefix) {
-        const badgeText = lang === "ur" ? p[`${badgeFieldPrefix}Ur`] : p[`${badgeFieldPrefix}En`];
-        if (badgeText) body.appendChild(el("span", "card-badge", badgeText));
+        const badgeText = resolveBilingual(p, badgeFieldPrefix, lang);
+        if (badgeText) {
+          body.appendChild(applyTextDir(el("span", "card-badge", badgeText), lang));
+        }
       }
-      body.appendChild(el("h3", "", lang === "ur" ? p.urTitle : p.enTitle));
-      body.appendChild(el("p", "", lang === "ur" ? p.urDesc : p.enDesc));
+      body.appendChild(applyTextDir(el("h3", "", itemTitle), lang));
+      body.appendChild(applyTextDir(el("p", "", itemDesc), lang));
 
       if (allowDelete) {
         const actions = el("div", "poster-actions-row");
+
+        const editBtn = el("button", "btn btn-secondary btn-sm", lang === "ur" ? "ترمیم" : "Edit");
+        editBtn.type = "button";
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openCeoEditModal(p);
+        });
+
         const delBtn = el("button", "btn btn-danger btn-sm", lang === "ur" ? "حذف کریں" : "Delete");
         delBtn.type = "button";
         delBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           openDeleteConfirmModal(p);
         });
+
+        actions.appendChild(editBtn);
         actions.appendChild(delBtn);
         body.appendChild(actions);
       }
 
       card.appendChild(img);
       card.appendChild(body);
-      const open = () => openLightbox(p.src, lang === "ur" ? p.urTitle : p.enTitle, lang === "ur" ? p.urDesc : p.enDesc);
+      const open = () => openLightbox(p.src, itemTitle, itemDesc);
       card.addEventListener("click", open);
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -1017,6 +1067,7 @@
       lightbox: "lightbox",
       donate: "donateModal",
       ceoUpload: "ceoUploadModal",
+      ceoEdit: "ceoEditModal",
       deleteConfirm: "deleteConfirmModal"
     };
     const elNode = document.getElementById(map[modalName]);
@@ -1039,12 +1090,18 @@
       ceo.classList.remove("open");
       ceo.setAttribute("aria-hidden", "true");
     }
+    const ceoEdit = document.getElementById("ceoEditModal");
+    if (ceoEdit) {
+      ceoEdit.classList.remove("open");
+      ceoEdit.setAttribute("aria-hidden", "true");
+    }
     const del = document.getElementById("deleteConfirmModal");
     if (del) {
       del.classList.remove("open");
       del.setAttribute("aria-hidden", "true");
     }
     pendingDeleteItem = null;
+    pendingEditItem = null;
   }
 
   function pushModalHistory(modalName) {
@@ -1063,6 +1120,7 @@
 
   function closeActiveModal() {
     if (isModalOpen("deleteConfirm")) return closeDeleteConfirmModal();
+    if (isModalOpen("ceoEdit")) return closeCeoEditModal();
     if (isModalOpen("ceoUpload")) return closeCeoUploadModal();
     if (isModalOpen("donate")) return closeDonateModal();
     if (isModalOpen("lightbox")) return closeLightbox();
@@ -1070,10 +1128,15 @@
 
   function openLightbox(src, title, desc) {
     const lb = document.getElementById("lightbox");
+    const lang = state.lang;
     document.getElementById("lightboxImg").src = src;
     document.getElementById("lightboxImg").alt = title;
-    document.getElementById("lightboxTitle").textContent = title;
-    document.getElementById("lightboxDesc").textContent = desc;
+    const titleEl = document.getElementById("lightboxTitle");
+    const descEl = document.getElementById("lightboxDesc");
+    titleEl.textContent = title;
+    descEl.textContent = desc;
+    applyTextDir(titleEl, lang);
+    applyTextDir(descEl, lang);
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
     pushModalHistory("lightbox");
@@ -1135,6 +1198,7 @@
      CEO Activities Gallery: Secure Backend API Integration
      ============================================================ */
   let pendingDeleteItem = null;
+  let pendingEditItem = null;
   let sessionToken = "";
 
   async function loadSharedCeoGallery() {
@@ -1238,29 +1302,202 @@
     }
   }
 
-  function openCeoUploadModal() {
-    const modal = document.getElementById("ceoUploadModal");
+  function syncBilingualPanelLabels(prefix) {
+    const isUr = state.lang === "ur";
+    document.getElementById(`${prefix}EnSectionBadge`).textContent = isUr
+      ? "انگریزی متن (لازمی)"
+      : "English Content (Required)";
+    document.getElementById(`${prefix}EnTitleLabel`).textContent = isUr
+      ? "انگریزی عنوان *"
+      : "English Title *";
+    document.getElementById(`${prefix}EnTagLabel`).textContent = isUr
+      ? "انگریزی کیٹیگری ٹیگ"
+      : "English Category Tag";
+    document.getElementById(`${prefix}EnDescLabel`).textContent = isUr
+      ? "انگریزی تفصیل *"
+      : "English Description *";
+
+    document.getElementById(`${prefix}UrSectionBadge`).textContent = isUr
+      ? "اردو متن (لازمی)"
+      : "Urdu Content (Required)";
+    document.getElementById(`${prefix}UrTitleLabel`).textContent = isUr
+      ? "اردو عنوان *"
+      : "Urdu Title *";
+    document.getElementById(`${prefix}UrTagLabel`).textContent = isUr
+      ? "اردو کیٹیگری ٹیگ"
+      : "Urdu Category Tag";
+    document.getElementById(`${prefix}UrDescLabel`).textContent = isUr
+      ? "اردو تفصیل *"
+      : "Urdu Description *";
+  }
+
+  function syncCeoUploadModalLabels() {
     const isUr = state.lang === "ur";
     document.getElementById("ceoModalTitle").textContent = isUr
       ? "سرگرمی کی تصاویر شائع کریں (CEO)"
       : "Publish Activity Pictures (CEO)";
     document.getElementById("ceoModalSubtitle").textContent = isUr
-      ? "ایک یا ایک سے زیادہ تصاویر منتخب کریں — تمام زائرین کو ویب سائٹ پر نظر آئیں گی۔"
-      : "Select one or multiple activity pictures to publish securely for all visitors.";
+      ? "تصاویر منتخب کریں اور انگریزی و اردو دونوں تفصیلات درج کریں — تمام زائرین کو اپنی منتخب زبان میں نظر آئیں گی۔"
+      : "Select pictures and enter both English and Urdu details — visitors will see them in their chosen language.";
     document.getElementById("ceoFileLabel").textContent = isUr
       ? "تصاویر منتخب کریں (ایک سے زیادہ ممکن ہیں)"
       : "Select Pictures (Multiple Allowed)";
-    document.getElementById("ceoTitleLabel").textContent = isUr
-      ? "سرگرمی کا عنوان (متعدد تصاویر کے لیے اختیاری)"
-      : "Activity Title (Optional for multiple files)";
-    document.getElementById("ceoTagLabel").textContent = isUr ? "کیٹیگری ٹیگ" : "Category Tag";
-    document.getElementById("ceoDescLabel").textContent = isUr ? "تفصیل (اختیاری)" : "Description (Optional)";
+    syncBilingualPanelLabels("ceo");
     document.getElementById("ceoTokenLabel").textContent = isUr
       ? "گٹ ہب پرسنل ایکسس ٹوکن (PAT)"
       : "GitHub Personal Access Token (PAT)";
+    document.getElementById("ceoTokenInput").placeholder = isUr
+      ? "اپنا گٹ ہب پرسنل ایکسس ٹوکن درج کریں"
+      : "Enter your GitHub Personal Access Token";
     document.getElementById("ceoVerifyTokenBtn").textContent = isUr ? "تصدیق کریں" : "Verify Token";
-    document.getElementById("ceoPublishBtn").textContent = isUr ? "تمام زائرین کے لیے شائع کریں" : "Publish for All Visitors";
+    document.getElementById("ceoPublishBtn").textContent = isUr
+      ? "تمام زائرین کے لیے شائع کریں"
+      : "Publish for All Visitors";
     document.getElementById("ceoCancelUploadBtn").textContent = isUr ? "منسوخ کریں" : "Cancel";
+  }
+
+  function syncCeoEditModalLabels() {
+    const isUr = state.lang === "ur";
+    document.getElementById("editModalTitle").textContent = isUr
+      ? "سرگرمی کی دو لسانی تفصیل میں ترمیم کریں"
+      : "Edit Activity Details (English & Urdu)";
+    document.getElementById("editModalSubtitle").textContent = isUr
+      ? "اس تصویر کے انگریزی اور اردو دونوں عنوانات و تفصیلات اپڈیٹ کریں۔"
+      : "Update both English and Urdu titles, category tags, and descriptions for this record.";
+    syncBilingualPanelLabels("edit");
+    document.getElementById("editTokenLabel").textContent = isUr
+      ? "گٹ ہب پرسنل ایکسس ٹوکن (PAT)"
+      : "GitHub Personal Access Token (PAT)";
+    document.getElementById("editTokenInput").placeholder = isUr
+      ? "اپنا گٹ ہب پرسنل ایکسس ٹوکن درج کریں"
+      : "Enter your GitHub Personal Access Token";
+    document.getElementById("editVerifyTokenBtn").textContent = isUr ? "تصدیق کریں" : "Verify Token";
+    document.getElementById("editSaveBtn").textContent = isUr
+      ? "دو لسانی تبدیلیاں محفوظ کریں"
+      : "Save Bilingual Changes";
+    document.getElementById("editCancelBtn").textContent = isUr ? "منسوخ کریں" : "Cancel";
+    if (pendingEditItem) {
+      document.getElementById("editItemPreviewTitle").textContent = resolveBilingual(pendingEditItem, "title", state.lang);
+    }
+  }
+
+  function syncDeleteConfirmModalLabels() {
+    if (!pendingDeleteItem) return;
+    const isUr = state.lang === "ur";
+    const itemTitle = resolveBilingual(pendingDeleteItem, "title", state.lang);
+    document.getElementById("deleteModalTitle").textContent = isUr ? "گیلری تصویر حذف کریں" : "Delete Gallery Picture";
+    document.getElementById("deleteModalSubtitle").textContent = isUr
+      ? `کیا آپ واقعی "${itemTitle}" کو مستقل طور پر حذف کرنا چاہتے ہیں؟`
+      : `Are you sure you want to permanently delete "${itemTitle}"?`;
+    document.getElementById("deleteTokenLabel").textContent = isUr
+      ? "گٹ ہب پرسنل ایکسس ٹوکن (PAT)"
+      : "GitHub Personal Access Token (PAT)";
+    document.getElementById("deleteTokenInput").placeholder = isUr
+      ? "اپنا گٹ ہب پرسنل ایکسس ٹوکن درج کریں"
+      : "Enter your GitHub Personal Access Token";
+    document.getElementById("deleteVerifyTokenBtn").textContent = isUr ? "تصدیق کریں" : "Verify Token";
+    document.getElementById("confirmDeleteBtn").textContent = isUr ? "مستقل حذف کریں" : "Delete Permanently";
+    document.getElementById("cancelDeleteBtn").textContent = isUr ? "منسوخ کریں" : "Cancel";
+  }
+
+  function refreshOpenModalsLanguage() {
+    if (isModalOpen("ceoUpload")) syncCeoUploadModalLabels();
+    if (isModalOpen("ceoEdit")) syncCeoEditModalLabels();
+    if (isModalOpen("deleteConfirm")) syncDeleteConfirmModalLabels();
+  }
+
+  function clearFormError(errorEl) {
+    if (!errorEl) return;
+    errorEl.hidden = true;
+    errorEl.textContent = "";
+  }
+
+  function showFormError(errorEl, message, focusEl) {
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    }
+    if (focusEl && typeof focusEl.focus === "function") {
+      focusEl.focus();
+    }
+    showToast(message);
+  }
+
+  function validateAndReadBilingualForm(prefix, errorEl) {
+    clearFormError(errorEl);
+    const isUr = state.lang === "ur";
+
+    const enTitleEl = document.getElementById(`${prefix}EnTitleInput`);
+    const urTitleEl = document.getElementById(`${prefix}UrTitleInput`);
+    const enTagEl = document.getElementById(`${prefix}EnTagInput`);
+    const urTagEl = document.getElementById(`${prefix}UrTagInput`);
+    const enDescEl = document.getElementById(`${prefix}EnDescInput`);
+    const urDescEl = document.getElementById(`${prefix}UrDescInput`);
+
+    const enTitle = enTitleEl.value.trim();
+    const urTitle = urTitleEl.value.trim();
+    const tagEn = enTagEl.value.trim();
+    const tagUr = urTagEl.value.trim();
+    const enDesc = enDescEl.value.trim();
+    const urDesc = urDescEl.value.trim();
+
+    if (!enTitle) {
+      showFormError(
+        errorEl,
+        isUr ? "براہِ کرم سرگرمی کا انگریزی عنوان درج کریں۔" : "Please enter the English Title.",
+        enTitleEl
+      );
+      return null;
+    }
+    if (!urTitle) {
+      showFormError(
+        errorEl,
+        isUr ? "براہِ کرم سرگرمی کا اردو عنوان درج کریں۔" : "Please enter the Urdu Title (اردو عنوان).",
+        urTitleEl
+      );
+      return null;
+    }
+    if (!enDesc) {
+      showFormError(
+        errorEl,
+        isUr ? "براہِ کرم سرگرمی کی انگریزی تفصیل درج کریں۔" : "Please enter the English Description.",
+        enDescEl
+      );
+      return null;
+    }
+    if (!urDesc) {
+      showFormError(
+        errorEl,
+        isUr ? "براہِ کرم سرگرمی کی اردو تفصیل درج کریں۔" : "Please enter the Urdu Description (اردو تفصیل).",
+        urDescEl
+      );
+      return null;
+    }
+    if ((tagEn && !tagUr) || (!tagEn && tagUr)) {
+      showFormError(
+        errorEl,
+        isUr
+          ? "براہِ کرم انگریزی اور اردو دونوں کیٹیگری ٹیگ درج کریں (یا دونوں خالی چھوڑ دیں)۔"
+          : "Please enter both English and Urdu Category Tags (or leave both blank for default).",
+        tagEn ? urTagEl : enTagEl
+      );
+      return null;
+    }
+
+    return {
+      enTitle,
+      urTitle,
+      tagEn: tagEn || "CEO Update",
+      tagUr: tagUr || "سی ای او اپڈیٹ",
+      enDesc,
+      urDesc
+    };
+  }
+
+  function openCeoUploadModal() {
+    const modal = document.getElementById("ceoUploadModal");
+    syncCeoUploadModalLabels();
+    clearFormError(document.getElementById("ceoFormError"));
 
     const tokenInput = document.getElementById("ceoTokenInput");
     if (sessionToken && !tokenInput.value) tokenInput.value = sessionToken;
@@ -1280,22 +1517,47 @@
     closeModalWithHistory("ceoUpload");
   }
 
+  function openCeoEditModal(item) {
+    pendingEditItem = item;
+    const modal = document.getElementById("ceoEditModal");
+    syncCeoEditModalLabels();
+    clearFormError(document.getElementById("editFormError"));
+
+    const previewImg = document.getElementById("editItemPreviewImg");
+    previewImg.src = item.src || "";
+    previewImg.alt = resolveBilingual(item, "title", state.lang);
+    document.getElementById("editItemPreviewTitle").textContent = resolveBilingual(item, "title", state.lang);
+    document.getElementById("editItemPreviewPath").textContent = item.path || item.src || "";
+
+    document.getElementById("editEnTitleInput").value = item.enTitle || "";
+    document.getElementById("editUrTitleInput").value = item.urTitle || "";
+    document.getElementById("editEnTagInput").value = item.tagEn || "";
+    document.getElementById("editUrTagInput").value = item.tagUr || "";
+    document.getElementById("editEnDescInput").value = item.enDesc || "";
+    document.getElementById("editUrDescInput").value = item.urDesc || "";
+
+    const tokenInput = document.getElementById("editTokenInput");
+    if (sessionToken && !tokenInput.value) tokenInput.value = sessionToken;
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    pushModalHistory("ceoEdit");
+    validateBackendToken(
+      document.getElementById("editAuthStatus"),
+      document.getElementById("editSaveBtn"),
+      document.getElementById("editTokenGroup"),
+      tokenInput
+    );
+  }
+
+  function closeCeoEditModal() {
+    closeModalWithHistory("ceoEdit");
+  }
+
   function openDeleteConfirmModal(item) {
     pendingDeleteItem = item;
     const modal = document.getElementById("deleteConfirmModal");
-    const isUr = state.lang === "ur";
-    const itemTitle = isUr ? item.urTitle : item.enTitle;
-
-    document.getElementById("deleteModalTitle").textContent = isUr ? "گیلری تصویر حذف کریں" : "Delete Gallery Picture";
-    document.getElementById("deleteModalSubtitle").textContent = isUr
-      ? `کیا آپ واقعی "${itemTitle}" کو مستقل طور پر حذف کرنا چاہتے ہیں؟`
-      : `Are you sure you want to permanently delete "${itemTitle}"?`;
-    document.getElementById("deleteTokenLabel").textContent = isUr
-      ? "گٹ ہب پرسنل ایکسس ٹوکن (PAT)"
-      : "GitHub Personal Access Token (PAT)";
-    document.getElementById("deleteVerifyTokenBtn").textContent = isUr ? "تصدیق کریں" : "Verify Token";
-    document.getElementById("confirmDeleteBtn").textContent = isUr ? "مستقل حذف کریں" : "Delete Permanently";
-    document.getElementById("cancelDeleteBtn").textContent = isUr ? "منسوخ کریں" : "Cancel";
+    syncDeleteConfirmModalLabels();
 
     const tokenInput = document.getElementById("deleteTokenInput");
     if (sessionToken && !tokenInput.value) tokenInput.value = sessionToken;
@@ -1357,18 +1619,52 @@
     }
   }
 
-  async function uploadBatchToBackend(batch, title, tag, desc) {
+  async function uploadBatchToBackend(batch, bilingualMeta) {
     const headers = { "Content-Type": "application/json" };
     if (sessionToken) headers["X-GitHub-Token"] = sessionToken;
     const res = await fetch("/api/gallery", {
       method: "POST",
       headers,
-      body: JSON.stringify({ files: batch, title, tag, desc })
+      body: JSON.stringify({
+        files: batch,
+        enTitle: bilingualMeta.enTitle,
+        urTitle: bilingualMeta.urTitle,
+        tagEn: bilingualMeta.tagEn,
+        tagUr: bilingualMeta.tagUr,
+        enDesc: bilingualMeta.enDesc,
+        urDesc: bilingualMeta.urDesc
+      })
     });
     const contentType = res.headers.get("content-type") || "";
     const data = contentType.includes("application/json") ? await res.json() : {};
     if (!res.ok) {
       throw new Error(data.error || `Upload failed (${res.status}).`);
+    }
+    return data;
+  }
+
+  async function updateRecordOnBackend(item, bilingualMeta) {
+    const headers = { "Content-Type": "application/json" };
+    if (sessionToken) headers["X-GitHub-Token"] = sessionToken;
+    const res = await fetch("/api/gallery", {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        id: item.id || "",
+        path: item.path || "",
+        src: item.src || "",
+        enTitle: bilingualMeta.enTitle,
+        urTitle: bilingualMeta.urTitle,
+        tagEn: bilingualMeta.tagEn,
+        tagUr: bilingualMeta.tagUr,
+        enDesc: bilingualMeta.enDesc,
+        urDesc: bilingualMeta.urDesc
+      })
+    });
+    const contentType = res.headers.get("content-type") || "";
+    const data = contentType.includes("application/json") ? await res.json() : {};
+    if (!res.ok) {
+      throw new Error(data.error || `Update failed (${res.status}).`);
     }
     return data;
   }
@@ -1444,12 +1740,26 @@
       if (e.target.id === "donateModal") closeDonateModal();
     });
 
-    // CEO Activities Gallery Modal (Multi-Image Upload + Backend Token Auth)
+    // CEO Activities Gallery Modal (Multi-Image Bilingual Upload + Backend Token Auth)
     document.getElementById("ceoAddPhotoBtn").addEventListener("click", openCeoUploadModal);
     document.getElementById("ceoModalClose").addEventListener("click", closeCeoUploadModal);
     document.getElementById("ceoCancelUploadBtn").addEventListener("click", closeCeoUploadModal);
     document.getElementById("ceoUploadModal").addEventListener("click", (e) => {
       if (e.target.id === "ceoUploadModal") closeCeoUploadModal();
+    });
+
+    // CEO Bilingual Edit Modal
+    document.getElementById("editModalClose").addEventListener("click", closeCeoEditModal);
+    document.getElementById("editCancelBtn").addEventListener("click", closeCeoEditModal);
+    document.getElementById("ceoEditModal").addEventListener("click", (e) => {
+      if (e.target.id === "ceoEditModal") closeCeoEditModal();
+    });
+
+    document.getElementById("ceoUploadForm").addEventListener("input", () => {
+      clearFormError(document.getElementById("ceoFormError"));
+    });
+    document.getElementById("ceoEditForm").addEventListener("input", () => {
+      clearFormError(document.getElementById("editFormError"));
     });
 
     document.getElementById("ceoVerifyTokenBtn").addEventListener("click", () => {
@@ -1458,6 +1768,15 @@
         document.getElementById("ceoPublishBtn"),
         document.getElementById("ceoTokenGroup"),
         document.getElementById("ceoTokenInput")
+      );
+    });
+
+    document.getElementById("editVerifyTokenBtn").addEventListener("click", () => {
+      validateBackendToken(
+        document.getElementById("editAuthStatus"),
+        document.getElementById("editSaveBtn"),
+        document.getElementById("editTokenGroup"),
+        document.getElementById("editTokenInput")
       );
     });
 
@@ -1505,18 +1824,23 @@
     document.getElementById("ceoUploadForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const files = Array.from(ceoFileInput.files || []);
-      const title = document.getElementById("ceoTitleInput").value.trim();
-      const tag = document.getElementById("ceoTagInput").value.trim();
-      const desc = document.getElementById("ceoDescInput").value.trim();
+      const formErrorEl = document.getElementById("ceoFormError");
       const publishBtn = document.getElementById("ceoPublishBtn");
       const statusBanner = document.getElementById("ceoAuthStatus");
       const tokenGroup = document.getElementById("ceoTokenGroup");
       const tokenInput = document.getElementById("ceoTokenInput");
 
       if (files.length === 0) {
-        showToast(state.lang === "ur" ? "براہِ کرم کم از کم ایک تصویر منتخب کریں۔" : "Please select at least one picture.");
+        showFormError(
+          formErrorEl,
+          state.lang === "ur" ? "براہِ کرم کم از کم ایک تصویر منتخب کریں۔" : "Please select at least one picture.",
+          ceoFileInput
+        );
         return;
       }
+
+      const bilingualMeta = validateAndReadBilingualForm("ceo", formErrorEl);
+      if (!bilingualMeta) return;
 
       const authCheck = await validateBackendToken(statusBanner, publishBtn, tokenGroup, tokenInput);
       if (!authCheck.valid) {
@@ -1550,7 +1874,7 @@
               state.lang === "ur"
                 ? `اپلوڈ ہو رہا ہے (${uploadedTotal}/${prepared.length})...`
                 : `Uploading (${uploadedTotal}/${prepared.length})...`;
-            const resData = await uploadBatchToBackend(currentBatch, title, tag, desc);
+            const resData = await uploadBatchToBackend(currentBatch, bilingualMeta);
             latestItems = resData.items;
             uploadedTotal += currentBatch.length;
             currentBatch = [];
@@ -1565,7 +1889,7 @@
             state.lang === "ur"
               ? `اپلوڈ ہو رہا ہے (${uploadedTotal + currentBatch.length}/${prepared.length})...`
               : `Uploading (${uploadedTotal + currentBatch.length}/${prepared.length})...`;
-          const resData = await uploadBatchToBackend(currentBatch, title, tag, desc);
+          const resData = await uploadBatchToBackend(currentBatch, bilingualMeta);
           latestItems = resData.items;
           uploadedTotal += currentBatch.length;
         }
@@ -1580,16 +1904,59 @@
         document.getElementById("ceoUploadForm").reset();
         document.getElementById("ceoPreviewGrid").innerHTML = "";
         document.getElementById("ceoPreviewWrap").hidden = true;
+        clearFormError(formErrorEl);
         showToast(
           state.lang === "ur"
-            ? `${uploadedTotal} تصویر/تصاویر کامیابی سے شائع ہو گئیں!`
-            : `Published ${uploadedTotal} picture(s) for all visitors!`
+            ? `${uploadedTotal} تصویر/تصاویر کامیابی سے دو لسانی تفصیل کے ساتھ شائع ہو گئیں!`
+            : `Published ${uploadedTotal} bilingual picture(s) for all visitors!`
         );
       } catch (err) {
-        showToast(err.message || "Upload failed");
+        showFormError(formErrorEl, err.message || "Upload failed");
       } finally {
         publishBtn.disabled = false;
         publishBtn.textContent = state.lang === "ur" ? "تمام زائرین کے لیے شائع کریں" : "Publish for All Visitors";
+      }
+    });
+
+    document.getElementById("ceoEditForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingEditItem) return;
+      const formErrorEl = document.getElementById("editFormError");
+      const saveBtn = document.getElementById("editSaveBtn");
+      const statusBanner = document.getElementById("editAuthStatus");
+      const tokenGroup = document.getElementById("editTokenGroup");
+      const tokenInput = document.getElementById("editTokenInput");
+
+      const bilingualMeta = validateAndReadBilingualForm("edit", formErrorEl);
+      if (!bilingualMeta) return;
+
+      const authCheck = await validateBackendToken(statusBanner, saveBtn, tokenGroup, tokenInput);
+      if (!authCheck.valid) {
+        showToast(authCheck.error);
+        return;
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = state.lang === "ur" ? "محفوظ ہو رہا ہے..." : "Saving...";
+      try {
+        const resData = await updateRecordOnBackend(pendingEditItem, bilingualMeta);
+        if (Array.isArray(resData.items)) {
+          state.remoteCeoGallery = resData.items;
+        } else {
+          await loadSharedCeoGallery();
+        }
+        renderOverview();
+        closeCeoEditModal();
+        showToast(
+          state.lang === "ur"
+            ? "انگریزی اور اردو تفصیلات کامیابی سے اپڈیٹ ہو گئیں!"
+            : "Bilingual details updated successfully!"
+        );
+      } catch (err) {
+        showFormError(formErrorEl, err.message || "Update failed");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = state.lang === "ur" ? "دو لسانی تبدیلیاں محفوظ کریں" : "Save Bilingual Changes";
       }
     });
 

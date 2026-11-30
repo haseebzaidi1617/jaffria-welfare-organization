@@ -435,20 +435,47 @@
           <p class="ceo-preview-count" id="ceoPreviewCount"></p>
           <div class="ceo-preview-grid" id="ceoPreviewGrid"></div>
         </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="ceoTitleInput" id="ceoTitleLabel">Activity Title (Optional for multiple files)</label>
-            <input type="text" id="ceoTitleInput" placeholder="e.g., Ration Distribution Drive" />
+
+        <div class="bilingual-fields-grid">
+          <div class="bilingual-panel bilingual-en" dir="ltr" lang="en">
+            <div class="bilingual-panel-head">
+              <span class="bilingual-lang-pill" id="ceoEnSectionBadge">English Content (Required)</span>
+            </div>
+            <div class="form-group">
+              <label for="ceoEnTitleInput" id="ceoEnTitleLabel">English Title *</label>
+              <input type="text" id="ceoEnTitleInput" dir="ltr" required placeholder="e.g., Ration Distribution Drive" />
+            </div>
+            <div class="form-group">
+              <label for="ceoEnTagInput" id="ceoEnTagLabel">English Category Tag</label>
+              <input type="text" id="ceoEnTagInput" dir="ltr" placeholder="e.g., Field Activity" />
+            </div>
+            <div class="form-group">
+              <label for="ceoEnDescInput" id="ceoEnDescLabel">English Description *</label>
+              <textarea id="ceoEnDescInput" dir="ltr" rows="3" required placeholder="Describe this welfare activity in English..."></textarea>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="ceoTagInput" id="ceoTagLabel">Category Tag</label>
-            <input type="text" id="ceoTagInput" placeholder="e.g., Field Activity" />
+
+          <div class="bilingual-panel bilingual-ur" dir="rtl" lang="ur">
+            <div class="bilingual-panel-head">
+              <span class="bilingual-lang-pill" id="ceoUrSectionBadge">اردو متن (لازمی)</span>
+            </div>
+            <div class="form-group">
+              <label for="ceoUrTitleInput" id="ceoUrTitleLabel">اردو عنوان *</label>
+              <input type="text" id="ceoUrTitleInput" dir="rtl" lang="ur" required placeholder="مثلاً: راشن تقسیم مہم" />
+            </div>
+            <div class="form-group">
+              <label for="ceoUrTagInput" id="ceoUrTagLabel">اردو کیٹیگری ٹیگ</label>
+              <input type="text" id="ceoUrTagInput" dir="rtl" lang="ur" placeholder="مثلاً: فلاحی سرگرمی" />
+            </div>
+            <div class="form-group">
+              <label for="ceoUrDescInput" id="ceoUrDescLabel">اردو تفصیل *</label>
+              <textarea id="ceoUrDescInput" dir="rtl" lang="ur" rows="3" required placeholder="اس فلاحی سرگرمی کی تفصیل اردو میں لکھیں..."></textarea>
+            </div>
           </div>
         </div>
-        <div class="form-group">
-          <label for="ceoDescInput" id="ceoDescLabel">Description (Optional)</label>
-          <textarea id="ceoDescInput" rows="2" placeholder="Brief summary of this activity..."></textarea>
-        </div>
+
+        <div class="form-error-banner" id="ceoFormError" hidden role="alert"></div>
+
         <div class="form-group" id="ceoTokenGroup">
           <label for="ceoTokenInput" id="ceoTokenLabel">GitHub Personal Access Token (PAT)</label>
           <div class="token-input-row">
@@ -459,6 +486,83 @@
         <div class="form-actions">
           <button type="submit" class="btn btn-primary" id="ceoPublishBtn">Publish for All Visitors</button>
           <button type="button" class="btn btn-secondary" id="ceoCancelUploadBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CEO Edit Bilingual Activity Modal -->
+  <div class="donate-modal" id="ceoEditModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="editModalTitle">
+    <div class="donate-modal-card">
+      <div class="donate-modal-header">
+        <div>
+          <h3 id="editModalTitle">Edit Activity Details (English &amp; Urdu)</h3>
+          <p id="editModalSubtitle">Update both English and Urdu details for this gallery record.</p>
+        </div>
+        <button type="button" class="donate-modal-close" id="editModalClose" aria-label="Close edit dialog">&times;</button>
+      </div>
+
+      <div class="edit-item-preview" id="editItemPreview">
+        <img id="editItemPreviewImg" src="" alt="" />
+        <div class="edit-item-preview-meta">
+          <strong id="editItemPreviewTitle"></strong>
+          <span id="editItemPreviewPath"></span>
+        </div>
+      </div>
+
+      <div class="auth-status-banner" id="editAuthStatus">Checking server authentication...</div>
+
+      <form id="ceoEditForm" novalidate>
+        <div class="bilingual-fields-grid">
+          <div class="bilingual-panel bilingual-en" dir="ltr" lang="en">
+            <div class="bilingual-panel-head">
+              <span class="bilingual-lang-pill" id="editEnSectionBadge">English Content (Required)</span>
+            </div>
+            <div class="form-group">
+              <label for="editEnTitleInput" id="editEnTitleLabel">English Title *</label>
+              <input type="text" id="editEnTitleInput" dir="ltr" required />
+            </div>
+            <div class="form-group">
+              <label for="editEnTagInput" id="editEnTagLabel">English Category Tag</label>
+              <input type="text" id="editEnTagInput" dir="ltr" />
+            </div>
+            <div class="form-group">
+              <label for="editEnDescInput" id="editEnDescLabel">English Description *</label>
+              <textarea id="editEnDescInput" dir="ltr" rows="3" required></textarea>
+            </div>
+          </div>
+
+          <div class="bilingual-panel bilingual-ur" dir="rtl" lang="ur">
+            <div class="bilingual-panel-head">
+              <span class="bilingual-lang-pill" id="editUrSectionBadge">اردو متن (لازمی)</span>
+            </div>
+            <div class="form-group">
+              <label for="editUrTitleInput" id="editUrTitleLabel">اردو عنوان *</label>
+              <input type="text" id="editUrTitleInput" dir="rtl" lang="ur" required />
+            </div>
+            <div class="form-group">
+              <label for="editUrTagInput" id="editUrTagLabel">اردو کیٹیگری ٹیگ</label>
+              <input type="text" id="editUrTagInput" dir="rtl" lang="ur" />
+            </div>
+            <div class="form-group">
+              <label for="editUrDescInput" id="editUrDescLabel">اردو تفصیل *</label>
+              <textarea id="editUrDescInput" dir="rtl" lang="ur" rows="3" required></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-error-banner" id="editFormError" hidden role="alert"></div>
+
+        <div class="form-group" id="editTokenGroup">
+          <label for="editTokenInput" id="editTokenLabel">GitHub Personal Access Token (PAT)</label>
+          <div class="token-input-row">
+            <input type="password" id="editTokenInput" placeholder="Enter your GitHub Personal Access Token" autocomplete="off" />
+            <button type="button" class="btn btn-secondary btn-sm" id="editVerifyTokenBtn">Verify Token</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="editSaveBtn">Save Bilingual Changes</button>
+          <button type="button" class="btn btn-secondary" id="editCancelBtn">Cancel</button>
         </div>
       </form>
     </div>

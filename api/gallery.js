@@ -155,6 +155,52 @@ async function readBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
+function validateBilingualMeta(body) {
+  const enTitle = String(body.enTitle || "").trim();
+  const urTitle = String(body.urTitle || "").trim();
+  const enDesc = String(body.enDesc || "").trim();
+  const urDesc = String(body.urDesc || "").trim();
+  const rawTagEn = String(body.tagEn || "").trim();
+  const rawTagUr = String(body.tagUr || "").trim();
+
+  if (!enTitle || !urTitle) {
+    return { valid: false, error: "Both English Title and Urdu Title are required." };
+  }
+  if (!enDesc || !urDesc) {
+    return { valid: false, error: "Both English Description and Urdu Description are required." };
+  }
+  if ((rawTagEn && !rawTagUr) || (!rawTagEn && rawTagUr)) {
+    return {
+      valid: false,
+      error: "Please enter both English and Urdu Category Tags (or leave both blank for default)."
+    };
+  }
+
+  return {
+    valid: true,
+    meta: {
+      enTitle,
+      urTitle,
+      enDesc,
+      urDesc,
+      tagEn: rawTagEn || "CEO Update",
+      tagUr: rawTagUr || "سی ای او اپڈیٹ"
+    }
+  };
+}
+
+function findGalleryRecord(list, target) {
+  const targetId = String(target.id || "").trim();
+  const targetSrc = String(target.src || "").trim();
+  const targetPath = String(target.path || "").trim();
+  return list.findIndex(
+    (item) =>
+      (targetId && item.id === targetId) ||
+      (targetSrc && item.src === targetSrc) ||
+      (targetPath && item.path === targetPath)
+  );
+}
+
 module.exports = async function handler(req, res) {
   const method = (req.method || "GET").toUpperCase();
   const urlObj = new URL(req.url || "/api/gallery", "http://localhost");
@@ -178,7 +224,7 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // All mutating operations (upload & delete) strictly require a valid GitHub token
+  // All mutating operations (upload, edit & delete) strictly require a valid GitHub token
   const auth = await validateGitHubToken(req);
   if (!auth.valid) {
     return sendJson(res, auth.status, { error: auth.error });
@@ -189,28 +235,36 @@ module.exports = async function handler(req, res) {
     try {
       const body = await readBody(req);
       const files = Array.isArray(body.files) ? body.files : [];
-      const title = String(body.title || "").trim();
-      const tag = String(body.tag || "").trim();
-      const desc = String(body.desc || "").trim();
-
       if (files.length === 0) {
         return sendJson(res, 400, { error: "Please select at least one image to upload." });
       }
+
+      const metaCheck = validateBilingualMeta(body);
+      if (!metaCheck.valid) {
+        return sendJson(res, 400, { error: metaCheck.error });
+      }
+      const meta = metaCheck.meta;
+
+      const cleanedFiles = files.map((f, idx) => {
+        const cleanBase64 = String(f.base64 || "").replace(/^data:[^;]+;base64,/, "").trim();
+        if (!cleanBase64) {
+          throw new Error(`Invalid image payload for file #${idx + 1}.`);
+        }
+        return {
+          name: f.name,
+          contentType: f.contentType,
+          cleanBase64
+        };
+      });
 
       const { items: currentList, sha: manifestSha } = await fetchGalleryJson(token);
       const newlyAdded = [];
       const baseTs = Date.now();
 
-      for (let i = 0; i < files.length; i += 1) {
-        const f = files[i];
-        const cleanBase64 = String(f.base64 || "").replace(/^data:[^;]+;base64,/, "").trim();
-        if (!cleanBase64) {
-          return sendJson(res, 400, { error: `Invalid image payload for file #${i + 1}.` });
-        }
-
+      for (let i = 0; i < cleanedFiles.length; i += 1) {
+        const f = cleanedFiles[i];
         const ext = resolveExtension(f.name, f.contentType);
-        const itemTitle = title || String(f.name || "Welfare Activity").replace(/\.[^.]+$/, "");
-        const slug = slugify(itemTitle);
+        const slug = slugify(meta.enTitle || f.name || "activity");
         const fileName = `${baseTs}-${i + 1}-${slug}.${ext}`;
         const repoPath = `${IMAGES_DIR}/${fileName}`;
 
@@ -219,7 +273,7 @@ module.exports = async function handler(req, res) {
           headers: getHeaders(token),
           body: JSON.stringify({
             message: `CEO gallery upload: ${fileName}`,
-            content: cleanBase64,
+            content: f.cleanBase64,
             branch: BRANCH
           })
         });
@@ -232,16 +286,18 @@ module.exports = async function handler(req, res) {
         }
 
         const id = `${baseTs}-${i + 1}-${Math.random().toString(36).slice(2, 7)}`;
+        const enItemTitle = cleanedFiles.length > 1 ? `${meta.enTitle} (${i + 1})` : meta.enTitle;
+        const urItemTitle = cleanedFiles.length > 1 ? `${meta.urTitle} (${i + 1})` : meta.urTitle;
         newlyAdded.push({
           id,
           path: repoPath,
           src: `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${repoPath}`,
-          tagEn: tag || "CEO Update",
-          tagUr: tag || "سی ای او اپڈیٹ",
-          enTitle: files.length > 1 && title ? `${title} (${i + 1})` : itemTitle,
-          urTitle: files.length > 1 && title ? `${title} (${i + 1})` : itemTitle,
-          enDesc: desc || "Welfare activity picture published by the CEO of Jaffria Welfare Organization.",
-          urDesc: desc || "جعفریہ ویلفیئر آرگنائزیشن کے سی ای او کی جانب سے شائع کردہ فلاحی سرگرمی کی تصویر۔",
+          tagEn: meta.tagEn,
+          tagUr: meta.tagUr,
+          enTitle: enItemTitle,
+          urTitle: urItemTitle,
+          enDesc: meta.enDesc,
+          urDesc: meta.urDesc,
           publishedAt: new Date().toISOString()
         });
       }
@@ -251,26 +307,64 @@ module.exports = async function handler(req, res) {
         token,
         updatedList,
         manifestSha,
-        `Publish ${newlyAdded.length} CEO activity photo(s)`
+        `Publish ${newlyAdded.length} bilingual CEO activity photo(s)`
       );
 
       return sendJson(res, 200, { ok: true, uploadedCount: newlyAdded.length, items: updatedList });
     } catch (err) {
-      return sendJson(res, 500, { error: err.message || "Unexpected upload error." });
+      return sendJson(res, 400, { error: err.message || "Unexpected upload error." });
+    }
+  }
+
+  if (method === "PUT" || method === "PATCH") {
+    try {
+      const body = await readBody(req);
+      const metaCheck = validateBilingualMeta(body);
+      if (!metaCheck.valid) {
+        return sendJson(res, 400, { error: metaCheck.error });
+      }
+      const meta = metaCheck.meta;
+
+      const { items: currentList, sha: manifestSha } = await fetchGalleryJson(token);
+      const matchIdx = findGalleryRecord(currentList, body);
+      if (matchIdx === -1) {
+        return sendJson(res, 404, { error: "Selected gallery record was not found." });
+      }
+
+      const existing = currentList[matchIdx];
+      const updatedItem = {
+        ...existing,
+        tagEn: meta.tagEn,
+        tagUr: meta.tagUr,
+        enTitle: meta.enTitle,
+        urTitle: meta.urTitle,
+        enDesc: meta.enDesc,
+        urDesc: meta.urDesc,
+        updatedAt: new Date().toISOString()
+      };
+
+      const updatedList = currentList.map((item, idx) => (idx === matchIdx ? updatedItem : item));
+      await saveGalleryJson(
+        token,
+        updatedList,
+        manifestSha,
+        `Update bilingual details: ${updatedItem.enTitle}`
+      );
+
+      return sendJson(res, 200, { ok: true, item: updatedItem, items: updatedList });
+    } catch (err) {
+      return sendJson(res, 500, { error: err.message || "Unexpected update error." });
     }
   }
 
   if (method === "DELETE") {
     try {
       const body = await readBody(req);
-      const targetId = String(body.id || "").trim();
-      const targetSrc = String(body.src || "").trim();
       let targetPath = String(body.path || "").trim();
 
       const { items: currentList, sha: manifestSha } = await fetchGalleryJson(token);
-      const matched = currentList.find(
-        (item) => (targetId && item.id === targetId) || (targetSrc && item.src === targetSrc) || (targetPath && item.path === targetPath)
-      );
+      const matchIdx = findGalleryRecord(currentList, body);
+      const matched = matchIdx !== -1 ? currentList[matchIdx] : null;
 
       if (!matched) {
         return sendJson(res, 404, { error: "Selected image was not found in the gallery." });
