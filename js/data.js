@@ -31,9 +31,9 @@ window.JWO_DATA = {
       },
       {
         holder: "SYED SAMAR ABBAS ZAIDI",
-        bank: "EASYPESA",
+        bank: "EASYPAISA",
         account: "03192626926"
-      },
+      }
     ],
     images: {
       logo: "assets/images/logo.jpeg",
@@ -205,7 +205,7 @@ window.JWO_DATA = {
           { value: "9 ستون", label: "اغراض و مقاصد" },
           { value: "10 + 17", label: "کور کمیٹی اور نظارَت" },
           { value: "100%", label: "رسید کے ساتھ شفاف حساب" },
-          { value: "70 اراکین", label: "تنظیم کے کل اراکین" }
+          { value: "71 اراکین", label: "تنظیم کے کل اراکین" }
         ]
       },
       donateModal: {
