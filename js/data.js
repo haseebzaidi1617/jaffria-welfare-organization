@@ -28,7 +28,12 @@ window.JWO_DATA = {
         holder: "SYED AHSAN ALI",
         bank: "ASKARI BANK",
         account: "00260210118313"
-      }
+      },
+      {
+        holder: "SYED SAMAR ABBAS ZAIDI",
+        bank: "EASYPESA",
+        account: "03192626926"
+      },
     ],
     images: {
       logo: "assets/images/logo.jpeg",
@@ -80,7 +85,7 @@ window.JWO_DATA = {
           { value: "9", label: "Core Welfare Pillars" },
           { value: "10 + 17", label: "Core Committee & Nizarat" },
           { value: "100%", label: "Receipt-Based Transparency" },
-          { value: "70 Members", label: "Total Organization Members" }
+          { value: "71 Members", label: "Total Organization Members" }
         ]
       },
       donateModal: {
