@@ -31,6 +31,7 @@
     history: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
     users: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     activity: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+    image: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
     "check-circle": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
     compass: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
     "book-open": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
@@ -425,7 +426,13 @@
     document.getElementById("announcementsSubtitle").textContent = t.sections.announcementsSubtitle;
     renderMediaGrid("announcementsGrid", DATA.announcements, "badge", false);
 
-    // 3. CEO Activities Gallery Grid (Shared across all visitors; management actions hidden for visitors)
+    if (document.getElementById("donateModal").classList.contains("open")) {
+      renderDonateModal();
+    }
+  }
+
+  function renderGallery() {
+    const t = DATA.ui[state.lang];
     document.getElementById("ceoGalleryTitle").textContent = t.sections.ceoGalleryTitle;
     document.getElementById("ceoGallerySubtitle").textContent = t.sections.ceoGallerySubtitle;
     const ceoAddBtn = document.getElementById("ceoAddPhotoBtn");
@@ -440,10 +447,6 @@
       ceoGrid.appendChild(el("div", "gallery-empty-state", t.sections.ceoGalleryEmpty));
     } else {
       renderMediaGrid("ceoGalleryGrid", combinedCeo, "tag", state.isAdminAuthenticated);
-    }
-
-    if (document.getElementById("donateModal").classList.contains("open")) {
-      renderDonateModal();
     }
   }
 
@@ -1124,6 +1127,7 @@
   function renderAll() {
     renderHeaderAndTabs();
     renderOverview();
+    renderGallery();
     renderAdministration();
     renderHistory();
     renderTeam();
@@ -1297,6 +1301,7 @@
       state.isAdminAuthenticated = Boolean(data.authenticated);
       state.adminUser = data.authenticated ? data.user || { login: "admin" } : null;
       renderOverview();
+      renderGallery();
       renderAdministration();
       return state.isAdminAuthenticated;
     } catch {
@@ -1337,6 +1342,7 @@
     state.isAdminAuthenticated = true;
     state.adminUser = data.user || { login: "admin" };
     renderOverview();
+    renderGallery();
     renderAdministration();
     return { ok: true, user: state.adminUser };
   }
@@ -1356,6 +1362,7 @@
     state.adminUser = null;
     closeAllModalsDOM();
     renderOverview();
+    renderGallery();
     renderAdministration();
     showToast(state.lang === "ur" ? "کامیابی سے لاگ آؤٹ ہو گیا۔" : "Logged out securely.");
   }
@@ -1366,6 +1373,7 @@
       state.adminUser = null;
       closeAllModalsDOM();
       renderOverview();
+      renderGallery();
       renderAdministration();
     }
   }
@@ -1378,7 +1386,7 @@
           const data = await apiRes.json();
           if (Array.isArray(data.items)) {
             state.remoteCeoGallery = data.items;
-            renderOverview();
+            renderGallery();
             renderAdministration();
             return;
           }
@@ -1400,7 +1408,7 @@
         const list = await res.json();
         if (Array.isArray(list)) {
           state.remoteCeoGallery = list;
-          renderOverview();
+          renderGallery();
           renderAdministration();
           return;
         }
@@ -2070,7 +2078,7 @@
         } else {
           await loadSharedCeoGallery();
         }
-        renderOverview();
+        renderGallery();
         renderAdministration();
         closeCeoUploadModal();
         document.getElementById("ceoUploadForm").reset();
@@ -2115,7 +2123,7 @@
         } else {
           await loadSharedCeoGallery();
         }
-        renderOverview();
+        renderGallery();
         renderAdministration();
         closeCeoEditModal();
         showToast(
@@ -2171,7 +2179,7 @@
         if (Array.isArray(data.items)) {
           state.remoteCeoGallery = data.items;
         }
-        renderOverview();
+        renderGallery();
         renderAdministration();
         closeDeleteConfirmModal();
         showToast(state.lang === "ur" ? "تصویر کامیابی سے حذف کر دی گئی!" : "Image deleted successfully!");
