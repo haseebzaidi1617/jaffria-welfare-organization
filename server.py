@@ -8,10 +8,13 @@ Usage:
 """
 
 import base64
+import hashlib
+import hmac
 import http.server
 import json
 import os
 import re
+import secrets
 import socketserver
 import time
 import urllib.error
@@ -73,35 +76,104 @@ def github_request(url, method="GET", token=None, payload=None):
         return 502, {"message": f"Unable to reach GitHub API: {e.reason}"}
 
 
-def get_request_token(req_headers=None):
-    env_token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if env_token:
-        return env_token, "server"
-    if req_headers:
-        user_token = (req_headers.get("X-GitHub-Token") or "").strip()
-        if user_token:
-            return user_token, "user"
-    return "", "none"
+COOKIE_NAME = "jwo_admin_session"
+SESSION_TTL_SEC = 8 * 60 * 60
 
 
-def validate_github_token(req_headers=None):
-    token, source = get_request_token(req_headers)
-    if not token:
-        return False, 401, "GitHub token is required. Enter your GitHub Personal Access Token below or configure GITHUB_TOKEN on the server.", source
+def _session_key():
+    secret = (
+        os.environ.get("SESSION_SECRET", "").strip()
+        or os.environ.get("GITHUB_TOKEN", "").strip()
+        or f"jwo-session:{OWNER}/{REPO}:{BRANCH}"
+    )
+    return hashlib.sha256(secret.encode("utf-8")).digest()
 
-    status, info = github_request(f"https://api.github.com/repos/{OWNER}/{REPO}", token=token)
+
+def seal_session(payload):
+    key = _session_key()
+    raw = json.dumps(payload).encode("utf-8")
+    nonce = secrets.token_bytes(16)
+    stream = hashlib.sha256(key + nonce).digest()
+    encrypted = bytes(b ^ stream[i % len(stream)] if i < len(stream) else b ^ hashlib.sha256(key + nonce + (i // 32).to_bytes(4, "big")).digest()[i % 32] for i, b in enumerate(raw))
+    mac = hmac.new(key, nonce + encrypted, hashlib.sha256).digest()
+    return ".".join(base64.urlsafe_b64encode(p).decode("ascii").rstrip("=") for p in (nonce, mac, encrypted))
+
+
+def unseal_session(cookie_val):
+    if not cookie_val or "." not in cookie_val:
+        return None
+    parts = cookie_val.split(".")
+    if len(parts) != 3:
+        return None
+    try:
+        def b64d(s):
+            return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+
+        nonce, mac, encrypted = b64d(parts[0]), b64d(parts[1]), b64d(parts[2])
+        key = _session_key()
+        expected_mac = hmac.new(key, nonce + encrypted, hashlib.sha256).digest()
+        if not hmac.compare_digest(mac, expected_mac):
+            return None
+        decrypted = bytes(
+            b ^ hashlib.sha256(key + nonce + ((i // 32).to_bytes(4, "big") if i >= 32 else b"")).digest()[i % 32]
+            for i, b in enumerate(encrypted)
+        )
+        parsed = json.loads(decrypted.decode("utf-8"))
+        if not parsed or not parsed.get("token") or parsed.get("exp", 0) <= time.time():
+            return None
+        return parsed
+    except Exception:
+        return None
+
+
+def parse_cookies(headers):
+    raw = headers.get("Cookie") or ""
+    out = {}
+    for part in raw.split(";"):
+        if "=" not in part:
+            continue
+        k, v = part.split("=", 1)
+        k = k.strip()
+        if k:
+            out[k] = urllib.parse.unquote(v.strip())
+    return out
+
+
+def verify_github_token_with_repo(token):
+    clean_token = str(token or "").strip()
+    if not clean_token:
+        return False, 401, "GitHub Personal Access Token is required.", None
+
+    status, info = github_request(f"https://api.github.com/repos/{OWNER}/{REPO}", token=clean_token)
     if status == 401:
-        return False, 401, "GitHub token is invalid or expired.", source
+        return False, 401, "GitHub token is invalid or expired.", None
     if status == 403:
-        return False, 403, "GitHub token lacks permission or API rate limit exceeded.", source
+        return False, 403, "GitHub token lacks permission or API rate limit exceeded.", None
     if status != 200:
-        return False, status, info.get("message") or f"GitHub verification failed ({status}).", source
+        return False, status, info.get("message") or f"GitHub verification failed ({status}).", None
 
     perms = info.get("permissions") or {}
-    if perms.get("push") is False:
-        return False, 403, "GitHub token does not have write/push permission for this repository.", source
+    if perms.get("push") is not True:
+        return False, 403, "GitHub token does not have write/push permission for this repository.", None
 
-    return True, 200, token, source
+    user = {"login": "admin", "avatarUrl": ""}
+    u_status, u_info = github_request("https://api.github.com/user", token=clean_token)
+    if u_status == 200 and isinstance(u_info, dict):
+        user = {"login": u_info.get("login") or "admin", "avatarUrl": u_info.get("avatar_url") or ""}
+
+    return True, 200, clean_token, user
+
+
+def require_admin_session(headers):
+    cookies = parse_cookies(headers)
+    raw = cookies.get(COOKIE_NAME)
+    session = unseal_session(raw)
+    if not session:
+        return False, 401, "Unauthorized. Admin authentication is required.", None, bool(raw)
+    ok, status, token_or_err, user = verify_github_token_with_repo(session.get("token"))
+    if not ok:
+        return False, status, token_or_err, None, True
+    return True, 200, token_or_err, user or session.get("user"), True
 
 
 def fetch_gallery_json(token=None):
@@ -198,14 +270,24 @@ def find_gallery_index(items, target):
 
 
 class AppHandler(http.server.SimpleHTTPRequestHandler):
-    def send_json(self, status, payload):
+    def send_json(self, status, payload, extra_headers=None):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
+        if extra_headers:
+            for k, v in extra_headers.items():
+                self.send_header(k, v)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def _session_cookie_header(self, val, max_age=SESSION_TTL_SEC):
+        encoded = urllib.parse.quote(val, safe="")
+        return f"{COOKIE_NAME}={encoded}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}"
+
+    def _clear_cookie_headers(self):
+        return {"Set-Cookie": f"{COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0"}
 
     def read_json_body(self):
         length = int(self.headers.get("Content-Length", "0"))
@@ -214,16 +296,23 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/api/auth":
+            ok, _, _, user, has_cookie = require_admin_session(self.headers)
+            if not ok:
+                headers = self._clear_cookie_headers() if has_cookie else None
+                return self.send_json(200, {"authenticated": False}, headers)
+            return self.send_json(200, {"authenticated": True, "user": user})
+
         if parsed.path != "/api/gallery":
             return super().do_GET()
 
         qs = urllib.parse.parse_qs(parsed.query)
         action = (qs.get("action") or [None])[0]
         if action == "validate":
-            valid, status, detail, source = validate_github_token(self.headers)
-            if not valid:
+            ok, status, detail, user, _ = require_admin_session(self.headers)
+            if not ok:
                 return self.send_json(status, {"valid": False, "error": detail})
-            return self.send_json(200, {"valid": True, "source": source})
+            return self.send_json(200, {"valid": True, "user": user})
 
         try:
             token = os.environ.get("GITHUB_TOKEN", "").strip() or None
@@ -233,11 +322,28 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             return self.send_json(502, {"error": str(exc)})
 
     def do_POST(self):
-        if urllib.parse.urlparse(self.path).path != "/api/gallery":
+        path = urllib.parse.urlparse(self.path).path
+        if path == "/api/auth":
+            try:
+                body = self.read_json_body()
+                if body.get("action") == "logout":
+                    return self.send_json(200, {"authenticated": False, "loggedOut": True}, self._clear_cookie_headers())
+                token = str(body.get("token") or "").strip()
+                if not token:
+                    return self.send_json(400, {"authenticated": False, "error": "GitHub Personal Access Token is required."}, self._clear_cookie_headers())
+                ok, status, token_or_err, user = verify_github_token_with_repo(token)
+                if not ok:
+                    return self.send_json(status, {"authenticated": False, "error": token_or_err}, self._clear_cookie_headers())
+                sealed = seal_session({"token": token_or_err, "user": user, "exp": time.time() + SESSION_TTL_SEC})
+                return self.send_json(200, {"authenticated": True, "user": user}, {"Set-Cookie": self._session_cookie_header(sealed)})
+            except Exception as exc:
+                return self.send_json(400, {"authenticated": False, "error": str(exc)})
+
+        if path != "/api/gallery":
             return self.send_json(404, {"error": "Not found"})
 
-        valid, status, token_or_err, _ = validate_github_token(self.headers)
-        if not valid:
+        ok, status, token_or_err, _, _ = require_admin_session(self.headers)
+        if not ok:
             return self.send_json(status, {"error": token_or_err})
         token = token_or_err
 
@@ -316,8 +422,8 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         if urllib.parse.urlparse(self.path).path != "/api/gallery":
             return self.send_json(404, {"error": "Not found"})
 
-        valid, status, token_or_err, _ = validate_github_token(self.headers)
-        if not valid:
+        ok, status, token_or_err, _, _ = require_admin_session(self.headers)
+        if not ok:
             return self.send_json(status, {"error": token_or_err})
         token = token_or_err
 
@@ -357,11 +463,14 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         return self._handle_update()
 
     def do_DELETE(self):
-        if urllib.parse.urlparse(self.path).path != "/api/gallery":
+        path = urllib.parse.urlparse(self.path).path
+        if path == "/api/auth":
+            return self.send_json(200, {"authenticated": False, "loggedOut": True}, self._clear_cookie_headers())
+        if path != "/api/gallery":
             return self.send_json(404, {"error": "Not found"})
 
-        valid, status, token_or_err, _ = validate_github_token(self.headers)
-        if not valid:
+        ok, status, token_or_err, _, _ = require_admin_session(self.headers)
+        if not ok:
             return self.send_json(status, {"error": token_or_err})
         token = token_or_err
 

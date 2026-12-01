@@ -13,13 +13,16 @@
     lang: localStorage.getItem("jwo_lang") || "en",
     theme: localStorage.getItem("jwo_theme") || "light",
     activeTab: "overview",
+    overviewSubView: "main",
     calcMembers: 50,
     calcTier: 500,
     principleCat: "twentyFour",
     khidmatSubTab: "all",
     khidmatNarrator: "all",
     allArticlesOpen: true,
-    remoteCeoGallery: []
+    remoteCeoGallery: [],
+    isAdminAuthenticated: false,
+    adminUser: null
   };
 
   // Inline SVG Icons Library (crisp, zero external dependency)
@@ -142,6 +145,11 @@
     const validTab = DATA.ui.en.tabs.some((t) => t.id === input.tab);
     const tab = validTab ? input.tab : "overview";
 
+    let overviewSubView = "main";
+    if (tab === "overview" && input.overviewSubView === "administration") {
+      overviewSubView = "administration";
+    }
+
     let principleCat = "twentyFour";
     let khidmatSubTab = "all";
     let khidmatNarrator = "all";
@@ -159,6 +167,7 @@
     return {
       jwoRoute: true,
       tab,
+      overviewSubView,
       principleCat,
       khidmatSubTab,
       khidmatNarrator,
@@ -169,6 +178,7 @@
   function getCurrentRoute() {
     return normalizeRoute({
       tab: state.activeTab,
+      overviewSubView: state.overviewSubView,
       principleCat: state.principleCat,
       khidmatSubTab: state.khidmatSubTab,
       khidmatNarrator: state.khidmatNarrator
@@ -176,11 +186,14 @@
   }
 
   function routeKey(r) {
-    return `${r.tab}|${r.principleCat}|${r.khidmatSubTab}|${r.khidmatNarrator}`;
+    return `${r.tab}|${r.overviewSubView}|${r.principleCat}|${r.khidmatSubTab}|${r.khidmatNarrator}`;
   }
 
   function buildHash(route) {
     const r = normalizeRoute(route);
+    if (r.tab === "overview") {
+      return r.overviewSubView === "administration" ? "#overview/administration" : "#overview";
+    }
     if (r.tab !== "principles") return `#${r.tab}`;
     if (r.principleCat === "twentyFour") return "#principles";
     if (r.principleCat !== "khidmatEKhalq") return `#principles/${r.principleCat}`;
@@ -195,6 +208,7 @@
     const parts = cleaned.split("/").filter(Boolean);
     return normalizeRoute({
       tab: parts[0],
+      overviewSubView: parts[0] === "overview" && parts[1] === "administration" ? "administration" : "main",
       principleCat: parts[1],
       khidmatSubTab: parts[2],
       khidmatNarrator: parts[3]
@@ -204,21 +218,27 @@
   function applyRouteToUI(route, options = {}) {
     const r = normalizeRoute(route);
     state.activeTab = r.tab;
+    state.overviewSubView = r.overviewSubView;
     state.principleCat = r.principleCat;
     state.khidmatSubTab = r.khidmatSubTab;
     state.khidmatNarrator = r.khidmatNarrator;
 
+    const isAdminRoute = r.tab === "overview" && r.overviewSubView === "administration";
+    const activePanelId = isAdminRoute ? "panel-administration" : `panel-${r.tab}`;
+
     document.querySelectorAll(".tab-btn").forEach((btn) => {
-      const isActive = btn.dataset.tabId === r.tab;
+      const isActive = btn.dataset.tabId === r.tab && !isAdminRoute;
       btn.classList.toggle("active", isActive);
       btn.setAttribute("aria-selected", String(isActive));
     });
 
     document.querySelectorAll(".tab-panel").forEach((panel) => {
-      panel.classList.toggle("active", panel.id === `panel-${r.tab}`);
+      panel.classList.toggle("active", panel.id === activePanelId);
     });
 
-    if (r.tab === "principles") {
+    if (isAdminRoute) {
+      renderAdministration();
+    } else if (r.tab === "principles") {
       renderPrinciples();
     }
 
@@ -253,7 +273,7 @@
   }
 
   function switchTab(tabId) {
-    navigateTo({ tab: tabId }, { scroll: true });
+    navigateTo({ tab: tabId, overviewSubView: "main" }, { scroll: true });
   }
 
   /* ============================================================
@@ -405,21 +425,77 @@
     document.getElementById("announcementsSubtitle").textContent = t.sections.announcementsSubtitle;
     renderMediaGrid("announcementsGrid", DATA.announcements, "badge", false);
 
-    // 3. CEO Activities Gallery Grid (Shared across all visitors)
+    // 3. CEO Activities Gallery Grid (Shared across all visitors; management actions hidden for visitors)
     document.getElementById("ceoGalleryTitle").textContent = t.sections.ceoGalleryTitle;
     document.getElementById("ceoGallerySubtitle").textContent = t.sections.ceoGallerySubtitle;
-    document.getElementById("ceoAddPhotoBtn").textContent = t.sections.ceoAddPhotoBtn;
+    const ceoAddBtn = document.getElementById("ceoAddPhotoBtn");
+    if (ceoAddBtn) {
+      ceoAddBtn.textContent = t.sections.ceoAddPhotoBtn;
+      ceoAddBtn.hidden = !state.isAdminAuthenticated;
+    }
     const combinedCeo = [...state.remoteCeoGallery, ...DATA.ceoGallery];
     if (combinedCeo.length === 0) {
       const ceoGrid = document.getElementById("ceoGalleryGrid");
       ceoGrid.innerHTML = "";
       ceoGrid.appendChild(el("div", "gallery-empty-state", t.sections.ceoGalleryEmpty));
     } else {
-      renderMediaGrid("ceoGalleryGrid", combinedCeo, "tag", true);
+      renderMediaGrid("ceoGalleryGrid", combinedCeo, "tag", state.isAdminAuthenticated);
     }
 
     if (document.getElementById("donateModal").classList.contains("open")) {
       renderDonateModal();
+    }
+  }
+
+  function renderAdministration() {
+    const t = DATA.ui[state.lang];
+    const isUr = state.lang === "ur";
+    const loginView = document.getElementById("adminLoginView");
+    const dashboardView = document.getElementById("adminDashboardView");
+    if (!loginView || !dashboardView) return;
+
+    const isAuthed = Boolean(state.isAdminAuthenticated);
+    loginView.hidden = isAuthed;
+    dashboardView.hidden = !isAuthed;
+
+    if (!isAuthed) {
+      document.getElementById("adminRestrictedBadge").textContent = isUr ? "محدود رسائی" : "Restricted Access";
+      document.getElementById("adminPageTitle").textContent = isUr ? "ایڈمنسٹریشن لاگ ان" : "Administration Login";
+      document.getElementById("adminPageSubtitle").textContent = isUr
+        ? "صرف مجاز جعفریہ ویلفیئر آرگنائزیشن منتظمین کے لیے۔ فوٹو گیلری منظم کرنے کے لیے اپنا گٹ ہب پرسنل ایکسس ٹوکن (PAT) درج کریں۔"
+        : "Authorized Jaffria Welfare Organization administrators only. Sign in with your GitHub Personal Access Token (PAT) to manage gallery photos.";
+      document.getElementById("adminTokenLabel").textContent = isUr
+        ? "گٹ ہب پرسنل ایکسس ٹوکن (PAT)"
+        : "GitHub Personal Access Token (PAT)";
+      document.getElementById("adminTokenInput").placeholder = isUr
+        ? "اپنا گٹ ہب پرسنل ایکسس ٹوکن درج کریں"
+        : "Enter your GitHub Personal Access Token";
+      document.getElementById("adminLoginBtn").textContent = isUr ? "تصدیق کریں اور لاگ ان ہوں" : "Verify & Sign In";
+      document.getElementById("adminBackHomeBtn").textContent = isUr ? "عوامی ویب سائٹ پر واپس جائیں" : "Back to Public Website";
+      return;
+    }
+
+    const adminLoginName = (state.adminUser && state.adminUser.login) || "admin";
+    document.getElementById("adminSessionBadge").textContent = isUr
+      ? `تصدیق شدہ سیشن (@${adminLoginName})`
+      : `Authenticated Session (@${adminLoginName})`;
+    document.getElementById("adminDashboardTitle").textContent = isUr
+      ? "ایڈمنسٹریشن — فوٹو گیلری مینجمنٹ"
+      : "Administration — Photo Gallery Management";
+    document.getElementById("adminDashboardSubtitle").textContent = isUr
+      ? "تمام دو لسانی تصاویر اپلوڈ، ترمیم یا حذف کریں۔ تمام تبدیلیاں سرور پر محفوظ طریقے سے تصدیق کی جاتی ہیں۔"
+      : "Upload new photos, edit bilingual titles/descriptions, or delete existing photos. All actions are server-verified.";
+    document.getElementById("adminUploadPhotoBtn").textContent = isUr ? "نئی تصاویر اپلوڈ کریں" : "Upload New Photo(s)";
+    document.getElementById("adminViewSiteBtn").textContent = isUr ? "عوامی ویب سائٹ دیکھیں" : "View Public Website";
+    document.getElementById("adminLogoutBtn").textContent = isUr ? "لاگ آؤٹ" : "Logout";
+
+    const combinedCeo = [...state.remoteCeoGallery, ...DATA.ceoGallery];
+    const adminGrid = document.getElementById("adminGalleryGrid");
+    if (combinedCeo.length === 0) {
+      adminGrid.innerHTML = "";
+      adminGrid.appendChild(el("div", "gallery-empty-state", t.sections.ceoGalleryEmpty));
+    } else {
+      renderMediaGrid("adminGalleryGrid", combinedCeo, "tag", true);
     }
   }
 
@@ -1048,6 +1124,7 @@
   function renderAll() {
     renderHeaderAndTabs();
     renderOverview();
+    renderAdministration();
     renderHistory();
     renderTeam();
     renderCurrent();
@@ -1195,11 +1272,103 @@
   }
 
   /* ============================================================
-     CEO Activities Gallery: Secure Backend API Integration
+     CEO Activities Gallery: Secure Server-Side Session Auth
      ============================================================ */
   let pendingDeleteItem = null;
   let pendingEditItem = null;
-  let sessionToken = "";
+
+  async function checkAdminSession() {
+    if (window.location.protocol === "file:") {
+      state.isAdminAuthenticated = false;
+      state.adminUser = null;
+      return false;
+    }
+    try {
+      const res = await fetch(`/api/auth?t=${Date.now()}`, {
+        cache: "no-store",
+        credentials: "same-origin"
+      });
+      if (!res.ok) {
+        state.isAdminAuthenticated = false;
+        state.adminUser = null;
+        return false;
+      }
+      const data = await res.json();
+      state.isAdminAuthenticated = Boolean(data.authenticated);
+      state.adminUser = data.authenticated ? data.user || { login: "admin" } : null;
+      renderOverview();
+      renderAdministration();
+      return state.isAdminAuthenticated;
+    } catch {
+      state.isAdminAuthenticated = false;
+      state.adminUser = null;
+      return false;
+    }
+  }
+
+  async function adminLoginWithToken(token) {
+    const isUr = state.lang === "ur";
+    if (window.location.protocol === "file:") {
+      return {
+        ok: false,
+        error: isUr
+          ? "لاگ ان کے لیے محفوظ بیک اینڈ سرور (/api/auth) درکار ہے۔"
+          : "Secure backend server (/api/auth) is required for authentication."
+      };
+    }
+
+    const res = await fetch("/api/auth", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: String(token || "").trim() })
+    });
+    const contentType = res.headers.get("content-type") || "";
+    const data = contentType.includes("application/json") ? await res.json() : {};
+    if (!res.ok || !data.authenticated) {
+      state.isAdminAuthenticated = false;
+      state.adminUser = null;
+      return {
+        ok: false,
+        error: data.error || (isUr ? "گٹ ہب ٹوکن غلط یا غیر مجاز ہے۔" : "Invalid or unauthorized GitHub token.")
+      };
+    }
+
+    state.isAdminAuthenticated = true;
+    state.adminUser = data.user || { login: "admin" };
+    renderOverview();
+    renderAdministration();
+    return { ok: true, user: state.adminUser };
+  }
+
+  async function adminLogout() {
+    try {
+      await fetch("/api/auth", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "logout" })
+      });
+    } catch {
+      // Clear local state regardless
+    }
+    state.isAdminAuthenticated = false;
+    state.adminUser = null;
+    closeAllModalsDOM();
+    renderOverview();
+    renderAdministration();
+    showToast(state.lang === "ur" ? "کامیابی سے لاگ آؤٹ ہو گیا۔" : "Logged out securely.");
+  }
+
+  function handleUnauthorizedResponse(resStatus) {
+    if (resStatus === 401 || resStatus === 403) {
+      state.isAdminAuthenticated = false;
+      state.adminUser = null;
+      closeAllModalsDOM();
+      renderOverview();
+      renderAdministration();
+    }
+  }
 
   async function loadSharedCeoGallery() {
     if (window.location.protocol !== "file:") {
@@ -1210,6 +1379,7 @@
           if (Array.isArray(data.items)) {
             state.remoteCeoGallery = data.items;
             renderOverview();
+            renderAdministration();
             return;
           }
         }
@@ -1231,6 +1401,7 @@
         if (Array.isArray(list)) {
           state.remoteCeoGallery = list;
           renderOverview();
+          renderAdministration();
           return;
         }
       } catch {
@@ -1239,15 +1410,13 @@
     }
   }
 
-  async function validateBackendToken(bannerEl, actionBtn, tokenGroupEl, tokenInputEl) {
+  async function validateBackendToken(bannerEl, actionBtn) {
     const isUr = state.lang === "ur";
-    const enteredToken = (tokenInputEl && tokenInputEl.value.trim()) || sessionToken;
     bannerEl.className = "auth-status-banner";
-    bannerEl.textContent = isUr ? "گٹ ہب ٹوکن کی تصدیق ہو رہی ہے..." : "Validating GitHub token...";
+    bannerEl.textContent = isUr ? "ایڈمن سیشن کی تصدیق ہو رہی ہے..." : "Verifying admin session...";
     actionBtn.disabled = true;
 
     if (window.location.protocol === "file:") {
-      if (tokenGroupEl) tokenGroupEl.hidden = false;
       bannerEl.classList.add("is-error");
       bannerEl.textContent = isUr
         ? "تصویر اپلوڈ یا حذف کرنے کے لیے محفوظ بیک اینڈ سرور (/api/gallery) درکار ہے۔"
@@ -1256,10 +1425,9 @@
     }
 
     try {
-      const headers = enteredToken ? { "X-GitHub-Token": enteredToken } : {};
       const res = await fetch(`/api/gallery?action=validate&t=${Date.now()}`, {
         cache: "no-store",
-        headers
+        credentials: "same-origin"
       });
       const contentType = res.headers.get("content-type") || "";
       if (!contentType.includes("application/json")) {
@@ -1272,31 +1440,25 @@
 
       const data = await res.json();
       if (!res.ok || !data.valid) {
-        if (tokenGroupEl) tokenGroupEl.hidden = false;
-        const fallbackMsg = enteredToken
-          ? (isUr ? "درج کردہ گٹ ہب ٹوکن غلط یا زائد المیعاد ہے۔" : "GitHub token is invalid or expired.")
-          : (isUr
-              ? "اپلوڈ یا حذف کرنے کے لیے نیچے گٹ ہب پرسنل ایکسس ٹوکن (PAT) درج کر کے 'تصدیق کریں' دبائیں۔"
-              : "Enter your GitHub Personal Access Token (PAT) below and click Verify Token.");
-        throw new Error(enteredToken ? (data.error || fallbackMsg) : fallbackMsg);
+        handleUnauthorizedResponse(res.status);
+        throw new Error(
+          data.error ||
+            (isUr
+              ? "ایڈمن سیشن کی میعاد ختم ہو گئی ہے۔ براہِ کرم دوبارہ لاگ ان کریں۔"
+              : "Admin session expired. Please sign in again.")
+        );
       }
 
-      if (data.source === "server") {
-        if (tokenGroupEl) tokenGroupEl.hidden = true;
-      } else {
-        if (tokenGroupEl) tokenGroupEl.hidden = false;
-        sessionToken = enteredToken;
-      }
-
+      const loginName = (data.user && data.user.login) || (state.adminUser && state.adminUser.login) || "admin";
       bannerEl.classList.add("is-valid");
       bannerEl.textContent = isUr
-        ? "گٹ ہب ٹوکن کی تصدیق ہو گئی — آپ تصاویر شائع یا حذف کر سکتے ہیں۔"
-        : "GitHub token verified — authorized to upload or delete images.";
+        ? `ایڈمن تصدیق شدہ (@${loginName}) — آپ تصاویر شائع، ترمیم یا حذف کر سکتے ہیں۔`
+        : `Admin verified (@${loginName}) — authorized to upload, edit, or delete images.`;
       actionBtn.disabled = false;
-      return { valid: true, source: data.source };
+      return { valid: true };
     } catch (err) {
       bannerEl.classList.add("is-error");
-      bannerEl.textContent = err.message || "Token validation failed.";
+      bannerEl.textContent = err.message || "Session validation failed.";
       actionBtn.disabled = true;
       return { valid: false, error: bannerEl.textContent };
     }
@@ -1495,21 +1657,17 @@
   }
 
   function openCeoUploadModal() {
+    if (!state.isAdminAuthenticated) return;
     const modal = document.getElementById("ceoUploadModal");
     syncCeoUploadModalLabels();
     clearFormError(document.getElementById("ceoFormError"));
-
-    const tokenInput = document.getElementById("ceoTokenInput");
-    if (sessionToken && !tokenInput.value) tokenInput.value = sessionToken;
 
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     pushModalHistory("ceoUpload");
     validateBackendToken(
       document.getElementById("ceoAuthStatus"),
-      document.getElementById("ceoPublishBtn"),
-      document.getElementById("ceoTokenGroup"),
-      tokenInput
+      document.getElementById("ceoPublishBtn")
     );
   }
 
@@ -1518,6 +1676,7 @@
   }
 
   function openCeoEditModal(item) {
+    if (!state.isAdminAuthenticated) return;
     pendingEditItem = item;
     const modal = document.getElementById("ceoEditModal");
     syncCeoEditModalLabels();
@@ -1536,17 +1695,12 @@
     document.getElementById("editEnDescInput").value = item.enDesc || "";
     document.getElementById("editUrDescInput").value = item.urDesc || "";
 
-    const tokenInput = document.getElementById("editTokenInput");
-    if (sessionToken && !tokenInput.value) tokenInput.value = sessionToken;
-
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     pushModalHistory("ceoEdit");
     validateBackendToken(
       document.getElementById("editAuthStatus"),
-      document.getElementById("editSaveBtn"),
-      document.getElementById("editTokenGroup"),
-      tokenInput
+      document.getElementById("editSaveBtn")
     );
   }
 
@@ -1555,21 +1709,17 @@
   }
 
   function openDeleteConfirmModal(item) {
+    if (!state.isAdminAuthenticated) return;
     pendingDeleteItem = item;
     const modal = document.getElementById("deleteConfirmModal");
     syncDeleteConfirmModalLabels();
-
-    const tokenInput = document.getElementById("deleteTokenInput");
-    if (sessionToken && !tokenInput.value) tokenInput.value = sessionToken;
 
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     pushModalHistory("deleteConfirm");
     validateBackendToken(
       document.getElementById("deleteAuthStatus"),
-      document.getElementById("confirmDeleteBtn"),
-      document.getElementById("deleteTokenGroup"),
-      tokenInput
+      document.getElementById("confirmDeleteBtn")
     );
   }
 
@@ -1620,11 +1770,10 @@
   }
 
   async function uploadBatchToBackend(batch, bilingualMeta) {
-    const headers = { "Content-Type": "application/json" };
-    if (sessionToken) headers["X-GitHub-Token"] = sessionToken;
     const res = await fetch("/api/gallery", {
       method: "POST",
-      headers,
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         files: batch,
         enTitle: bilingualMeta.enTitle,
@@ -1638,17 +1787,17 @@
     const contentType = res.headers.get("content-type") || "";
     const data = contentType.includes("application/json") ? await res.json() : {};
     if (!res.ok) {
+      handleUnauthorizedResponse(res.status);
       throw new Error(data.error || `Upload failed (${res.status}).`);
     }
     return data;
   }
 
   async function updateRecordOnBackend(item, bilingualMeta) {
-    const headers = { "Content-Type": "application/json" };
-    if (sessionToken) headers["X-GitHub-Token"] = sessionToken;
     const res = await fetch("/api/gallery", {
       method: "PUT",
-      headers,
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         id: item.id || "",
         path: item.path || "",
@@ -1664,6 +1813,7 @@
     const contentType = res.headers.get("content-type") || "";
     const data = contentType.includes("application/json") ? await res.json() : {};
     if (!res.ok) {
+      handleUnauthorizedResponse(res.status);
       throw new Error(data.error || `Update failed (${res.status}).`);
     }
     return data;
@@ -1762,32 +1912,55 @@
       clearFormError(document.getElementById("editFormError"));
     });
 
-    document.getElementById("ceoVerifyTokenBtn").addEventListener("click", () => {
-      validateBackendToken(
-        document.getElementById("ceoAuthStatus"),
-        document.getElementById("ceoPublishBtn"),
-        document.getElementById("ceoTokenGroup"),
-        document.getElementById("ceoTokenInput")
-      );
+    // Administration Page (#overview/administration)
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const tokenInput = document.getElementById("adminTokenInput");
+      const errorEl = document.getElementById("adminLoginError");
+      const loginBtn = document.getElementById("adminLoginBtn");
+      clearFormError(errorEl);
+
+      const entered = tokenInput.value.trim();
+      if (!entered) {
+        showFormError(
+          errorEl,
+          state.lang === "ur"
+            ? "براہِ کرم اپنا گٹ ہب پرسنل ایکسس ٹوکن درج کریں۔"
+            : "Please enter your GitHub Personal Access Token.",
+          tokenInput
+        );
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = state.lang === "ur" ? "تصدیق ہو رہی ہے..." : "Verifying...";
+      try {
+        const result = await adminLoginWithToken(entered);
+        if (!result.ok) {
+          showFormError(errorEl, result.error, tokenInput);
+          return;
+        }
+        tokenInput.value = "";
+        clearFormError(errorEl);
+        showToast(
+          state.lang === "ur"
+            ? "ایڈمنسٹریشن لاگ ان کامیاب!"
+            : "Administration login successful!"
+        );
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = state.lang === "ur" ? "تصدیق کریں اور لاگ ان ہوں" : "Verify & Sign In";
+      }
     });
 
-    document.getElementById("editVerifyTokenBtn").addEventListener("click", () => {
-      validateBackendToken(
-        document.getElementById("editAuthStatus"),
-        document.getElementById("editSaveBtn"),
-        document.getElementById("editTokenGroup"),
-        document.getElementById("editTokenInput")
-      );
+    document.getElementById("adminBackHomeBtn").addEventListener("click", () => {
+      navigateTo({ tab: "overview", overviewSubView: "main" });
     });
-
-    document.getElementById("deleteVerifyTokenBtn").addEventListener("click", () => {
-      validateBackendToken(
-        document.getElementById("deleteAuthStatus"),
-        document.getElementById("confirmDeleteBtn"),
-        document.getElementById("deleteTokenGroup"),
-        document.getElementById("deleteTokenInput")
-      );
+    document.getElementById("adminViewSiteBtn").addEventListener("click", () => {
+      navigateTo({ tab: "overview", overviewSubView: "main" });
     });
+    document.getElementById("adminUploadPhotoBtn").addEventListener("click", openCeoUploadModal);
+    document.getElementById("adminLogoutBtn").addEventListener("click", adminLogout);
 
     const ceoFileInput = document.getElementById("ceoFileInput");
     ceoFileInput.addEventListener("change", async () => {
@@ -1827,8 +2000,6 @@
       const formErrorEl = document.getElementById("ceoFormError");
       const publishBtn = document.getElementById("ceoPublishBtn");
       const statusBanner = document.getElementById("ceoAuthStatus");
-      const tokenGroup = document.getElementById("ceoTokenGroup");
-      const tokenInput = document.getElementById("ceoTokenInput");
 
       if (files.length === 0) {
         showFormError(
@@ -1842,7 +2013,7 @@
       const bilingualMeta = validateAndReadBilingualForm("ceo", formErrorEl);
       if (!bilingualMeta) return;
 
-      const authCheck = await validateBackendToken(statusBanner, publishBtn, tokenGroup, tokenInput);
+      const authCheck = await validateBackendToken(statusBanner, publishBtn);
       if (!authCheck.valid) {
         showToast(authCheck.error);
         return;
@@ -1900,6 +2071,7 @@
           await loadSharedCeoGallery();
         }
         renderOverview();
+        renderAdministration();
         closeCeoUploadModal();
         document.getElementById("ceoUploadForm").reset();
         document.getElementById("ceoPreviewGrid").innerHTML = "";
@@ -1924,13 +2096,11 @@
       const formErrorEl = document.getElementById("editFormError");
       const saveBtn = document.getElementById("editSaveBtn");
       const statusBanner = document.getElementById("editAuthStatus");
-      const tokenGroup = document.getElementById("editTokenGroup");
-      const tokenInput = document.getElementById("editTokenInput");
 
       const bilingualMeta = validateAndReadBilingualForm("edit", formErrorEl);
       if (!bilingualMeta) return;
 
-      const authCheck = await validateBackendToken(statusBanner, saveBtn, tokenGroup, tokenInput);
+      const authCheck = await validateBackendToken(statusBanner, saveBtn);
       if (!authCheck.valid) {
         showToast(authCheck.error);
         return;
@@ -1946,6 +2116,7 @@
           await loadSharedCeoGallery();
         }
         renderOverview();
+        renderAdministration();
         closeCeoEditModal();
         showToast(
           state.lang === "ur"
@@ -1971,10 +2142,8 @@
       if (!pendingDeleteItem) return;
       const confirmBtn = document.getElementById("confirmDeleteBtn");
       const statusBanner = document.getElementById("deleteAuthStatus");
-      const tokenGroup = document.getElementById("deleteTokenGroup");
-      const tokenInput = document.getElementById("deleteTokenInput");
 
-      const authCheck = await validateBackendToken(statusBanner, confirmBtn, tokenGroup, tokenInput);
+      const authCheck = await validateBackendToken(statusBanner, confirmBtn);
       if (!authCheck.valid) {
         showToast(authCheck.error);
         return;
@@ -1983,11 +2152,10 @@
       confirmBtn.disabled = true;
       confirmBtn.textContent = state.lang === "ur" ? "حذف ہو رہا ہے..." : "Deleting...";
       try {
-        const headers = { "Content-Type": "application/json" };
-        if (sessionToken) headers["X-GitHub-Token"] = sessionToken;
         const res = await fetch("/api/gallery", {
           method: "DELETE",
-          headers,
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             id: pendingDeleteItem.id || "",
             path: pendingDeleteItem.path || "",
@@ -1997,12 +2165,14 @@
         const contentType = res.headers.get("content-type") || "";
         const data = contentType.includes("application/json") ? await res.json() : {};
         if (!res.ok) {
+          handleUnauthorizedResponse(res.status);
           throw new Error(data.error || `Delete failed (${res.status}).`);
         }
         if (Array.isArray(data.items)) {
           state.remoteCeoGallery = data.items;
         }
         renderOverview();
+        renderAdministration();
         closeDeleteConfirmModal();
         showToast(state.lang === "ur" ? "تصویر کامیابی سے حذف کر دی گئی!" : "Image deleted successfully!");
       } catch (err) {
@@ -2125,6 +2295,7 @@
   function init() {
     const initialRoute = parseHash(window.location.hash);
     state.activeTab = initialRoute.tab;
+    state.overviewSubView = initialRoute.overviewSubView;
     state.principleCat = initialRoute.principleCat;
     state.khidmatSubTab = initialRoute.khidmatSubTab;
     state.khidmatNarrator = initialRoute.khidmatNarrator;
@@ -2134,7 +2305,10 @@
     applyRouteToUI(initialRoute, { scroll: false });
 
     // Seed Home (#overview) underneath direct deep-links so Back navigates to Home instead of exiting
-    const isInternalDeepLink = initialRoute.tab !== "overview" || initialRoute.principleCat !== "twentyFour";
+    const isInternalDeepLink =
+      initialRoute.tab !== "overview" ||
+      initialRoute.overviewSubView === "administration" ||
+      initialRoute.principleCat !== "twentyFour";
     const alreadySeeded = Boolean(history.state && history.state.jwoRoute);
 
     if (isInternalDeepLink && !alreadySeeded) {
@@ -2147,6 +2321,7 @@
     }
 
     loadSharedCeoGallery();
+    checkAdminSession();
   }
 
   document.addEventListener("DOMContentLoaded", init);

@@ -173,10 +173,50 @@
             <p id="ceoGallerySubtitle"></p>
           </div>
           <div class="gallery-toolbar">
-            <button type="button" class="btn btn-secondary btn-sm" id="ceoAddPhotoBtn">Publish Activity Pictures (CEO)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ceoAddPhotoBtn" hidden>Publish Activity Pictures (CEO)</button>
           </div>
         </div>
         <div class="posters-grid three-col-grid" id="ceoGalleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- DEDICATED ADMINISTRATION VIEW (#overview/administration) -->
+    <section class="tab-panel" id="panel-administration" role="region" aria-labelledby="adminPageTitle">
+      <div class="admin-container" id="adminLoginView">
+        <div class="card admin-login-card">
+          <div class="admin-login-header">
+            <span class="card-badge" id="adminRestrictedBadge">Restricted Access</span>
+            <h2 id="adminPageTitle">Administration Login</h2>
+            <p id="adminPageSubtitle">Authorized Jaffria Welfare Organization administrators only. Sign in with your GitHub Personal Access Token (PAT) to manage gallery photos.</p>
+          </div>
+          <form id="adminLoginForm" novalidate>
+            <div class="form-group">
+              <label for="adminTokenInput" id="adminTokenLabel">GitHub Personal Access Token (PAT)</label>
+              <input type="password" id="adminTokenInput" placeholder="Enter your GitHub Personal Access Token" autocomplete="off" required />
+            </div>
+            <div class="form-error-banner" id="adminLoginError" hidden role="alert"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="adminLoginBtn">Verify &amp; Sign In</button>
+              <button type="button" class="btn btn-secondary" id="adminBackHomeBtn">Back to Public Website</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="admin-dashboard" id="adminDashboardView" hidden>
+        <div class="section-header gallery-header-row admin-dashboard-header">
+          <div>
+            <span class="card-badge" id="adminSessionBadge">Authenticated Session</span>
+            <h2 id="adminDashboardTitle">Administration — Photo Gallery Management</h2>
+            <p id="adminDashboardSubtitle">Upload, edit, or delete bilingual activity photos. Changes are securely verified on the server.</p>
+          </div>
+          <div class="gallery-toolbar admin-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="adminUploadPhotoBtn">Upload New Photo(s)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="adminViewSiteBtn">View Public Website</button>
+            <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn">Logout</button>
+          </div>
+        </div>
+        <div class="posters-grid three-col-grid" id="adminGalleryGrid"></div>
       </div>
     </section>
 
@@ -476,7 +516,7 @@
 
         <div class="form-error-banner" id="ceoFormError" hidden role="alert"></div>
 
-        <div class="form-group" id="ceoTokenGroup">
+        <div class="form-group" id="ceoTokenGroup" hidden>
           <label for="ceoTokenInput" id="ceoTokenLabel">GitHub Personal Access Token (PAT)</label>
           <div class="token-input-row">
             <input type="password" id="ceoTokenInput" placeholder="Enter your GitHub Personal Access Token" autocomplete="off" />
@@ -553,7 +593,7 @@
 
         <div class="form-error-banner" id="editFormError" hidden role="alert"></div>
 
-        <div class="form-group" id="editTokenGroup">
+        <div class="form-group" id="editTokenGroup" hidden>
           <label for="editTokenInput" id="editTokenLabel">GitHub Personal Access Token (PAT)</label>
           <div class="token-input-row">
             <input type="password" id="editTokenInput" placeholder="Enter your GitHub Personal Access Token" autocomplete="off" />
@@ -579,7 +619,7 @@
         <button type="button" class="donate-modal-close" id="deleteModalClose" aria-label="Close confirmation">&times;</button>
       </div>
       <div class="auth-status-banner" id="deleteAuthStatus">Checking server authentication...</div>
-      <div class="form-group" id="deleteTokenGroup">
+      <div class="form-group" id="deleteTokenGroup" hidden>
         <label for="deleteTokenInput" id="deleteTokenLabel">GitHub Personal Access Token (PAT)</label>
         <div class="token-input-row">
           <input type="password" id="deleteTokenInput" placeholder="Enter your GitHub Personal Access Token" autocomplete="off" />

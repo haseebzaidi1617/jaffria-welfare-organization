@@ -1,79 +1,22 @@
 /**
- * Secure Backend Endpoint for CEO Activities Gallery
- * Stores and accesses GITHUB_TOKEN strictly from server-side environment variables.
- * Supports:
- *   GET    /api/gallery?action=validate  -> validates server-side GITHUB_TOKEN
- *   GET    /api/gallery                  -> fetches shared gallery items
- *   POST   /api/gallery                  -> uploads one or multiple images to GitHub
- *   DELETE /api/gallery                  -> deletes an uploaded image from GitHub
+ * Secure Backend Endpoint for CEO Activities Gallery.
+ * Public GET /api/gallery returns read-only gallery items.
+ * All mutating operations (POST, PUT, PATCH, DELETE) and ?action=validate
+ * strictly require a valid, verified admin HttpOnly session cookie.
  */
 
-const OWNER = process.env.GITHUB_OWNER || "haseebzaidi1617";
-const REPO = process.env.GITHUB_REPO || "jaffria-welfare-organization";
-const BRANCH = process.env.GITHUB_BRANCH || "main";
+const {
+  OWNER,
+  REPO,
+  BRANCH,
+  sendJson,
+  getHeaders,
+  readBody,
+  requireAdminSession
+} = require("./_auth");
+
 const GALLERY_JSON_PATH = "data/ceo-gallery.json";
 const IMAGES_DIR = "assets/images/activities";
-
-function sendJson(res, status, payload) {
-  res.statusCode = status;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  res.end(JSON.stringify(payload));
-}
-
-function getHeaders(token) {
-  return {
-    Authorization: `Bearer ${token}`,
-    Accept: "application/vnd.github+json",
-    "Content-Type": "application/json",
-    "User-Agent": "Jaffria-Welfare-Org-App"
-  };
-}
-
-function getRequestToken(req) {
-  const envToken = (process.env.GITHUB_TOKEN || "").trim();
-  if (envToken) return { token: envToken, source: "server" };
-  const headerVal = req && req.headers ? req.headers["x-github-token"] : "";
-  const userToken = Array.isArray(headerVal) ? String(headerVal[0] || "").trim() : String(headerVal || "").trim();
-  if (userToken) return { token: userToken, source: "user" };
-  return { token: "", source: "none" };
-}
-
-async function validateGitHubToken(req) {
-  const { token, source } = getRequestToken(req);
-  if (!token) {
-    return {
-      valid: false,
-      status: 401,
-      error: "GitHub token is required. Enter your GitHub Personal Access Token below or configure GITHUB_TOKEN on the server."
-    };
-  }
-
-  try {
-    const resp = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`, {
-      headers: getHeaders(token)
-    });
-
-    if (resp.status === 401) {
-      return { valid: false, status: 401, error: "GitHub token is invalid or expired." };
-    }
-    if (resp.status === 403) {
-      return { valid: false, status: 403, error: "GitHub token lacks permission or API rate limit exceeded." };
-    }
-    if (!resp.ok) {
-      return { valid: false, status: resp.status, error: `GitHub verification failed (${resp.status}).` };
-    }
-
-    const repoInfo = await resp.json();
-    if (repoInfo.permissions && repoInfo.permissions.push === false) {
-      return { valid: false, status: 403, error: "GitHub token does not have write/push permission for this repository." };
-    }
-
-    return { valid: true, status: 200, token, source };
-  } catch (err) {
-    return { valid: false, status: 502, error: `Unable to reach GitHub API: ${err.message}` };
-  }
-}
 
 async function fetchGalleryJson(token) {
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${GALLERY_JSON_PATH}?ref=${BRANCH}`;
@@ -147,14 +90,6 @@ function slugify(text) {
   );
 }
 
-async function readBody(req) {
-  if (req.body && typeof req.body === "object") return req.body;
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const raw = Buffer.concat(chunks).toString("utf-8");
-  return raw ? JSON.parse(raw) : {};
-}
-
 function validateBilingualMeta(body) {
   const enTitle = String(body.enTitle || "").trim();
   const urTitle = String(body.urTitle || "").trim();
@@ -208,11 +143,11 @@ module.exports = async function handler(req, res) {
 
   if (method === "GET") {
     if (action === "validate") {
-      const auth = await validateGitHubToken(req);
+      const auth = await requireAdminSession(req);
       if (!auth.valid) {
         return sendJson(res, auth.status, { valid: false, error: auth.error });
       }
-      return sendJson(res, 200, { valid: true, source: auth.source });
+      return sendJson(res, 200, { valid: true, user: auth.user });
     }
 
     try {
@@ -224,8 +159,8 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // All mutating operations (upload, edit & delete) strictly require a valid GitHub token
-  const auth = await validateGitHubToken(req);
+  // All mutating operations (upload, edit & delete) strictly require a verified admin session
+  const auth = await requireAdminSession(req);
   if (!auth.valid) {
     return sendJson(res, auth.status, { error: auth.error });
   }
