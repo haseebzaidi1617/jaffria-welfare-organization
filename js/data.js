@@ -1140,6 +1140,15 @@ window.JWO_DATA = {
       urTitle: "کراکري کی خریداری اور ماہانہ اپیل",
       enDesc: "Alhamdulillah, community crockery has been purchased! Join our monthly Rs. 300 or Rs. 500 contribution drive.",
       urDesc: "الحمدللہ مومنین کے تعاون سے کراکری کا سامان خریدا جا چکا ہے — ماہانہ 300 یا 500 روپے سے اپنا حصہ ڈالیں۔"
+    },
+    {
+      src: "assets/images/announcement-first-aid.jpeg",
+      badgeEn: "Inaugural Announcement",
+      badgeUr: "افتتاحی اعلان",
+      enTitle: "Jafria Welfare First Aid Medical Center",
+      urTitle: "جعفریہ ویلفیئر فرسٹ ایڈ میڈیکل سینٹر",
+      enDesc: "Opening Sunday, 5 December at 2:00 PM (Location: Syed Samar Zaidi). Daily timings: 6:00 PM to 9:00 PM. Contact: Syed Samar Abbas Zaidi (0319-2626926).",
+      urDesc: "مومنین کی آسانی کے لیے میڈیکل فرسٹ ایڈ سینٹر کا افتتاح اتوار 5 دسمبر دوپہر 2 بجے (مقام: سید ثمر زیدی)۔ اوقات: شام 6 سے رات 9 بجے۔ رابطہ: سید ثمر عباس زیدی (0319-2626926)۔"
     }
   ],
 
