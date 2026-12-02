@@ -174,11 +174,36 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 400, { error: "Please select at least one image to upload." });
       }
 
-      const metaCheck = validateBilingualMeta(body);
-      if (!metaCheck.valid) {
-        return sendJson(res, 400, { error: metaCheck.error });
+      const requestedEventId = String(body.eventId || "").trim();
+      const { items: currentList, sha: manifestSha } = await fetchGalleryJson(token);
+
+      let eventMeta = null;
+      if (requestedEventId) {
+        const existingEventItem = currentList.find((item) => item.eventId === requestedEventId);
+        if (!existingEventItem) {
+          return sendJson(res, 404, { error: "Selected event album was not found." });
+        }
+        eventMeta = {
+          eventId: existingEventItem.eventId,
+          eventDate: String(existingEventItem.eventDate || "").trim() || new Date().toISOString().slice(0, 10),
+          enTitle: existingEventItem.eventEnTitle || existingEventItem.enTitle,
+          urTitle: existingEventItem.eventUrTitle || existingEventItem.urTitle,
+          enDesc: existingEventItem.eventEnDesc || existingEventItem.enDesc,
+          urDesc: existingEventItem.eventUrDesc || existingEventItem.urDesc,
+          tagEn: existingEventItem.tagEn || "CEO Update",
+          tagUr: existingEventItem.tagUr || "سی ای او اپڈیٹ"
+        };
+      } else {
+        const metaCheck = validateBilingualMeta(body);
+        if (!metaCheck.valid) {
+          return sendJson(res, 400, { error: metaCheck.error });
+        }
+        eventMeta = {
+          ...metaCheck.meta,
+          eventDate: String(body.eventDate || "").trim() || new Date().toISOString().slice(0, 10),
+          eventId: ""
+        };
       }
-      const meta = metaCheck.meta;
 
       const cleanedFiles = files.map((f, idx) => {
         const cleanBase64 = String(f.base64 || "").replace(/^data:[^;]+;base64,/, "").trim();
@@ -188,18 +213,20 @@ module.exports = async function handler(req, res) {
         return {
           name: f.name,
           contentType: f.contentType,
-          cleanBase64
+          cleanBase64,
+          captionEn: String(f.captionEn || "").trim(),
+          captionUr: String(f.captionUr || "").trim()
         };
       });
 
-      const { items: currentList, sha: manifestSha } = await fetchGalleryJson(token);
       const newlyAdded = [];
       const baseTs = Date.now();
+      const slug = slugify(eventMeta.enTitle || "activity");
+      const finalEventId = eventMeta.eventId || `evt-${baseTs}-${slug}`;
 
       for (let i = 0; i < cleanedFiles.length; i += 1) {
         const f = cleanedFiles[i];
         const ext = resolveExtension(f.name, f.contentType);
-        const slug = slugify(meta.enTitle || f.name || "activity");
         const fileName = `${baseTs}-${i + 1}-${slug}.${ext}`;
         const repoPath = `${IMAGES_DIR}/${fileName}`;
 
@@ -221,18 +248,26 @@ module.exports = async function handler(req, res) {
         }
 
         const id = `${baseTs}-${i + 1}-${Math.random().toString(36).slice(2, 7)}`;
-        const enItemTitle = cleanedFiles.length > 1 ? `${meta.enTitle} (${i + 1})` : meta.enTitle;
-        const urItemTitle = cleanedFiles.length > 1 ? `${meta.urTitle} (${i + 1})` : meta.urTitle;
+        const enItemTitle = f.captionEn || (cleanedFiles.length > 1 ? `${eventMeta.enTitle} (${i + 1})` : eventMeta.enTitle);
+        const urItemTitle = f.captionUr || (cleanedFiles.length > 1 ? `${eventMeta.urTitle} (${i + 1})` : eventMeta.urTitle);
         newlyAdded.push({
           id,
+          eventId: finalEventId,
+          eventDate: eventMeta.eventDate,
+          eventEnTitle: eventMeta.enTitle,
+          eventUrTitle: eventMeta.urTitle,
+          eventEnDesc: eventMeta.enDesc,
+          eventUrDesc: eventMeta.urDesc,
+          captionEn: f.captionEn,
+          captionUr: f.captionUr,
           path: repoPath,
           src: `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${repoPath}`,
-          tagEn: meta.tagEn,
-          tagUr: meta.tagUr,
+          tagEn: eventMeta.tagEn,
+          tagUr: eventMeta.tagUr,
           enTitle: enItemTitle,
           urTitle: urItemTitle,
-          enDesc: meta.enDesc,
-          urDesc: meta.urDesc,
+          enDesc: eventMeta.enDesc,
+          urDesc: eventMeta.urDesc,
           publishedAt: new Date().toISOString()
         });
       }
@@ -242,10 +277,10 @@ module.exports = async function handler(req, res) {
         token,
         updatedList,
         manifestSha,
-        `Publish ${newlyAdded.length} bilingual CEO activity photo(s)`
+        `Publish ${newlyAdded.length} photo(s) to event: ${eventMeta.enTitle}`
       );
 
-      return sendJson(res, 200, { ok: true, uploadedCount: newlyAdded.length, items: updatedList });
+      return sendJson(res, 200, { ok: true, uploadedCount: newlyAdded.length, eventId: finalEventId, items: updatedList });
     } catch (err) {
       return sendJson(res, 400, { error: err.message || "Unexpected upload error." });
     }
@@ -259,8 +294,44 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 400, { error: metaCheck.error });
       }
       const meta = metaCheck.meta;
+      const eventDate = String(body.eventDate || "").trim();
 
       const { items: currentList, sha: manifestSha } = await fetchGalleryJson(token);
+
+      if (body.mode === "event" && body.eventId) {
+        const targetEventId = String(body.eventId).trim();
+        const hasMatch = currentList.some((item) => item.eventId === targetEventId);
+        if (!hasMatch) {
+          return sendJson(res, 404, { error: "Selected event album was not found." });
+        }
+
+        const updatedList = currentList.map((item) => {
+          if (item.eventId !== targetEventId) return item;
+          return {
+            ...item,
+            eventDate: eventDate || item.eventDate || "",
+            eventEnTitle: meta.enTitle,
+            eventUrTitle: meta.urTitle,
+            eventEnDesc: meta.enDesc,
+            eventUrDesc: meta.urDesc,
+            tagEn: meta.tagEn,
+            tagUr: meta.tagUr,
+            enDesc: meta.enDesc,
+            urDesc: meta.urDesc,
+            updatedAt: new Date().toISOString()
+          };
+        });
+
+        await saveGalleryJson(
+          token,
+          updatedList,
+          manifestSha,
+          `Update event details: ${meta.enTitle}`
+        );
+
+        return sendJson(res, 200, { ok: true, eventId: targetEventId, items: updatedList });
+      }
+
       const matchIdx = findGalleryRecord(currentList, body);
       if (matchIdx === -1) {
         return sendJson(res, 404, { error: "Selected gallery record was not found." });
@@ -275,6 +346,8 @@ module.exports = async function handler(req, res) {
         urTitle: meta.urTitle,
         enDesc: meta.enDesc,
         urDesc: meta.urDesc,
+        captionEn: String(body.captionEn !== undefined ? body.captionEn : existing.captionEn || "").trim(),
+        captionUr: String(body.captionUr !== undefined ? body.captionUr : existing.captionUr || "").trim(),
         updatedAt: new Date().toISOString()
       };
 
@@ -295,31 +368,13 @@ module.exports = async function handler(req, res) {
   if (method === "DELETE") {
     try {
       const body = await readBody(req);
-      let targetPath = String(body.path || "").trim();
-
       const { items: currentList, sha: manifestSha } = await fetchGalleryJson(token);
-      const matchIdx = findGalleryRecord(currentList, body);
-      const matched = matchIdx !== -1 ? currentList[matchIdx] : null;
 
-      if (!matched) {
-        return sendJson(res, 404, { error: "Selected image was not found in the gallery." });
-      }
-
-      if (!targetPath && matched.path) {
-        targetPath = matched.path;
-      } else if (!targetPath && matched.src) {
-        const marker = `/${IMAGES_DIR}/`;
-        const idx = matched.src.indexOf(marker);
-        if (idx !== -1) {
-          targetPath = matched.src.slice(idx + 1).split("?")[0];
-        }
-      }
-
-      if (targetPath) {
+      async function deleteGitHubImage(targetPath) {
+        if (!targetPath) return;
         if (!targetPath.startsWith(`${IMAGES_DIR}/`) || targetPath.includes("..")) {
-          return sendJson(res, 400, { error: "Invalid image path." });
+          throw new Error("Invalid image path.");
         }
-
         const fileMetaResp = await fetch(
           `https://api.github.com/repos/${OWNER}/${REPO}/contents/${targetPath}?ref=${BRANCH}`,
           { headers: getHeaders(token) }
@@ -337,12 +392,52 @@ module.exports = async function handler(req, res) {
           });
           if (!delResp.ok && delResp.status !== 404) {
             const err = await delResp.json().catch(() => ({}));
-            return sendJson(res, delResp.status, {
-              error: err.message || `Failed to delete image file (${delResp.status}).`
-            });
+            throw new Error(err.message || `Failed to delete image file (${delResp.status}).`);
           }
         }
       }
+
+      function resolveTargetPath(item, explicitPath = "") {
+        let p = String(explicitPath || "").trim();
+        if (!p && item && item.path) p = item.path;
+        else if (!p && item && item.src) {
+          const marker = `/${IMAGES_DIR}/`;
+          const idx = item.src.indexOf(marker);
+          if (idx !== -1) p = item.src.slice(idx + 1).split("?")[0];
+        }
+        return p;
+      }
+
+      if (body.mode === "event" && body.eventId) {
+        const targetEventId = String(body.eventId).trim();
+        const eventItems = currentList.filter((item) => item.eventId === targetEventId);
+        if (eventItems.length === 0) {
+          return sendJson(res, 404, { error: "Selected event album was not found." });
+        }
+
+        for (const item of eventItems) {
+          const p = resolveTargetPath(item);
+          await deleteGitHubImage(p);
+        }
+
+        const updatedList = currentList.filter((item) => item.eventId !== targetEventId);
+        await saveGalleryJson(
+          token,
+          updatedList,
+          manifestSha,
+          `Delete event album: ${eventItems[0].eventEnTitle || targetEventId}`
+        );
+        return sendJson(res, 200, { ok: true, items: updatedList });
+      }
+
+      const matchIdx = findGalleryRecord(currentList, body);
+      const matched = matchIdx !== -1 ? currentList[matchIdx] : null;
+      if (!matched) {
+        return sendJson(res, 404, { error: "Selected image was not found in the gallery." });
+      }
+
+      const targetPath = resolveTargetPath(matched, body.path);
+      await deleteGitHubImage(targetPath);
 
       const updatedList = currentList.filter((item) => item !== matched);
       await saveGalleryJson(

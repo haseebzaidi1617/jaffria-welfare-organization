@@ -9,7 +9,13 @@
     "urTitle": "میٹنگ سید مبشر زیدی کے گھر",
     "enDesc": "Monthly Meeting 🤝",
     "urDesc": "ایم ڈبلیو ایم کے ضلعی صدر سید مبشر حسین زیدی صاحب کے گھر جعفری ویلفیئر کی طرف سے میٹنگ",
-    "publishedAt": "2026-12-01T12:49:16.710Z"
+    "publishedAt": "2026-12-01T12:49:16.710Z",
+    "eventId": "evt-1796129355436-meeting-mwm",
+    "eventDate": "2026-12-01",
+    "eventEnTitle": "Meeting at MWM president house",
+    "eventUrTitle": "میٹنگ سید مبشر زیدی کے گھر",
+    "eventEnDesc": "Monthly Meeting 🤝",
+    "eventUrDesc": "ایم ڈبلیو ایم کے ضلعی صدر سید مبشر حسین زیدی صاحب کے گھر جعفری ویلفیئر کی طرف سے میٹنگ"
   },
   {
     "id": "1795896749189-1-t5uq8",
@@ -21,7 +27,13 @@
     "urTitle": "تنظیمی میٹنگ",
     "enDesc": "Meeting held in the house of syed imran safdar zaidi at date of march 23",
     "urDesc": "23 مارچ کو سید عمران صفدر زیدی کی رہائش گاہ پر منعقد ہونے والی تنظیمی میٹنگ۔",
-    "publishedAt": "2026-11-28T20:12:30.054Z"
+    "publishedAt": "2026-11-28T20:12:30.054Z",
+    "eventId": "evt-1795896749189-another-meeting",
+    "eventDate": "2026-03-23",
+    "eventEnTitle": "Another Meeting",
+    "eventUrTitle": "تنظیمی میٹنگ",
+    "eventEnDesc": "Meeting held in the house of syed imran safdar zaidi at date of march 23",
+    "eventUrDesc": "23 مارچ کو سید عمران صفدر زیدی کی رہائش گاہ پر منعقد ہونے والی تنظیمی میٹنگ۔"
   },
   {
     "id": "1795896663737-2-xkawu",
@@ -33,7 +45,13 @@
     "urTitle": "ماہانہ میٹنگ (2)",
     "enDesc": "Monthly Meeting lead by Syed Ehsan Ali in the dwelling of Syed Khurram Shehzad s\\o Syed Kousar Hussain Shah from Jamke chatha",
     "urDesc": "جامکے چٹھہ میں سید خرم شہزاد ولد سید کوثر حسین شاہ کی رہائش گاہ پر سید احسن علی کی زیرِ صدارت منعقدہ ماہانہ میٹنگ۔",
-    "publishedAt": "2026-11-28T20:11:05.519Z"
+    "publishedAt": "2026-11-28T20:11:05.519Z",
+    "eventId": "evt-1795896663737-monthly-meeting",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Monthly Meeting",
+    "eventUrTitle": "ماہانہ میٹنگ",
+    "eventEnDesc": "Monthly Meeting lead by Syed Ehsan Ali in the dwelling of Syed Khurram Shehzad s\\o Syed Kousar Hussain Shah from Jamke chatha",
+    "eventUrDesc": "جامکے چٹھہ میں سید خرم شہزاد ولد سید کوثر حسین شاہ کی رہائش گاہ پر سید احسن علی کی زیرِ صدارت منعقدہ ماہانہ میٹنگ۔"
   },
   {
     "id": "1795896663737-1-pnvc2",
@@ -45,7 +63,13 @@
     "urTitle": "ماہانہ میٹنگ (1)",
     "enDesc": "Monthly Meeting lead by Syed Ehsan Ali in the dwelling of Syed Khurram Shehzad s\\o Syed Kousar Hussain Shah from Jamke chatha",
     "urDesc": "جامکے چٹھہ میں سید خرم شہزاد ولد سید کوثر حسین شاہ کی رہائش گاہ پر سید احسن علی کی زیرِ صدارت منعقدہ ماہانہ میٹنگ۔",
-    "publishedAt": "2026-11-28T20:11:04.639Z"
+    "publishedAt": "2026-11-28T20:11:04.639Z",
+    "eventId": "evt-1795896663737-monthly-meeting",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Monthly Meeting",
+    "eventUrTitle": "ماہانہ میٹنگ",
+    "eventEnDesc": "Monthly Meeting lead by Syed Ehsan Ali in the dwelling of Syed Khurram Shehzad s\\o Syed Kousar Hussain Shah from Jamke chatha",
+    "eventUrDesc": "جامکے چٹھہ میں سید خرم شہزاد ولد سید کوثر حسین شاہ کی رہائش گاہ پر سید احسن علی کی زیرِ صدارت منعقدہ ماہانہ میٹنگ۔"
   },
   {
     "id": "1795896560905-3-yzz49",
@@ -57,7 +81,13 @@
     "urTitle": "واٹر فلٹر پلانٹ کا افتتاح (3)",
     "enDesc": "In March 2024 , inauguration of filter plant was held in jamke chatha muhallah sadaat by hands of Allama Syed Ali Akbar Kazmi Sahib of Islamabad",
     "urDesc": "مارچ 2024ء میں محلہ سادات جامکے چٹھہ میں علامہ سید علی اکبر کاظمی صاحب (اسلام آباد) کے دستِ مبارک سے واٹر فلٹر پلانٹ کا افتتاح کیا گیا۔",
-    "publishedAt": "2026-11-28T20:09:23.477Z"
+    "publishedAt": "2026-11-28T20:09:23.477Z",
+    "eventId": "evt-1795896560905-filter-plant",
+    "eventDate": "2024-03-01",
+    "eventEnTitle": "Inauguration Of Filter Plant",
+    "eventUrTitle": "واٹر فلٹر پلانٹ کا افتتاح",
+    "eventEnDesc": "In March 2024 , inauguration of filter plant was held in jamke chatha muhallah sadaat by hands of Allama Syed Ali Akbar Kazmi Sahib of Islamabad",
+    "eventUrDesc": "مارچ 2024ء میں محلہ سادات جامکے چٹھہ میں علامہ سید علی اکبر کاظمی صاحب (اسلام آباد) کے دستِ مبارک سے واٹر فلٹر پلانٹ کا افتتاح کیا گیا۔"
   },
   {
     "id": "1795896560905-2-e9ju2",
@@ -69,7 +99,13 @@
     "urTitle": "واٹر فلٹر پلانٹ کا افتتاح (2)",
     "enDesc": "In March 2024 , inauguration of filter plant was held in jamke chatha muhallah sadaat by hands of Allama Syed Ali Akbar Kazmi Sahib of Islamabad",
     "urDesc": "مارچ 2024ء میں محلہ سادات جامکے چٹھہ میں علامہ سید علی اکبر کاظمی صاحب (اسلام آباد) کے دستِ مبارک سے واٹر فلٹر پلانٹ کا افتتاح کیا گیا۔",
-    "publishedAt": "2026-11-28T20:09:22.678Z"
+    "publishedAt": "2026-11-28T20:09:22.678Z",
+    "eventId": "evt-1795896560905-filter-plant",
+    "eventDate": "2024-03-01",
+    "eventEnTitle": "Inauguration Of Filter Plant",
+    "eventUrTitle": "واٹر فلٹر پلانٹ کا افتتاح",
+    "eventEnDesc": "In March 2024 , inauguration of filter plant was held in jamke chatha muhallah sadaat by hands of Allama Syed Ali Akbar Kazmi Sahib of Islamabad",
+    "eventUrDesc": "مارچ 2024ء میں محلہ سادات جامکے چٹھہ میں علامہ سید علی اکبر کاظمی صاحب (اسلام آباد) کے دستِ مبارک سے واٹر فلٹر پلانٹ کا افتتاح کیا گیا۔"
   },
   {
     "id": "1795896560905-1-pwl4f",
@@ -81,7 +117,13 @@
     "urTitle": "واٹر فلٹر پلانٹ کا افتتاح (1)",
     "enDesc": "In March 2024 , inauguration of filter plant was held in jamke chatha muhallah sadaat by hands of Allama Syed Ali Akbar Kazmi Sahib of Islamabad",
     "urDesc": "مارچ 2024ء میں محلہ سادات جامکے چٹھہ میں علامہ سید علی اکبر کاظمی صاحب (اسلام آباد) کے دستِ مبارک سے واٹر فلٹر پلانٹ کا افتتاح کیا گیا۔",
-    "publishedAt": "2026-11-28T20:09:21.753Z"
+    "publishedAt": "2026-11-28T20:09:21.753Z",
+    "eventId": "evt-1795896560905-filter-plant",
+    "eventDate": "2024-03-01",
+    "eventEnTitle": "Inauguration Of Filter Plant",
+    "eventUrTitle": "واٹر فلٹر پلانٹ کا افتتاح",
+    "eventEnDesc": "In March 2024 , inauguration of filter plant was held in jamke chatha muhallah sadaat by hands of Allama Syed Ali Akbar Kazmi Sahib of Islamabad",
+    "eventUrDesc": "مارچ 2024ء میں محلہ سادات جامکے چٹھہ میں علامہ سید علی اکبر کاظمی صاحب (اسلام آباد) کے دستِ مبارک سے واٹر فلٹر پلانٹ کا افتتاح کیا گیا۔"
   },
   {
     "id": "1795888683709-2-c4pju",
@@ -93,7 +135,13 @@
     "urTitle": "کراکری کے سامان کی خریداری (2)",
     "enDesc": "Purchasing the material of Crockery is playing vital role for the help of needy people in any case like for khatam shareef , Majalis Langar etc",
     "urDesc": "ختم شریف، مجالس اور لنگر وغیرہ کے مواقع پر مستحق افراد کی مدد کے لیے کراکری کے سامان کی خریداری انتہائی اہم کردار ادا کر رہی ہے۔",
-    "publishedAt": "2026-11-28T17:58:05.372Z"
+    "publishedAt": "2026-11-28T17:58:05.372Z",
+    "eventId": "evt-1795888683709-crockery",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Purchasing Crockery",
+    "eventUrTitle": "کراکری کے سامان کی خریداری",
+    "eventEnDesc": "Purchasing the material of Crockery is playing vital role for the help of needy people in any case like for khatam shareef , Majalis Langar etc",
+    "eventUrDesc": "ختم شریف، مجالس اور لنگر وغیرہ کے مواقع پر مستحق افراد کی مدد کے لیے کراکری کے سامان کی خریداری انتہائی اہم کردار ادا کر رہی ہے۔"
   },
   {
     "id": "1795888683709-1-juqne",
@@ -105,7 +153,13 @@
     "urTitle": "کراکری کے سامان کی خریداری (1)",
     "enDesc": "Purchasing the material of Crockery is playing vital role for the help of needy people in any case like for khatam shareef , Majalis Langar etc",
     "urDesc": "ختم شریف، مجالس اور لنگر وغیرہ کے مواقع پر مستحق افراد کی مدد کے لیے کراکری کے سامان کی خریداری انتہائی اہم کردار ادا کر رہی ہے۔",
-    "publishedAt": "2026-11-28T17:58:04.535Z"
+    "publishedAt": "2026-11-28T17:58:04.535Z",
+    "eventId": "evt-1795888683709-crockery",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Purchasing Crockery",
+    "eventUrTitle": "کراکری کے سامان کی خریداری",
+    "eventEnDesc": "Purchasing the material of Crockery is playing vital role for the help of needy people in any case like for khatam shareef , Majalis Langar etc",
+    "eventUrDesc": "ختم شریف، مجالس اور لنگر وغیرہ کے مواقع پر مستحق افراد کی مدد کے لیے کراکری کے سامان کی خریداری انتہائی اہم کردار ادا کر رہی ہے۔"
   },
   {
     "id": "1795888555072-1-p8awu",
@@ -117,7 +171,13 @@
     "urTitle": "طلبہ کا کرکٹ میچ",
     "enDesc": "Cricket Match Between Students organized by Jafrria welfare for the entertainment and testing cleverness of all of the students",
     "urDesc": "جعفریہ ویلفیئر کے زیرِ اہتمام طلبہ کی تفریح اور ذہنی و جسمانی صلاحیتوں کو نکھارنے کے لیے کرکٹ میچ کا انعقاد کیا گیا۔",
-    "publishedAt": "2026-11-28T17:55:56.279Z"
+    "publishedAt": "2026-11-28T17:55:56.279Z",
+    "eventId": "evt-1795888555072-cricket-match",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Cricket Match",
+    "eventUrTitle": "طلبہ کا کرکٹ میچ",
+    "eventEnDesc": "Cricket Match Between Students organized by Jafrria welfare for the entertainment and testing cleverness of all of the students",
+    "eventUrDesc": "جعفریہ ویلفیئر کے زیرِ اہتمام طلبہ کی تفریح اور ذہنی و جسمانی صلاحیتوں کو نکھارنے کے لیے کرکٹ میچ کا انعقاد کیا گیا۔"
   },
   {
     "id": "1795887676414-1-8ym1v",
@@ -129,7 +189,13 @@
     "urTitle": "بنیادی عقائدِ تشیع پر لیکچر",
     "enDesc": "Syed Adnan Ali Zaidi delivering lecture to the students on the basics of islam and fundamentals of shiyyat",
     "urDesc": "سید عدنان علی زیدی طلبہ کو بنیادی اسلامی تعلیمات اور اصولِ تشیع پر لیکچر دے رہے ہیں۔",
-    "publishedAt": "2026-11-28T17:41:17.336Z"
+    "publishedAt": "2026-11-28T17:41:17.336Z",
+    "eventId": "evt-1795887676414-lecture-shiyyat",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Lecture About Basics of Shiyyat",
+    "eventUrTitle": "بنیادی عقائدِ تشیع پر لیکچر",
+    "eventEnDesc": "Syed Adnan Ali Zaidi delivering lecture to the students on the basics of islam and fundamentals of shiyyat",
+    "eventUrDesc": "سید عدنان علی زیدی طلبہ کو بنیادی اسلامی تعلیمات اور اصولِ تشیع پر لیکچر دے رہے ہیں۔"
   },
   {
     "id": "1795887456647-4-ebjoo",
@@ -141,7 +207,13 @@
     "urTitle": "تقسیمِ انعامات 🏆 (4)",
     "enDesc": "Cash prize Distribution of the toppers for top in the quizz of basics of islam",
     "urDesc": "بنیادی اسلامی معلومات کے کوئز مقابلے میں نمایاں پوزیشن حاصل کرنے والے طلبہ میں نقد انعامات کی تقسیم۔",
-    "publishedAt": "2026-11-28T17:37:40.448Z"
+    "publishedAt": "2026-11-28T17:37:40.448Z",
+    "eventId": "evt-1795887456647-prize-distribution",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Prize 🏆 Distribution",
+    "eventUrTitle": "تقسیمِ انعامات 🏆",
+    "eventEnDesc": "Cash prize Distribution of the toppers for top in the quizz of basics of islam",
+    "eventUrDesc": "بنیادی اسلامی معلومات کے کوئز مقابلے میں نمایاں پوزیشن حاصل کرنے والے طلبہ میں نقد انعامات کی تقسیم۔"
   },
   {
     "id": "1795887456647-2-g4q4l",
@@ -153,7 +225,13 @@
     "urTitle": "تقسیمِ انعامات 🏆 (2)",
     "enDesc": "Cash prize Distribution of the toppers for top in the quizz of basics of islam",
     "urDesc": "بنیادی اسلامی معلومات کے کوئز مقابلے میں نمایاں پوزیشن حاصل کرنے والے طلبہ میں نقد انعامات کی تقسیم۔",
-    "publishedAt": "2026-11-28T17:37:38.609Z"
+    "publishedAt": "2026-11-28T17:37:38.609Z",
+    "eventId": "evt-1795887456647-prize-distribution",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Prize 🏆 Distribution",
+    "eventUrTitle": "تقسیمِ انعامات 🏆",
+    "eventEnDesc": "Cash prize Distribution of the toppers for top in the quizz of basics of islam",
+    "eventUrDesc": "بنیادی اسلامی معلومات کے کوئز مقابلے میں نمایاں پوزیشن حاصل کرنے والے طلبہ میں نقد انعامات کی تقسیم۔"
   },
   {
     "id": "1795887456647-1-3y9yp",
@@ -165,7 +243,13 @@
     "urTitle": "تقسیمِ انعامات 🏆 (1)",
     "enDesc": "Cash prize Distribution of the toppers for top in the quizz of basics of islam",
     "urDesc": "بنیادی اسلامی معلومات کے کوئز مقابلے میں نمایاں پوزیشن حاصل کرنے والے طلبہ میں نقد انعامات کی تقسیم۔",
-    "publishedAt": "2026-11-28T17:37:37.676Z"
+    "publishedAt": "2026-11-28T17:37:37.676Z",
+    "eventId": "evt-1795887456647-prize-distribution",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Prize 🏆 Distribution",
+    "eventUrTitle": "تقسیمِ انعامات 🏆",
+    "eventEnDesc": "Cash prize Distribution of the toppers for top in the quizz of basics of islam",
+    "eventUrDesc": "بنیادی اسلامی معلومات کے کوئز مقابلے میں نمایاں پوزیشن حاصل کرنے والے طلبہ میں نقد انعامات کی تقسیم۔"
   },
   {
     "id": "1795876579715-quizz",
@@ -177,7 +261,13 @@
     "urTitle": "اسلامی کوئز مقابلہ",
     "enDesc": "Little islamic touch give to the students by conduction of quiz in imam bargha",
     "urDesc": "امام بارگاہ میں طلبہ کے لیے دینی معلومات پر مبنی کوئز مقابلے کا انعقاد کر کے انہیں اسلامی تعلیمات سے روشناس کروایا گیا۔",
-    "publishedAt": "2026-11-28T14:36:25.842Z"
+    "publishedAt": "2026-11-28T14:36:25.842Z",
+    "eventId": "evt-1795876579715-quizz",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Quizz",
+    "eventUrTitle": "اسلامی کوئز مقابلہ",
+    "eventEnDesc": "Little islamic touch give to the students by conduction of quiz in imam bargha",
+    "eventUrDesc": "امام بارگاہ میں طلبہ کے لیے دینی معلومات پر مبنی کوئز مقابلے کا انعقاد کر کے انہیں اسلامی تعلیمات سے روشناس کروایا گیا۔"
   },
   {
     "id": "1795876078302-marriage",
@@ -189,6 +279,12 @@
     "urTitle": "اجتماعی شادی کی تقریب",
     "enDesc": "this is the marriage event organized by mwm and jaffria welfare jamke chathaa",
     "urDesc": "ایم ڈبلیو ایم (MWM) اور جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ کے باہمی تعاون سے منعقدہ اجتماعی شادی کی تقریب۔",
-    "publishedAt": "2026-11-28T14:28:03.695Z"
+    "publishedAt": "2026-11-28T14:28:03.695Z",
+    "eventId": "evt-1795876078302-marriage",
+    "eventDate": "2026-11-28",
+    "eventEnTitle": "Marriage",
+    "eventUrTitle": "اجتماعی شادی کی تقریب",
+    "eventEnDesc": "this is the marriage event organized by mwm and jaffria welfare jamke chathaa",
+    "eventUrDesc": "ایم ڈبلیو ایم (MWM) اور جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ کے باہمی تعاون سے منعقدہ اجتماعی شادی کی تقریب۔"
   }
 ]

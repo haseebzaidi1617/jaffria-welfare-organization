@@ -353,9 +353,29 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             if not files:
                 return self.send_json(400, {"error": "Please select at least one image to upload."})
 
-            meta_ok, meta_err, meta = validate_bilingual_meta(body)
-            if not meta_ok:
-                return self.send_json(400, {"error": meta_err})
+            requested_event_id = str(body.get("eventId") or "").strip()
+            current_list, manifest_sha = fetch_gallery_json(token)
+
+            if requested_event_id:
+                existing_evt = next((i for i in current_list if i.get("eventId") == requested_event_id), None)
+                if not existing_evt:
+                    return self.send_json(404, {"error": "Selected event album was not found."})
+                meta = {
+                    "eventId": existing_evt["eventId"],
+                    "eventDate": str(existing_evt.get("eventDate") or "").strip() or time.strftime("%Y-%m-%d", time.gmtime()),
+                    "enTitle": existing_evt.get("eventEnTitle") or existing_evt.get("enTitle"),
+                    "urTitle": existing_evt.get("eventUrTitle") or existing_evt.get("urTitle"),
+                    "enDesc": existing_evt.get("eventEnDesc") or existing_evt.get("enDesc"),
+                    "urDesc": existing_evt.get("eventUrDesc") or existing_evt.get("urDesc"),
+                    "tagEn": existing_evt.get("tagEn") or "CEO Update",
+                    "tagUr": existing_evt.get("tagUr") or "سی ای او اپڈیٹ",
+                }
+            else:
+                meta_ok, meta_err, meta = validate_bilingual_meta(body)
+                if not meta_ok:
+                    return self.send_json(400, {"error": meta_err})
+                meta["eventId"] = ""
+                meta["eventDate"] = str(body.get("eventDate") or "").strip() or time.strftime("%Y-%m-%d", time.gmtime())
 
             cleaned_files = []
             for idx, f in enumerate(files):
@@ -366,15 +386,17 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                     "name": f.get("name"),
                     "contentType": f.get("contentType"),
                     "clean_b64": clean_b64,
+                    "captionEn": str(f.get("captionEn") or "").strip(),
+                    "captionUr": str(f.get("captionUr") or "").strip(),
                 })
 
-            current_list, manifest_sha = fetch_gallery_json(token)
             newly_added = []
             base_ts = int(time.time() * 1000)
+            slug = slugify(meta["enTitle"] or "activity")
+            final_event_id = meta["eventId"] or f"evt-{base_ts}-{slug}"
 
             for idx, f in enumerate(cleaned_files):
                 ext = resolve_extension(f.get("name"), f.get("contentType"))
-                slug = slugify(meta["enTitle"] or f.get("name") or "activity")
                 file_name = f"{base_ts}-{idx + 1}-{slug}.{ext}"
                 repo_path = f"{IMAGES_DIR}/{file_name}"
 
@@ -395,11 +417,19 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                         {"error": put_resp.get("message") or f"GitHub image upload failed for {file_name} ({put_status})."},
                     )
 
-                en_label = f"{meta['enTitle']} ({idx + 1})" if len(cleaned_files) > 1 else meta["enTitle"]
-                ur_label = f"{meta['urTitle']} ({idx + 1})" if len(cleaned_files) > 1 else meta["urTitle"]
+                en_label = f["captionEn"] or (f"{meta['enTitle']} ({idx + 1})" if len(cleaned_files) > 1 else meta["enTitle"])
+                ur_label = f["captionUr"] or (f"{meta['urTitle']} ({idx + 1})" if len(cleaned_files) > 1 else meta["urTitle"])
                 newly_added.append(
                     {
                         "id": f"{base_ts}-{idx + 1}",
+                        "eventId": final_event_id,
+                        "eventDate": meta["eventDate"],
+                        "eventEnTitle": meta["enTitle"],
+                        "eventUrTitle": meta["urTitle"],
+                        "eventEnDesc": meta["enDesc"],
+                        "eventUrDesc": meta["urDesc"],
+                        "captionEn": f["captionEn"],
+                        "captionUr": f["captionUr"],
                         "path": repo_path,
                         "src": f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/{repo_path}",
                         "tagEn": meta["tagEn"],
@@ -413,8 +443,8 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                 )
 
             updated_list = list(reversed(newly_added)) + current_list
-            save_gallery_json(token, updated_list, manifest_sha, f"Publish {len(newly_added)} bilingual CEO activity photo(s)")
-            return self.send_json(200, {"ok": True, "uploadedCount": len(newly_added), "items": updated_list})
+            save_gallery_json(token, updated_list, manifest_sha, f"Publish {len(newly_added)} photo(s) to event: {meta['enTitle']}")
+            return self.send_json(200, {"ok": True, "uploadedCount": len(newly_added), "eventId": final_event_id, "items": updated_list})
         except Exception as exc:
             return self.send_json(500, {"error": str(exc)})
 
@@ -432,8 +462,35 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             meta_ok, meta_err, meta = validate_bilingual_meta(body)
             if not meta_ok:
                 return self.send_json(400, {"error": meta_err})
+            event_date = str(body.get("eventDate") or "").strip()
 
             current_list, manifest_sha = fetch_gallery_json(token)
+            if body.get("mode") == "event" and body.get("eventId"):
+                target_event_id = str(body.get("eventId")).strip()
+                if not any(i.get("eventId") == target_event_id for i in current_list):
+                    return self.send_json(404, {"error": "Selected event album was not found."})
+                updated_list = []
+                for item in current_list:
+                    if item.get("eventId") == target_event_id:
+                        copy_item = dict(item)
+                        copy_item.update({
+                            "eventDate": event_date or copy_item.get("eventDate") or "",
+                            "eventEnTitle": meta["enTitle"],
+                            "eventUrTitle": meta["urTitle"],
+                            "eventEnDesc": meta["enDesc"],
+                            "eventUrDesc": meta["urDesc"],
+                            "tagEn": meta["tagEn"],
+                            "tagUr": meta["tagUr"],
+                            "enDesc": meta["enDesc"],
+                            "urDesc": meta["urDesc"],
+                            "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                        })
+                        updated_list.append(copy_item)
+                    else:
+                        updated_list.append(item)
+                save_gallery_json(token, updated_list, manifest_sha, f"Update event details: {meta['enTitle']}")
+                return self.send_json(200, {"ok": True, "eventId": target_event_id, "items": updated_list})
+
             match_idx = find_gallery_index(current_list, body)
             if match_idx == -1:
                 return self.send_json(404, {"error": "Selected gallery record was not found."})
@@ -447,6 +504,8 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                     "urTitle": meta["urTitle"],
                     "enDesc": meta["enDesc"],
                     "urDesc": meta["urDesc"],
+                    "captionEn": str(body.get("captionEn") if body.get("captionEn") is not None else (existing.get("captionEn") or "")).strip(),
+                    "captionUr": str(body.get("captionUr") if body.get("captionUr") is not None else (existing.get("captionUr") or "")).strip(),
                     "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 }
             )
@@ -476,26 +535,24 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
 
         try:
             body = self.read_json_body()
-            target_path = str(body.get("path") or "").strip()
-
             current_list, manifest_sha = fetch_gallery_json(token)
-            match_idx = find_gallery_index(current_list, body)
-            matched = current_list[match_idx] if match_idx != -1 else None
-            if not matched:
-                return self.send_json(404, {"error": "Selected image was not found in the gallery."})
 
-            if not target_path and matched.get("path"):
-                target_path = matched["path"]
-            elif not target_path and matched.get("src"):
-                marker = f"/{IMAGES_DIR}/"
-                idx = matched["src"].find(marker)
-                if idx != -1:
-                    target_path = matched["src"][idx + 1 :].split("?")[0]
+            def resolve_target_path(item, explicit=""):
+                p = str(explicit or "").strip()
+                if not p and item and item.get("path"):
+                    p = item["path"]
+                elif not p and item and item.get("src"):
+                    marker = f"/{IMAGES_DIR}/"
+                    idx = item["src"].find(marker)
+                    if idx != -1:
+                        p = item["src"][idx + 1 :].split("?")[0]
+                return p
 
-            if target_path:
+            def delete_github_image(target_path):
+                if not target_path:
+                    return
                 if not target_path.startswith(f"{IMAGES_DIR}/") or ".." in target_path:
-                    return self.send_json(400, {"error": "Invalid image path."})
-
+                    raise ValueError("Invalid image path.")
                 meta_url = f"https://api.github.com/repos/{OWNER}/{REPO}/contents/{target_path}?ref={BRANCH}"
                 meta_status, meta = github_request(meta_url, token=token)
                 if meta_status == 200 and meta.get("sha"):
@@ -511,10 +568,26 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                         },
                     )
                     if del_status not in (200, 404):
-                        return self.send_json(
-                            del_status,
-                            {"error": del_resp.get("message") or f"Failed to delete image file ({del_status})."},
-                        )
+                        raise RuntimeError(del_resp.get("message") or f"Failed to delete image file ({del_status}).")
+
+            if body.get("mode") == "event" and body.get("eventId"):
+                target_event_id = str(body.get("eventId")).strip()
+                event_items = [i for i in current_list if i.get("eventId") == target_event_id]
+                if not event_items:
+                    return self.send_json(404, {"error": "Selected event album was not found."})
+                for item in event_items:
+                    delete_github_image(resolve_target_path(item))
+                updated_list = [i for i in current_list if i.get("eventId") != target_event_id]
+                save_gallery_json(token, updated_list, manifest_sha, f"Delete event album: {event_items[0].get('eventEnTitle') or target_event_id}")
+                return self.send_json(200, {"ok": True, "items": updated_list})
+
+            match_idx = find_gallery_index(current_list, body)
+            matched = current_list[match_idx] if match_idx != -1 else None
+            if not matched:
+                return self.send_json(404, {"error": "Selected image was not found in the gallery."})
+
+            target_path = resolve_target_path(matched, body.get("path"))
+            delete_github_image(target_path)
 
             updated_list = [item for item in current_list if item is not matched]
             save_gallery_json(token, updated_list, manifest_sha, f"Delete CEO activity photo: {matched.get('enTitle') or target_path}")

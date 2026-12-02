@@ -202,7 +202,7 @@
             <button type="button" class="btn btn-danger btn-sm" id="adminLogoutBtn">Logout</button>
           </div>
         </div>
-        <div class="posters-grid three-col-grid" id="adminGalleryGrid"></div>
+        <div class="gallery-albums-grid" id="adminGalleryGrid"></div>
       </div>
     </section>
 
@@ -271,7 +271,7 @@
           <button type="button" class="btn btn-secondary btn-sm" id="ceoAddPhotoBtn" hidden>Publish Activity Pictures (CEO)</button>
         </div>
       </div>
-      <div class="posters-grid three-col-grid" id="ceoGalleryGrid"></div>
+      <div class="gallery-albums-grid" id="ceoGalleryGrid"></div>
     </section>
 
     <!-- 5. PREVIOUS ACTIVITIES TAB -->
@@ -429,12 +429,39 @@
   <!-- Image Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo" hidden>&#10094;</button>
     <div class="lightbox-body">
       <img id="lightboxImg" src="" alt="" />
       <div class="lightbox-caption">
+        <span class="lightbox-counter" id="lightboxCounter" hidden></span>
         <h3 id="lightboxTitle"></h3>
         <p id="lightboxDesc"></p>
       </div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo" hidden>&#10095;</button>
+  </div>
+
+  <!-- Event Album Viewer Modal -->
+  <div class="donate-modal" id="albumModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="albumModalTitle">
+    <div class="donate-modal-card album-modal-card">
+      <div class="donate-modal-header album-modal-header">
+        <div>
+          <div class="album-modal-meta-row">
+            <span class="card-badge" id="albumModalTag"></span>
+            <span class="album-date-pill" id="albumModalDate"></span>
+            <span class="album-count-pill" id="albumModalCount"></span>
+          </div>
+          <h3 id="albumModalTitle"></h3>
+          <p id="albumModalDesc"></p>
+        </div>
+        <button type="button" class="donate-modal-close" id="albumModalClose" aria-label="Close album">&times;</button>
+      </div>
+      <div class="album-admin-bar" id="albumAdminBar" hidden>
+        <button type="button" class="btn btn-primary btn-sm" id="albumAddPhotosBtn">Add More Photos</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="albumEditEventBtn">Edit Event</button>
+        <button type="button" class="btn btn-danger btn-sm" id="albumDeleteEventBtn">Delete Event</button>
+      </div>
+      <div class="album-photos-grid" id="albumPhotosGrid"></div>
     </div>
   </div>
 
@@ -467,6 +494,24 @@
       <div class="auth-status-banner" id="ceoAuthStatus">Checking server authentication...</div>
 
       <form id="ceoUploadForm" novalidate>
+        <div class="form-grid ceo-event-mode-grid">
+          <div class="form-group">
+            <label for="ceoEventModeSelect" id="ceoEventModeLabel">Album Destination</label>
+            <select id="ceoEventModeSelect">
+              <option value="new" id="ceoEventModeNewOpt">Create New Event / Album</option>
+              <option value="existing" id="ceoEventModeExistingOpt">Add to Existing Event / Album</option>
+            </select>
+          </div>
+          <div class="form-group" id="ceoEventDateGroup">
+            <label for="ceoEventDateInput" id="ceoEventDateLabel">Event Date *</label>
+            <input type="date" id="ceoEventDateInput" />
+          </div>
+          <div class="form-group" id="ceoExistingEventGroup" hidden>
+            <label for="ceoEventSelect" id="ceoEventSelectLabel">Select Existing Event</label>
+            <select id="ceoEventSelect"></select>
+          </div>
+        </div>
+
         <div class="form-group">
           <label for="ceoFileInput" id="ceoFileLabel">Select Pictures (Multiple Allowed)</label>
           <input type="file" id="ceoFileInput" accept="image/*" multiple required />
@@ -476,7 +521,7 @@
           <div class="ceo-preview-grid" id="ceoPreviewGrid"></div>
         </div>
 
-        <div class="bilingual-fields-grid">
+        <div class="bilingual-fields-grid" id="ceoBilingualFieldsWrap">
           <div class="bilingual-panel bilingual-en" dir="ltr" lang="en">
             <div class="bilingual-panel-head">
               <span class="bilingual-lang-pill" id="ceoEnSectionBadge">English Content (Required)</span>
@@ -553,6 +598,10 @@
       <div class="auth-status-banner" id="editAuthStatus">Checking server authentication...</div>
 
       <form id="ceoEditForm" novalidate>
+        <div class="form-group" id="editEventDateGroup" hidden>
+          <label for="editEventDateInput" id="editEventDateLabel">Event Date</label>
+          <input type="date" id="editEventDateInput" />
+        </div>
         <div class="bilingual-fields-grid">
           <div class="bilingual-panel bilingual-en" dir="ltr" lang="en">
             <div class="bilingual-panel-head">
