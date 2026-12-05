@@ -86,7 +86,7 @@ window.JWO_DATA = {
           { value: "9", label: "Core Welfare Pillars" },
           { value: "10 + 17", label: "Core Committee & Nizarat" },
           { value: "100%", label: "Receipt-Based Transparency" },
-          { value: "71 Members", label: "Total Organization Members" }
+          { value: "72 Members", label: "Total Organization Members" }
         ]
       },
       donateModal: {
