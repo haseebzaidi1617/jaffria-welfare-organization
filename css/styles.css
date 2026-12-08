@@ -1602,6 +1602,18 @@ html[lang="en"] .khidmat-narrator-badge {
   display: inline-block;
 }
 
+.credit-link {
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.credit-link:hover,
+.credit-link:focus-visible {
+  background: var(--accent-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 /* ============================================================
    Lightbox & Toast
    ============================================================ */
