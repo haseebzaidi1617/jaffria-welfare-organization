@@ -457,8 +457,8 @@
         map.set(eventId, {
           eventId,
           eventDate: item.eventDate || (item.publishedAt ? item.publishedAt.slice(0, 10) : ""),
-          tagEn: item.tagEn || "CEO Update",
-          tagUr: item.tagUr || "سی ای او اپڈیٹ",
+          tagEn: item.tagEn || "Admin Update",
+          tagUr: item.tagUr || "ایڈمن اپڈیٹ",
           enTitle: baseEnTitle || "Activity",
           urTitle: baseUrTitle || "سرگرمی",
           enDesc: item.eventEnDesc || item.enDesc || "",
@@ -1771,8 +1771,8 @@
   function syncCeoUploadModalLabels() {
     const isUr = state.lang === "ur";
     document.getElementById("ceoModalTitle").textContent = isUr
-      ? "سرگرمی کی تصاویر شائع کریں (CEO)"
-      : "Publish Activity Pictures (CEO)";
+      ? "سرگرمی کی تصاویر شائع کریں (ایڈمن)"
+      : "Publish Activity Pictures (Admin)";
     document.getElementById("ceoModalSubtitle").textContent = isUr
       ? "نیا ایونٹ البم بنائیں یا موجودہ ایونٹ میں مزید تصاویر شامل کریں۔"
       : "Create a new event album or add more pictures to an existing event.";
@@ -1953,8 +1953,8 @@
     return {
       enTitle,
       urTitle,
-      tagEn: tagEn || "CEO Update",
-      tagUr: tagUr || "سی ای او اپڈیٹ",
+      tagEn: tagEn || "Admin Update",
+      tagUr: tagUr || "ایڈمن اپڈیٹ",
       enDesc,
       urDesc
     };

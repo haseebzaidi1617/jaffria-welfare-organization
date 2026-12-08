@@ -1,5 +1,5 @@
 /**
- * Secure Backend Endpoint for CEO Activities Gallery.
+ * Secure Backend Endpoint for Admin Activities Gallery.
  * Public GET /api/gallery returns read-only gallery items.
  * All mutating operations (POST, PUT, PATCH, DELETE) and ?action=validate
  * strictly require a valid, verified admin HttpOnly session cookie.
@@ -118,8 +118,8 @@ function validateBilingualMeta(body) {
       urTitle,
       enDesc,
       urDesc,
-      tagEn: rawTagEn || "CEO Update",
-      tagUr: rawTagUr || "سی ای او اپڈیٹ"
+      tagEn: rawTagEn || "Admin Update",
+      tagUr: rawTagUr || "ایڈمن اپڈیٹ"
     }
   };
 }
@@ -190,8 +190,8 @@ module.exports = async function handler(req, res) {
           urTitle: existingEventItem.eventUrTitle || existingEventItem.urTitle,
           enDesc: existingEventItem.eventEnDesc || existingEventItem.enDesc,
           urDesc: existingEventItem.eventUrDesc || existingEventItem.urDesc,
-          tagEn: existingEventItem.tagEn || "CEO Update",
-          tagUr: existingEventItem.tagUr || "سی ای او اپڈیٹ"
+          tagEn: existingEventItem.tagEn || "Admin Update",
+          tagUr: existingEventItem.tagUr || "ایڈمن اپڈیٹ"
         };
       } else {
         const metaCheck = validateBilingualMeta(body);
@@ -234,7 +234,7 @@ module.exports = async function handler(req, res) {
           method: "PUT",
           headers: getHeaders(token),
           body: JSON.stringify({
-            message: `CEO gallery upload: ${fileName}`,
+            message: `Admin gallery upload: ${fileName}`,
             content: f.cleanBase64,
             branch: BRANCH
           })
@@ -385,7 +385,7 @@ module.exports = async function handler(req, res) {
             method: "DELETE",
             headers: getHeaders(token),
             body: JSON.stringify({
-              message: `Delete CEO gallery image: ${targetPath}`,
+              message: `Delete Admin gallery image: ${targetPath}`,
               sha: fileMeta.sha,
               branch: BRANCH
             })
@@ -444,7 +444,7 @@ module.exports = async function handler(req, res) {
         token,
         updatedList,
         manifestSha,
-        `Delete CEO activity photo: ${matched.enTitle || targetPath || "photo"}`
+        `Delete Admin activity photo: ${matched.enTitle || targetPath || "photo"}`
       );
 
       return sendJson(res, 200, { ok: true, items: updatedList });

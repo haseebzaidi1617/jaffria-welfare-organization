@@ -106,10 +106,10 @@ window.JWO_DATA = {
         eventsPostersSubtitle: "Official welfare posters and awareness charters — click any poster to inspect in full resolution.",
         announcementsTitle: "Announcements",
         announcementsSubtitle: "Current community appeals, fundraising updates, and milestone announcements.",
-        ceoGalleryTitle: "Activities Gallery (Added by CEO)",
-        ceoGallerySubtitle: "Field welfare activities and community moments published by the CEO for all website visitors.",
-        ceoAddPhotoBtn: "Publish Activity Pictures (CEO)",
-        ceoGalleryEmpty: "No activity pictures added yet. New activity photos published by the CEO will appear here for everyone visiting the website.",
+        ceoGalleryTitle: "Activities Gallery (Added by Admin)",
+        ceoGallerySubtitle: "Field welfare activities and community moments published by the Admin for all website visitors.",
+        ceoAddPhotoBtn: "Publish Activity Pictures (Admin)",
+        ceoGalleryEmpty: "No activity pictures added yet. New activity photos published by the Admin will appear here for everyone visiting the website.",
         historyTitle: "History",
         historySubtitle: "Founded on 28 October 2023 in Jamke Chatha to serve humanity, orphans, and underprivileged families.",
         teamTitle: "Organizational Structure & Team",
@@ -227,10 +227,10 @@ window.JWO_DATA = {
         eventsPostersSubtitle: "تنظیمی پوسٹرز اور فلاحی چارٹرز — مکمل تصویر دیکھنے کے لیے کلک کریں۔",
         announcementsTitle: "اعلانات",
         announcementsSubtitle: "تازہ ترین فلاحی اپیلیں، مہمات اور اہم اعلانات۔",
-        ceoGalleryTitle: "سرگرمیوں کی گیلری (سی ای او کی جانب سے)",
-        ceoGallerySubtitle: "تنظیم کے سی ای او کی جانب سے شامل کردہ فلاحی سرگرمیوں کی تصاویر — تمام زائرین کے لیے دستیاب۔",
-        ceoAddPhotoBtn: "سرگرمی کی تصاویر شائع کریں (CEO)",
-        ceoGalleryEmpty: "ابھی تک کوئی سرگرمی کی تصویر شامل نہیں کی گئی۔ سی ای او کی جانب سے شائع کردہ نئی تصاویر تمام زائرین کو یہاں نظر آئیں گی۔",
+        ceoGalleryTitle: "سرگرمیوں کی گیلری (ایڈمن کی جانب سے)",
+        ceoGallerySubtitle: "تنظیم کے ایڈمن کی جانب سے شامل کردہ فلاحی سرگرمیوں کی تصاویر — تمام زائرین کے لیے دستیاب۔",
+        ceoAddPhotoBtn: "سرگرمی کی تصاویر شائع کریں (ایڈمن)",
+        ceoGalleryEmpty: "ابھی تک کوئی سرگرمی کی تصویر شامل نہیں کی گئی۔ ایڈمن کی جانب سے شائع کردہ نئی تصاویر تمام زائرین کو یہاں نظر آئیں گی۔",
         historyTitle: "تاریخ",
         historySubtitle: "28 اکتوبر 2023ء کو جامکے چٹھہ میں خدمتِ خلق، یتیم بچوں اور مستحق خاندانوں کی مدد کے لیے بنیاد رکھی گئی۔",
         teamTitle: "تنظیمی ڈھانچہ اور ٹیم",
@@ -1141,15 +1141,15 @@ window.JWO_DATA = {
       enDesc: "Alhamdulillah, community crockery has been purchased! Join our monthly Rs. 300 or Rs. 500 contribution drive.",
       urDesc: "الحمدللہ مومنین کے تعاون سے کراکری کا سامان خریدا جا چکا ہے — ماہانہ 300 یا 500 روپے سے اپنا حصہ ڈالیں۔"
     },
-    {
-      src: "assets/images/announcement-first-aid.jpeg",
-      badgeEn: "Inaugural Announcement",
-      badgeUr: "افتتاحی اعلان",
-      enTitle: "Jafria Welfare First Aid Medical Center",
-      urTitle: "جعفریہ ویلفیئر فرسٹ ایڈ میڈیکل سینٹر",
-      enDesc: "Opening Sunday, 5 December at 2:00 PM (Location: Syed Samar Zaidi). Daily timings: 6:00 PM to 9:00 PM. Contact: Syed Samar Abbas Zaidi (0319-2626926).",
-      urDesc: "مومنین کی آسانی کے لیے میڈیکل فرسٹ ایڈ سینٹر کا افتتاح اتوار 5 دسمبر دوپہر 2 بجے (مقام: سید ثمر زیدی)۔ اوقات: شام 6 سے رات 9 بجے۔ رابطہ: سید ثمر عباس زیدی (0319-2626926)۔"
-    }
+    // {
+    //   src: "assets/images/announcement-first-aid.jpeg",
+    //   badgeEn: "Inaugural Announcement",
+    //   badgeUr: "افتتاحی اعلان",
+    //   enTitle: "Jafria Welfare First Aid Medical Center",
+    //   urTitle: "جعفریہ ویلفیئر فرسٹ ایڈ میڈیکل سینٹر",
+    //   enDesc: "Opening Sunday, 5 December at 2:00 PM (Location: Syed Samar Zaidi). Daily timings: 6:00 PM to 9:00 PM. Contact: Syed Samar Abbas Zaidi (0319-2626926).",
+    //   urDesc: "مومنین کی آسانی کے لیے میڈیکل فرسٹ ایڈ سینٹر کا افتتاح اتوار 5 دسمبر دوپہر 2 بجے (مقام: سید ثمر زیدی)۔ اوقات: شام 6 سے رات 9 بجے۔ رابطہ: سید ثمر عباس زیدی (0319-2626926)۔"
+    // }
   ],
 
   ceoGallery: []

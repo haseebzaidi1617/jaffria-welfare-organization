@@ -250,8 +250,8 @@ def validate_bilingual_meta(body):
         "urTitle": ur_title,
         "enDesc": en_desc,
         "urDesc": ur_desc,
-        "tagEn": raw_tag_en or "CEO Update",
-        "tagUr": raw_tag_ur or "سی ای او اپڈیٹ",
+        "tagEn": raw_tag_en or "Admin Update",
+        "tagUr": raw_tag_ur or "ایڈمن اپڈیٹ",
     }
 
 
@@ -367,8 +367,8 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                     "urTitle": existing_evt.get("eventUrTitle") or existing_evt.get("urTitle"),
                     "enDesc": existing_evt.get("eventEnDesc") or existing_evt.get("enDesc"),
                     "urDesc": existing_evt.get("eventUrDesc") or existing_evt.get("urDesc"),
-                    "tagEn": existing_evt.get("tagEn") or "CEO Update",
-                    "tagUr": existing_evt.get("tagUr") or "سی ای او اپڈیٹ",
+                    "tagEn": existing_evt.get("tagEn") or "Admin Update",
+                    "tagUr": existing_evt.get("tagUr") or "ایڈمن اپڈیٹ",
                 }
             else:
                 meta_ok, meta_err, meta = validate_bilingual_meta(body)
@@ -406,7 +406,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                     method="PUT",
                     token=token,
                     payload={
-                        "message": f"CEO gallery upload: {file_name}",
+                        "message": f"Admin gallery upload: {file_name}",
                         "content": f["clean_b64"],
                         "branch": BRANCH,
                     },
@@ -562,7 +562,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                         method="DELETE",
                         token=token,
                         payload={
-                            "message": f"Delete CEO gallery image: {target_path}",
+                            "message": f"Delete Admin gallery image: {target_path}",
                             "sha": meta["sha"],
                             "branch": BRANCH,
                         },
@@ -590,7 +590,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             delete_github_image(target_path)
 
             updated_list = [item for item in current_list if item is not matched]
-            save_gallery_json(token, updated_list, manifest_sha, f"Delete CEO activity photo: {matched.get('enTitle') or target_path}")
+            save_gallery_json(token, updated_list, manifest_sha, f"Delete Admin activity photo: {matched.get('enTitle') or target_path}")
             return self.send_json(200, {"ok": True, "items": updated_list})
         except Exception as exc:
             return self.send_json(500, {"error": str(exc)})

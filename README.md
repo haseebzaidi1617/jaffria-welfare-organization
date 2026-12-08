@@ -1,8 +1,8 @@
 # Jaffria Welfare Organization Jamke Chatha
 Official Website of Jaffria Welfare Organization Jamke Chatha (`جعفریہ ویلفیئر آرگنائزیشن جامکے چٹھہ`)
 
-## Secure CEO Gallery Setup (Server-Side `GITHUB_TOKEN`)
-The **Activities Gallery (Added by CEO)** supports multi-image upload and image deletion through secure backend endpoints (`/api/gallery`). The GitHub Personal Access Token (`GITHUB_TOKEN`) is **never** stored or exposed in frontend code — it must be configured strictly via server-side environment variables.
+## Secure Admin Gallery Setup (Server-Side `GITHUB_TOKEN`)
+The **Activities Gallery (Added by Admin)** supports multi-image upload and image deletion through secure backend endpoints (`/api/gallery`). The GitHub Personal Access Token (`GITHUB_TOKEN`) is **never** stored or exposed in frontend code — it must be configured strictly via server-side environment variables.
 
 ### Option 1: Deploy on Vercel (Recommended)
 1. Import this repository into Vercel.
